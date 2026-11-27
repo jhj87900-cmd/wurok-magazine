@@ -189,6 +189,9 @@ nav.tabs{padding-bottom:14px}
 .consult-band p{margin:0;font-size:15.5px;color:#DDE3D6;line-height:1.8}
 .consult-band .btn{background:#FBF8F1;color:var(--sage-deep);flex:0 0 auto;position:relative;z-index:1}
 .consult-band .btn:hover{background:#fff;transform:translateY(-2px)}
+.consult-band .band-actions{display:flex;flex-direction:column;align-items:stretch;gap:6px;flex:0 0 auto;position:relative;z-index:1}
+.consult-band .band-link{background:none;border:0;color:#DDE3D6;font-size:14.5px;line-height:1.6;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:4px 2px;font-family:inherit;font-weight:400}
+.consult-band .band-link:hover{color:#fff}
 
 /* ---------- newsletter ---------- */
 .newsletter{padding:82px 0 76px;text-align:center}
@@ -267,6 +270,9 @@ footer{background:#EFEBE2;border-top:1px solid var(--line);padding:44px 0 40px;c
 .consult-actions .btn{flex:1 1 240px}
 .consult-status{min-height:26px;margin:14px 0 0;font-size:15px;color:var(--sage-deep);font-weight:500}
 .consult-note{font-size:13px;color:var(--muted);line-height:1.8;margin-top:16px;border-top:1px dashed var(--line);padding-top:14px}
+.consult-direct{margin:0 0 4px}
+.consult-direct .btn{width:100%}
+.form-k{font-family:var(--serif);font-size:16.5px;color:var(--sage-deep);margin:28px 0 14px;padding-top:20px;border-top:1px dashed var(--line)}
 .preview-text{background:#F6F2EA;border:1px dashed #DDD2C0;border-radius:6px;padding:14px 16px;font-size:14px;color:var(--ink-soft);white-space:pre-wrap;font-family:var(--sans);margin-top:8px;display:none}
 .preview-text.show{display:block}
 
@@ -322,6 +328,7 @@ footer{background:#EFEBE2;border-top:1px solid var(--line);padding:44px 0 40px;c
   .only-mo{display:inline}
   .channel-head{flex-direction:column;align-items:flex-start;gap:6px;margin-top:42px}
   .consult-band{flex-direction:column;align-items:flex-start;padding:28px 26px;gap:20px}
+  .consult-band .band-actions{width:100%}
   .consult-band .btn{width:100%}
   .newsletter{padding:60px 0 56px}
   .news-form{flex-direction:column;border-radius:18px;padding:14px;gap:12px}
@@ -580,8 +587,8 @@ footer{background:#EFEBE2;border-top:1px solid var(--line);padding:44px 0 40px;c
         <div class="card-body">
           <p class="card-time">천천히, 편하게</p>
           <h3>혼자 고민하지 마세요 — 1:1 피부·건강 상담</h3>
-          <p class="card-ex">피부 고민도, 검진표 이야기도, AI 배우는 일도 함께 보면 덜 어렵습니다. 궁금한 점을 남겨 주시면 인스타그램 DM으로 답장드려요.</p>
-          <button class="btn btn-sage" data-consult-open style="align-self:flex-start">상담 신청하기 <span aria-hidden="true">→</span></button>
+          <p class="card-ex">피부 고민도, 검진표 이야기도, AI 배우는 일도 함께 보면 덜 어렵습니다. 아래 버튼을 누르면 카카오톡 1:1 오픈채팅으로 바로 이어집니다.</p>
+          <a class="btn btn-sage" href="https://open.kakao.com/o/sDP01VYi" target="_blank" rel="noopener noreferrer" style="align-self:flex-start">카카오톡으로 상담 신청하기 <span aria-hidden="true">↗</span></a>
         </div>
       </article>
     </div>
@@ -635,9 +642,12 @@ footer{background:#EFEBE2;border-top:1px solid var(--line);padding:44px 0 40px;c
       <div class="consult-band reveal" id="consult">
         <div>
           <h4>피부 고민, 검진표, AI 배우기 — 같이 보면 덜 어렵습니다</h4>
-          <p>개인 연락처는 페이지에 두지 않았습니다. ‘1:1 상담 신청’을 누르시면 신청서가 열리고, 인스타그램 DM으로 답장드려요.</p>
+          <p>개인 연락처는 페이지에 두지 않았습니다. 아래 ‘1:1 상담 신청’을 누르시면 카카오톡 1:1 오픈채팅이 새 창으로 열립니다.</p>
         </div>
-        <button class="btn" data-consult-open>1:1 상담 신청 <span aria-hidden="true">→</span></button>
+        <div class="band-actions">
+          <a class="btn" href="https://open.kakao.com/o/sDP01VYi" target="_blank" rel="noopener noreferrer">1:1 상담 신청 <span aria-hidden="true">↗</span></a>
+          <button class="band-link" type="button" data-consult-open>할 말을 미리 적어 두기</button>
+        </div>
       </div>
     </div>
   </section>
@@ -654,7 +664,7 @@ footer{background:#EFEBE2;border-top:1px solid var(--line);padding:44px 0 40px;c
       </form>
       <p class="news-msg" id="newsMsg" role="status" aria-live="polite"></p>
       <p class="news-note">이 화면은 시안(미리보기)입니다 · 실제 발송은 정식 오픈 때 연결됩니다.</p>
-      <p class="news-alt">지금은 <a href="https://www.instagram.com/johyunju4143/" target="_blank" rel="noopener noreferrer">인스타그램</a>에서 가장 먼저 소식을 전해드리고 있어요.</p>
+      <p class="news-alt">지금은 <a href="https://www.instagram.com/johyunju4143/" target="_blank" rel="noopener noreferrer">인스타그램</a>에서 가장 먼저 소식을 전해드리고 있어요. 안부나 상담은 <a href="https://open.kakao.com/o/sDP01VYi" target="_blank" rel="noopener noreferrer">카카오톡 1:1 오픈채팅</a>으로 남겨 주셔도 좋아요.</p>
     </div>
   </section>
 </main>
@@ -693,28 +703,26 @@ footer{background:#EFEBE2;border-top:1px solid var(--line);padding:44px 0 40px;c
     <div class="consult-inner">
       <p class="eyebrow">1:1 Consultation</p>
       <h2 id="consultTitle">1:1 피부·건강 상담</h2>
-      <p class="sub">궁금한 점을 편하게 적어 주세요. 신청 내용을 복사해 인스타그램 DM으로 보내시면, 우럭여사가 확인하고 답장드립니다.</p>
+      <p class="sub">카카오톡 1:1 오픈채팅으로 편하게 이야기 나눠요. 아래 버튼을 누르면 새 창에서 채팅방이 열리고, 우럭여사가 직접 답장드립니다.</p>
+      <div class="consult-direct">
+        <a class="btn btn-primary btn-lg" id="consultKakao" href="https://open.kakao.com/o/sDP01VYi" target="_blank" rel="noopener noreferrer">카카오톡 1:1 오픈채팅 열기 <span aria-hidden="true">↗</span></a>
+      </div>
       <form id="consultForm">
+        <p class="form-k">할 말을 미리 적어 두고 복사해 가실래요? (선택)</p>
         <div class="field">
           <label for="cName">성함 (또는 닉네임)</label>
-          <input id="cName" name="name" type="text" placeholder="예: 김정숙" autocomplete="name" required>
-        </div>
-        <div class="field">
-          <label for="cInsta">인스타그램 아이디 <span style="font-weight:400;color:var(--muted)">(선택)</span></label>
-          <input id="cInsta" name="insta" type="text" placeholder="예: @johyunju4143" autocomplete="off">
-          <p class="hint">답장을 받으실 아이디가 있다면 적어 주세요. 없으시면 DM으로 바로 답장드립니다.</p>
+          <input id="cName" name="name" type="text" placeholder="예: 김정숙" autocomplete="name">
         </div>
         <div class="field">
           <label for="cMsg">궁금한 점</label>
-          <textarea id="cMsg" name="message" placeholder="예: 겨울에 목이 유난히 건조한데 어떤 순서로 관리하면 좋을까요?" required></textarea>
+          <textarea id="cMsg" name="message" placeholder="예: 겨울에 목이 유난히 건조한데 어떤 순서로 관리하면 좋을까요?"></textarea>
         </div>
         <div class="consult-actions">
-          <button class="btn btn-primary" type="submit">신청 내용 복사하고 DM 열기</button>
-          <button class="btn btn-ghost" type="button" id="consultCopyOnly">내용만 복사하기</button>
+          <button class="btn btn-ghost" type="submit">적어 둔 내용 복사하기</button>
         </div>
         <p class="consult-status" id="consultStatus" role="status" aria-live="polite"></p>
         <div class="preview-text" id="consultPreview"></div>
-        <p class="consult-note">작성하신 내용은 이 화면 밖으로 저절로 전송되지 않습니다. 복사한 뒤 인스타그램 DM 창에 붙여넣어 주세요. 개인 휴대폰 번호는 페이지에 표시하지 않습니다.</p>
+        <p class="consult-note">적어 두신 내용은 이 화면 밖으로 저절로 전송되지 않습니다. 복사한 뒤 위의 ‘카카오톡 1:1 오픈채팅 열기’를 눌러 채팅창에 붙여넣어 주세요. 개인 휴대폰 번호는 페이지에 표시하지 않습니다.</p>
       </form>
     </div>
   </div>
@@ -991,7 +999,7 @@ footer{background:#EFEBE2;border-top:1px solid var(--line);padding:44px 0 40px;c
     });
     title.textContent = NAMES[f] || "이번 호의 이야기";
     countEl.textContent = f === "1:1 상담"
-      ? "궁금한 점을 남겨 주시면 인스타그램 DM으로 답장드려요"
+      ? "카카오톡 1:1 오픈채팅에서 바로 이야기하실 수 있어요"
       : shown + "편의 이야기 · 천천히 읽어 보세요";
   }
   tabs.forEach(function (t) {
@@ -1066,7 +1074,7 @@ footer{background:#EFEBE2;border-top:1px solid var(--line);padding:44px 0 40px;c
   artClose.addEventListener("click", function () { closeLayer(artOverlay); });
 
   /* consult */
-  function openConsult() { openLayer(consOverlay, consSheet, $("#cName")); }
+  function openConsult() { openLayer(consOverlay, consSheet, $("#consultKakao")); }
   $$("[data-consult-open]").forEach(function (el) { el.addEventListener("click", openConsult); });
   consOverlay.addEventListener("click", function (e) { if (e.target === consOverlay) closeLayer(consOverlay); });
   consClose.addEventListener("click", function () { closeLayer(consOverlay); });
@@ -1092,10 +1100,8 @@ footer{background:#EFEBE2;border-top:1px solid var(--line);padding:44px 0 40px;c
   var previewEl = $("#consultPreview");
   function buildText() {
     var name = $("#cName").value.trim();
-    var insta = $("#cInsta").value.trim();
     var msg = $("#cMsg").value.trim();
-    var lines = ["[우럭여사 매거진 1:1 상담 신청]", "성함: " + (name || "-")];
-    if (insta) lines.push("인스타그램: " + insta);
+    var lines = ["[우럭여사 매거진 1:1 상담]", "성함: " + (name || "-")];
     lines.push("", "문의 내용:", msg || "-");
     return lines.join("\n");
   }
@@ -1118,23 +1124,17 @@ footer{background:#EFEBE2;border-top:1px solid var(--line);padding:44px 0 40px;c
   consultForm.addEventListener("submit", function (e) {
     e.preventDefault();
     if (!consultForm.reportValidity()) return;
+    if (!$("#cName").value.trim() && !$("#cMsg").value.trim()) {
+      statusEl.textContent = "성함이나 궁금한 점을 먼저 적어 주세요. 바로 이야기하실 때는 위의 ‘카카오톡 1:1 오픈채팅 열기’를 누르시면 됩니다.";
+      return;
+    }
     var text = buildText();
     previewEl.textContent = text;
     previewEl.classList.add("show");
     copyText(text).then(function (ok) {
       statusEl.textContent = ok
-        ? "신청 내용을 복사했어요. 열리는 인스타그램 DM 창에 붙여넣기(Ctrl+V) 해 주세요."
-        : "신청 내용을 아래에 준비했어요. 직접 복사해 인스타그램 DM으로 보내 주세요.";
-      window.open("https://ig.me/m/johyunju4143", "_blank", "noopener");
-    });
-  });
-  $("#consultCopyOnly").addEventListener("click", function () {
-    if (!consultForm.reportValidity()) return;
-    var text = buildText();
-    previewEl.textContent = text;
-    previewEl.classList.add("show");
-    copyText(text).then(function (ok) {
-      statusEl.textContent = ok ? "신청 내용을 복사했어요. 인스타그램 DM에 붙여넣어 주세요." : "아래 내용을 직접 복사해 주세요.";
+        ? "복사했어요. 위의 ‘카카오톡 1:1 오픈채팅 열기’를 누른 뒤 채팅창에 붙여넣기(Ctrl+V) 해 주세요."
+        : "아래 내용을 직접 복사해 카카오톡 오픈채팅에 붙여넣어 주세요.";
     });
   });
 
