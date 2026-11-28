@@ -380,27 +380,27 @@
     목: {
       lack: '목(木)이 비어 있어요. 시작하는 힘, 새로 벌이는 기운이 조금 약합니다.',
       fix: '초록색 소품, 아침 산책, 화분 하나. 새 일은 봄처럼 천천히 시작해 보세요.',
-      excess: '목이 넘쳐요. 생각이 많아져 우유부단해질 수 있어요. 결정은 하루 안에 끝내는 연습이 약이 됩니다.'
+      excess: '생각이 많아져 우유부단해지기 쉬워요. 결정은 하루 안에 끝내는 연습이 약이 됩니다.'
     },
     화: {
       lack: '화(火)가 비어 있어요. 표현하고 드러내는 기운이 아쉽습니다.',
       fix: '붉은 소품, 햇볕 쬐기, 노래 부르기. 기쁨을 참지 말고 표현해 보세요.',
-      excess: '화가 넘쳐요. 열정이 앞서다 지칠 수 있어요. 저녁엔 일찌감치 불을 끄세요.'
+      excess: '열정이 앞서다 지치기 쉬워요. 저녁엔 일찍 불을 끄고 쉬세요.'
     },
     토: {
       lack: '토(土)가 비어 있어요. 중심을 잡아 주는 안정감이 부족합니다.',
       fix: '규칙적인 식사와 산책, 황토색 소품. 생활 리듬을 먼저 잡으면 운이 붙습니다.',
-      excess: '토가 넘쳐요. 걱정이 많아지고 변동을 두려워하게 돼요. 작은 변화부터 연습해 보세요.'
+      excess: '걱정이 많아지고 변동을 두려워하게 돼요. 작은 변화부터 연습해 보세요.'
     },
     금: {
       lack: '금(金)이 비어 있어요. 정리하고 끊어 내는 힘이 약합니다.',
       fix: '흰색·은색 소품, 서랍 정리, 하루 한 번 결단. 미룬 일을 하나씩 끝내 보세요.',
-      excess: '금이 넘쳐요. 예민하고 날카로워질 수 있어요. 말하기 전에 한 박자 쉬어 가세요.'
+      excess: '예민하고 날카로워지기 쉬워요. 말하기 전에 한 박자 쉬어 가세요.'
     },
     수: {
       lack: '수(水)가 비어 있어요. 쉬어 가는 지혜와 유연함이 아쉽습니다.',
       fix: '물 많이 마시기, 파란 소품, 강이나 바다 산책. 충분히 쉬는 게 곧 재물입니다.',
-      excess: '수가 넘쳐요. 생각이 깊어지다 흐려질 수 있어요. 몸을 먼저 움직이면 머리가 맑아집니다.'
+      excess: '생각이 깊어지다 흐려지기 쉬워요. 몸을 먼저 움직이면 머리가 맑아집니다.'
     }
   };
 
@@ -556,8 +556,14 @@
       counts[elementOfZhi(p.zhi)]++;
     });
     var totalChars = input.timeUnknown ? 6 : 8;
+    var rawPct = ELS.map(function (el) { return (counts[el] / totalChars) * 100; });
+    var pcts = rawPct.map(Math.floor);
+    var rest = 100 - pcts.reduce(function (a, b) { return a + b; }, 0);
+    var order = rawPct.map(function (v, i) { return { i: i, f: v - Math.floor(v) }; })
+      .sort(function (a, b) { return b.f - a.f; });
+    for (var oi = 0; oi < rest; oi++) pcts[order[oi % 5].i]++;
     var stats = {};
-    ELS.forEach(function (el) { stats[el] = { count: counts[el], pct: pct(counts[el], totalChars) }; });
+    ELS.forEach(function (el, i) { stats[el] = { count: counts[el], pct: pcts[i] }; });
     var missing = ELS.filter(function (el) { return counts[el] === 0; });
     var sorted = ELS.slice().sort(function (a, b) { return counts[b] - counts[a]; });
     var strongest = sorted[0], weakest = sorted[4];
@@ -630,7 +636,7 @@
 
     var elementLine = chart.missing.length
       ? '사주에 ' + chart.missing.join('·') + ' 기운이 비어 있어요. ' + EL_ADVICE[chart.missing[0]].fix
-      : chart.strongest + ' 기운이 가장 왕성해요. ' + EL_ADVICE[chart.strongest].excess;
+      : '사주에 ' + chart.strongest + ' 기운이 가장 많아요(' + chart.elements[chart.strongest].pct + '%). ' + EL_ADVICE[chart.strongest].excess;
 
     var moneyKey = null, jobKey = null, loveKey = null;
     var keys = Object.keys(chart.shiShen).filter(function (k) { return k !== 'day'; });
@@ -647,6 +653,12 @@
       strongLine,
       elementLine
     ];
+
+    /* 가장 강한 십신 */
+    var shiCount = {};
+    keys.forEach(function (k) { var v = chart.shiShen[k]; if (v) shiCount[v] = (shiCount[v] || 0) + 1; });
+    var dominantShi = Object.keys(shiCount).sort(function (x, y) { return shiCount[y] - shiCount[x]; })[0] || null;
+    var dominantTheme = dominantShi ? SISIN[dominantShi] : null;
 
     return {
       summary: summary,
@@ -667,6 +679,8 @@
       luckyPlace: p.luckyPlace,
       elementLine: elementLine,
       strongLine: strongLine,
+      dominantShi: dominantShi,
+      dominantTheme: dominantTheme,
       marriageNote: (function () {
         if (chart.input.married === 'single') return '아직 짝을 기다리는 사주라면, ' + pick(['정(丁)과 임(壬), 무(戊)와 계(癸)처럼 서로를 채워 주는 사람', '말보다 행동으로 챙겨 주는 사람', '내 속도를 맞춰 주는 사람'], s) + '이 인연이 됩니다.';
         if (chart.input.married === 'married') return '배우자와의 사이에서는 ' + pick(['고마움을 말로 표현할 때 운이 트여요', '함께하는 작은 루틴이 관계를 지켜 줍니다', '한 달에 한 번 둘만의 시간을 가지면 금상첨화예요'], s >> 3) + '.';

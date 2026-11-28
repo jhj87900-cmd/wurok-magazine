@@ -382,7 +382,7 @@
       '<span class="chip">주의 · ' + esc(a.caution) + '</span>' +
       '<span class="chip cool">럭키 컬러 · ' + esc(a.luckyColor) + '</span>' +
       '<span class="chip cool">럭키 장소 · ' + esc(a.luckyPlace) + '</span></div>' +
-      '<p style="margin-top:12px">' + esc(a.elementLine) + '</p></div>' +
+      '<p style="margin-top:12px">' + esc(a.charm) + '</p></div>' +
       '</div>' +
 
       '<div class="tabpane" data-pane="personality">' +
@@ -399,8 +399,9 @@
 
       '<div class="tabpane" data-pane="money">' +
       '<div class="soft"><h3>재물 그릇</h3><p>' + esc(a.money) + '</p></div>' +
-      '<div class="soft"><h3>돈이 들어오는 길</h3><p>' + esc(a.strongLine) + '</p>' +
-      '<p class="helper">' + esc(chart.strongest) + ' 기운이 가장 강해요. ' + esc(E.EL_ADVICE[chart.strongest].excess) + '</p></div>' +
+      '<div class="soft"><h3>돈이 들어오는 길</h3>' +
+      (a.dominantTheme ? '<p>이 사주에서 가장 강한 기운은 <b>' + esc(a.dominantShi) + '</b> — ' + esc(a.dominantTheme.key) + '.</p><p>' + esc(a.dominantTheme.money) + '</p>' : '') +
+      '<p class="helper">' + esc(a.strongLine) + '</p></div>' +
       '</div>' +
 
       '<div class="tabpane" data-pane="job">' +
