@@ -295,10 +295,11 @@
   }
 
   function headBlock(chart) {
+    var age = E.ageOf(chart);
     return '<div class="result-head">' +
-      '<div class="who">' + esc(chart.solarText) + '</div>' +
+      '<div class="who">' + esc(chart.solarText) + (chart.input.calendar === 'solar' ? ' · ' + esc(chart.lunarText) : '') + '</div>' +
       '<div class="big">' + esc(chart.profile.emoji + ' ' + chart.profile.title) + '</div>' +
-      '<div class="badge">' + chart.ilju + '일주 · ' + chart.shengXiao + '띠 · ' + chart.input.year + '년생</div>' +
+      '<div class="badge">' + chart.ilju + '일주 · ' + chart.shengXiao + '띠 · 만 ' + age + '세</div>' +
       '</div>';
   }
 
