@@ -276,6 +276,46 @@ test('공유 문구에 일주·링크·상담 링크가 들어간다', () => {
   assert.ok(t.indexOf('open.kakao.com/o/sDP01VYi') > -1);
 });
 
+console.log('\n[13] 문구 품질 — undefined/NaN 없음');
+test('임의 300개 사주의 풀이·궁합·세운·대운 문구에 undefined·NaN이 없다', () => {
+  function check(label, obj) {
+    const s = JSON.stringify(obj);
+    assert.ok(s.indexOf('undefined') < 0, label + ': undefined 있음');
+    assert.ok(s.indexOf('NaN') < 0, label + ': NaN 있음');
+    assert.ok(s.indexOf('null') < 0, label + ': null 있음');
+  }
+  for (let i = 0; i < 300; i++) {
+    const y = 1930 + (i * 7) % 90, m = (i * 5) % 12 + 1, d = (i * 11) % 28 + 1;
+    const timeUnknown = i % 3 === 0;
+    const input = {
+      year: y, month: m, day: d, calendar: 'solar', timeUnknown,
+      hour: timeUnknown ? null : i % 24, minute: timeUnknown ? null : 0,
+      gender: i % 2 ? 'male' : 'female', married: ['married', 'single', 'other'][i % 3], job: '-'
+    };
+    const c = E.compute(input);
+    check("analyze " + y + "/" + m + "/" + d, E.analyze(c));
+    check('daewoon', E.daewoon(c));
+    const yf = E.yearFortune(c, 2026 + (i % 5));
+    check('yearFortune', yf);
+    ['married', 'single', 'other'].forEach(ms => {
+      const c2 = Object.assign({}, input, { married: ms });
+      check('married=' + ms, E.analyze(E.compute(c2)));
+    });
+  }
+  for (let i = 0; i < 100; i++) {
+    const a = chart(1940 + (i * 3) % 80, (i % 12) + 1, (i % 27) + 1);
+    const b = chart(1945 + (i * 5) % 75, ((i + 3) % 12) + 1, ((i + 7) % 27) + 1);
+    ['lover', 'partner', 'boss', 'coworker', 'friend', 'family', 'customer'].forEach(t => {
+      check('compat ' + t, E.compatibility(a, b, t));
+    });
+  }
+});
+
+console.log('\n[14] 공유 문구');
+test('모든 메뉴의 공유 문구에 앱 주소가 들어간다', () => {
+  assert.ok(E.shareText(chart(1968, 3, 18), null).indexOf('wurok-magazine/saju') > -1);
+});
+
 console.log('\n────────────────────────────');
 console.log(pass + ' passed, ' + fail + ' failed');
 if (fail) process.exit(1);

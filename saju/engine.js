@@ -493,7 +493,7 @@
     for (var i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = (h * 16777619) >>> 0; }
     return h;
   }
-  function pick(arr, seed) { return arr[seed % arr.length]; }
+  function pick(arr, seed) { var i = Math.abs(Math.floor(seed || 0)) % arr.length; return arr[i]; }
   function pad(n) { return n < 10 ? '0' + n : '' + n; }
   function daysInMonth(y, m) {
     return [31, ((y % 4 === 0 && y % 100 !== 0) || y % 400 === 0) ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][m - 1];
