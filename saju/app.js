@@ -280,6 +280,8 @@
     }).join('') + '</div>';
   }
 
+  var PILLAR_HELP = '<p class="helper" style="margin-top:8px">일주는 나, 년주는 초년·조상, 월주는 청년·부모, 시주는 말년·자식의 자리예요.</p>';
+
   function elementBars(chart) {
     return '<div class="elements"><h3>오행의 균형 — ' + (chart.input.timeUnknown ? '6글자 기준' : '8글자 기준') + '</h3>' +
       ELS.map(function (el) {
@@ -370,7 +372,7 @@
 
     var tabs = [['summary', '요약'], ['personality', '성격'], ['love', '연애'], ['money', '재물'], ['job', '직업'], ['mbti', 'MBTI'], ['share', '공유']];
 
-    var pHtml = headBlock(chart) + pillarGrid(chart) + elementBars(chart) +
+    var pHtml = headBlock(chart) + pillarGrid(chart) + PILLAR_HELP + elementBars(chart) +
       '<div class="quote"><p class="k">오늘의 한마디</p><p class="v">' + esc(a.summary[0]) + '</p></div>' +
       '<div class="quote" style="background:linear-gradient(135deg,#F3F7F1,#EFF4F7)"><p class="k">일주 한 줄</p><p class="v">' + esc(chart.iljuText) + '</p></div>' +
       tabBar(tabs) +
