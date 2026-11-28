@@ -663,7 +663,7 @@
     return {
       summary: summary,
       personality: p.personality.concat([
-        '강점은 ' + p.strength + '. 다만 ' + p.caution + '는 점, 이건 미리 알고 다스리면 훨씬 편해져요.'
+        '강점은 ' + p.strength + '. 다만 ' + p.caution + ' — 이 점만 미리 알고 다스리면 훨씬 편해져요.'
       ]),
       charm: p.charm,
       love: p.love + (loveKey ? ' 사주 속 ' + loveKey + '의 기운이 연애에서 ' + SISIN[loveKey].key + ' 쪽으로 작용해요.' : ''),
@@ -883,7 +883,8 @@
   function shareText(chart, analysis) {
     return [
       '🔮 우럭여사의 도파민 사주',
-      chart.input.year + '.' + chart.input.month + '.' + chart.input.day + ' ' + (chart.input.timeUnknown ? '(시간 모름)' : pad(chart.input.hour) + ':' + pad(chart.input.minute)) + '생',
+      chart.input.year + '.' + chart.input.month + '.' + chart.input.day + '생' +
+        (chart.input.timeUnknown ? ' (시간 모름)' : ' ' + pad(chart.input.hour) + ':' + pad(chart.input.minute)),
       '일주: ' + chart.ilju + ' — ' + chart.iljuText,
       '타고난 기운: ' + chart.profile.title + ' (' + chart.profile.mbti + ')',
       '오행: ' + ELS.map(function (el) { return el + ' ' + chart.elements[el].count; }).join(' · '),

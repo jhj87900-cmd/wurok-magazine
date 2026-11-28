@@ -8,7 +8,7 @@
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var ELS = ['목', '화', '토', '금', '수'];
-  var EL_COLOR = { 목: '#6E9A74', 화: '#D0796F', 토: '#C0A065', 금: '#9C97AA', 수: '#6E8FAE' };
+  var EL_COLOR = { 목: '#4F7A58', 화: '#B85F55', 토: '#95723A', 금: '#7A7590', 수: '#4E7292' };
   var EL_SOFT = { 목: '#E9F1E6', 화: '#FBE9E4', 토: '#F7EEDD', 금: '#EFEDF4', 수: '#E7EFF5' };
 
   function esc(s) {
@@ -404,7 +404,7 @@
       '<div class="soft"><h3>재물 그릇</h3><p>' + esc(a.money) + '</p></div>' +
       '<div class="soft"><h3>돈이 들어오는 길</h3>' +
       (a.dominantTheme ? '<p>이 사주에서 가장 강한 기운은 <b>' + esc(a.dominantShi) + '</b> — ' + esc(a.dominantTheme.key) + '.</p><p>' + esc(a.dominantTheme.money) + '</p>' : '') +
-      '<p class="helper">' + esc(a.strongLine) + '</p></div>' +
+      '</div>' +
       '</div>' +
 
       '<div class="tabpane" data-pane="job">' +
