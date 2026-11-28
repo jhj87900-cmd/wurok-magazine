@@ -454,7 +454,6 @@
       '<div class="result-head"><div class="who">' + esc(r.relLabel) + '</div>' +
       '<div class="big">' + esc(r.gradeEmoji + ' ' + r.grade) + '</div></div>' +
       '<div class="score-card"><div class="ring" style="--p:' + r.score + '%"><div class="in"><b>' + r.score + '</b><small>점</small></div></div>' +
-      '<p class="grade">' + esc(r.gradeEmoji + ' ' + r.grade) + '</p>' +
       '<p class="helper">같은 생년월일이라도 시간에 따라 조금 달라질 수 있어요. 재미로 봐 주세요.</p></div>' +
 
       '<div class="two" style="margin-top:6px">' +
@@ -478,8 +477,10 @@
      ============================================================ */
   function renderYear(chart, year) {
     var root = $('#result-body');
+    var nowY = new Date().getFullYear();
     var years = [];
-    for (var y = year - 1; y <= year + 2; y++) years.push(y);
+    for (var y = year - 1; y <= year + 2; y++) { if (y >= nowY) years.push(y); }
+    if (!years.length) years = [year];
 
     function draw(selYear) {
       var f = E.yearFortune(chart, selYear);
@@ -495,7 +496,7 @@
 
       root.innerHTML =
         '<div class="result-head"><div class="who">' + chart.input.year + '.' + chart.input.month + '.' + chart.input.day + '생 · ' + chart.ilju + '일주</div>' +
-        '<div class="big">' + selYear + '년 ' + f.grade + '</div>' +
+        '<div class="big">' + selYear + '년, ' + f.grade + '</div>' +
         '<div class="badge">' + f.ganZhi + '년 · ' + f.shengXiao + '의 해 · ' + f.score + '점</div></div>' +
         '<div class="tabs" style="position:static">' + years.map(function (yy) {
           return '<button type="button" data-y="' + yy + '" class="' + (yy === selYear ? 'on' : '') + '">' + yy + '년</button>';
