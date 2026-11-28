@@ -290,7 +290,7 @@
           '<span class="bar"><i style="width:' + Math.max(s.pct, 2) + '%;background:linear-gradient(90deg,' + EL_COLOR[el] + '99,' + EL_COLOR[el] + ')"></i></span>' +
           '<span class="num">' + s.count + '개 · ' + s.pct + '%</span></div>';
       }).join('') +
-      (chart.missing.length ? '<p class="helper" style="margin-top:12px">' + chart.missing.join('·') + ' 기운이 비어 있어요 — ' + esc(E.EL_ADVICE[chart.missing[0]].fix) + '</p>' : '') +
+      (chart.missing.length ? '<p class="helper" style="margin-top:12px">' + chart.missing.join('·') + ' 기운이 비어 있어요.</p>' : '') +
       '</div>';
   }
 
