@@ -885,7 +885,7 @@
       '🔮 우럭여사의 도파민 사주',
       chart.input.year + '.' + chart.input.month + '.' + chart.input.day + '생' +
         (chart.input.timeUnknown ? ' (시간 모름)' : ' ' + pad(chart.input.hour) + ':' + pad(chart.input.minute)),
-      '일주: ' + chart.ilju + ' — ' + chart.iljuText,
+      '일주: ' + chart.ilju + ' (' + chart.iljuText + ')',
       '타고난 기운: ' + chart.profile.title + ' (' + chart.profile.mbti + ')',
       '오행: ' + ELS.map(function (el) { return el + ' ' + chart.elements[el].count; }).join(' · '),
       analysis ? '한마디: ' + analysis.summary[0] : '',

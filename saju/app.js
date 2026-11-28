@@ -419,7 +419,7 @@
       '<div class="grade" style="font-size:40px;letter-spacing:.06em">' + esc(a.mbti) + '</div>' +
       '<p class="helper">사주로 본 성향과 가장 닮은 MBTI예요</p></div>' +
       '<div class="soft"><h3>왜 ' + esc(a.mbti) + '일까요?</h3><p>' + esc(a.mbtiWhy) + '</p>' +
-      '<p>' + esc(chart.profile.strength) + '이 강점이고, ' + esc(chart.profile.caution) + '는 조심할 점이에요.</p></div>' +
+      '<p>' + esc(chart.profile.strength) + '이 강점이고, ' + esc(chart.profile.caution) + ' — 이 점은 조심할 부분이에요.</p></div>' +
       '</div>' +
 
       '<div class="tabpane" data-pane="share">' + shareRow(E.shareText(chart, a), '공유') + '</div>' +
@@ -555,10 +555,9 @@
       '<div class="badge">' + cur.ganZhi + ' 대운 · ' + cur.startYear + '~' + cur.endYear + '년 (만 ' + cur.startAge + '~' + cur.endAge + '세)</div></div>' +
 
       '<div class="quote"><p class="k">지금 흐르는 10년</p><p class="v">' + esc(cur.line) + '</p></div>' +
-      '<div class="soft"><h3>이 대운에 하면 좋은 일</h3><p>' + esc(cur.theme.money) + '</p><p>' + esc(cur.theme.job) + '</p></div>' +
+      '<div class="soft"><h3>이 대운에 하면 좋은 일</h3><p>' + esc(cur.theme.money) + '</p><p>' + esc(cur.theme.love) + '</p></div>' +
 
       (d.past.length ? '<div class="soft"><h3>지나온 대운</h3>' + d.past.map(function (x) { return dwRow(x, false); }).join('') + '</div>' : '') +
-      '<div class="soft"><h3>지금</h3>' + dwRow(cur, true) + '</div>' +
       (d.future.length ? '<div class="soft"><h3>앞으로 올 대운</h3>' + d.future.map(function (x) { return dwRow(x, false); }).join('') + '</div>' : '') +
 
       '<div class="soft"><h3>대운은 이렇게 봐요</h3><p>대운은 10년마다 찾아오는 큰 계절이에요. 그 계절에 어떤 기운이 들어오는지 보면, 언제 힘을 빼고 언제 밀어붙일지 알 수 있어요.</p>' +
