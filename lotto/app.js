@@ -58,7 +58,7 @@
     var t0 = new Date(today.getFullYear(), today.getMonth(), today.getDate());
     var diff = Math.round((ymdDate(next.date) - t0) / 86400000);
     var dday = diff === 0 ? "오늘" : (diff > 0 ? "D-" + diff : "마감");
-    $("latestNext").innerHTML = "다음 추첨 <b>" + dday + "</b> · 제" + next.round + "회 <span class=\"nowrap\">" + koDate(next.date, true) + "</span>";
+    $("latestNext").innerHTML = "<span>다음 추첨 <b>" + dday + "</b></span><span class=\"nowrap\">제" + next.round + "회 " + koDate(next.date, true) + "</span>";
   }
 
   /* ---------- 번호판 ---------- */
