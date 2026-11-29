@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>우럭여사 무료 도구 — 도파민 사주 · 행운 로또</title>
+<meta name="description" content="우럭여사의 도파민 사주와 행운 로또(동행복권 6/45 번호 생성기)를 한 화면에서 탭으로 바꿔 가며 쓸 수 있는 무료 도구 모음. 회원가입 없이, 입력한 내용은 브라우저 안에서만.">
+<meta name="theme-color" content="#FBF6EE">
+<meta property="og:title" content="우럭여사 무료 도구 — 도파민 사주 · 행운 로또">
+<meta property="og:description" content="사주와 로또를 한 화면에서. 큰 탭으로 바로 바꿔 쓰는 우럭여사의 무료 도구 모음.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23FBE7D2'/%3E%3Cstop offset='1' stop-color='%23E4EFE3'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='32' y='45' font-size='32' text-anchor='middle'%3E%F0%9F%8D%80%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{
+  --cream:#FBF6EE;--paper:#FFFDFB;--ink:#362C27;--ink-soft:#5B4E46;--muted:#877668;
+  --gold:#B98A4E;--gold-deep:#8A5F2E;--gold-soft:#F3E2CB;
+  --rose:#CB8A7F;--rose-deep:#A55A50;--sage:#6E9279;--sage-deep:#4B5A47;
+  --line:#E9DCCB;
+  --serif:"Noto Serif KR","Nanum Myeongjo",serif;
+  --sans:"Pretendard Variable",Pretendard,"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{
+  margin:0;display:flex;flex-direction:column;overflow:hidden;
+  color:var(--ink);font-family:var(--sans);font-size:18px;line-height:1.7;letter-spacing:-.01em;
+  background:var(--cream);
+  background-image:
+    radial-gradient(110% 60% at 6% 0%,#FBE8D9 0%,rgba(251,232,217,0) 55%),
+    radial-gradient(110% 60% at 96% 4%,#E9EFE2 0%,rgba(233,239,226,0) 55%);
+  -webkit-font-smoothing:antialiased;
+}
+a{color:inherit}
+button{font-family:inherit;color:inherit}
+:focus-visible{outline:3px solid rgba(185,138,78,.7);outline-offset:2px;border-radius:12px}
+
+/* ---------- 머리 ---------- */
+.lucky-head{flex:0 0 auto;background:rgba(255,253,249,.94);border-bottom:1px solid var(--line);
+  box-shadow:0 10px 24px -26px rgba(90,64,44,.9);padding-top:env(safe-area-inset-top);z-index:5}
+.head-in{max-width:920px;margin:0 auto;padding:9px 14px 10px}
+.brand{display:flex;align-items:center;gap:9px;margin-bottom:8px}
+.mark{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:16px;
+  background:linear-gradient(150deg,#FBEFE4,#E7EFE3);border:1px solid rgba(185,138,78,.26);flex:0 0 auto}
+.brand-tx{display:flex;align-items:baseline;gap:8px;min-width:0}
+.brand-tx b{font-family:var(--serif);font-size:16.5px;font-weight:600;color:var(--gold-deep);letter-spacing:-.01em;white-space:nowrap}
+.brand-tx span{font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;background:rgba(244,235,223,.75);
+  border:1px solid var(--line);border-radius:999px;padding:5px}
+.tab{
+  appearance:none;border:1px solid transparent;background:transparent;cursor:pointer;
+  min-height:52px;border-radius:999px;padding:0 8px;
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  font-size:16.5px;font-weight:700;letter-spacing:-.02em;color:var(--ink-soft);
+  transition:background .2s,color .2s,box-shadow .2s,transform .12s;white-space:nowrap;
+}
+.tab:active{transform:scale(.985)}
+.tab[aria-selected="true"]{background:#fff;color:var(--gold-deep);
+  box-shadow:0 8px 18px -14px rgba(120,80,40,.9),inset 0 0 0 1px rgba(185,138,78,.32)}
+.tab .emoji{font-size:17px}
+
+/* ---------- 화면 ---------- */
+.stage{position:relative;flex:1 1 auto;min-height:0;background:var(--paper)}
+.pane{position:absolute;inset:0}
+.pane[hidden]{display:none}
+.pane iframe{display:block;width:100%;height:100%;border:0;background:var(--paper)}
+.loading{position:absolute;inset:0;display:grid;place-items:center;background:var(--paper);z-index:2;
+  font-size:15.5px;color:var(--muted);text-align:center}
+.loading[hidden]{display:none}
+.spin{width:26px;height:26px;margin:0 auto 10px;border-radius:50%;border:2.5px solid #EADCCB;border-top-color:var(--gold);animation:sp .9s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+
+/* ---------- 바닥 ---------- */
+.lucky-foot{flex:0 0 auto;border-top:1px solid var(--line);background:rgba(255,253,249,.97);
+  padding:8px 12px calc(8px + env(safe-area-inset-bottom))}
+.foot-in{max-width:920px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr auto;gap:8px}
+.fbtn{
+  display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:46px;padding:0 10px;
+  border-radius:999px;text-decoration:none;font-size:14.5px;font-weight:700;letter-spacing:-.02em;
+  border:1px solid transparent;white-space:nowrap;
+}
+.fbtn.kakao{background:#FEE500;color:#3C1E1E}
+.fbtn.mag{background:#fff;border-color:rgba(185,138,78,.42);color:var(--gold-deep)}
+.fbtn.open{background:var(--sage-deep);color:#FBF8F1;padding:0 14px}
+.fbtn:active{transform:scale(.985)}
+
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+@media (min-width:760px){
+  .head-in{padding:13px 20px}
+  .tab{min-height:56px;font-size:17.5px}
+  .brand-tx b{font-size:18px}
+  .fbtn{font-size:15.5px;min-height:48px}
+  .brand{margin-bottom:10px}
+}
+@media (max-height:560px){
+  .brand{margin-bottom:6px}
+  .mark{width:26px;height:26px;font-size:14px}
+  .tab{min-height:44px;font-size:15.5px}
+  .fbtn{min-height:40px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important}}
+</style>
+</head>
+<body>
+
+<header class="lucky-head">
+  <div class="head-in">
+    <div class="brand">
+      <span class="mark" aria-hidden="true">🍀</span>
+      <span class="brand-tx"><b>우럭여사 무료 도구</b><span>사주와 로또, 한 화면에서</span></span>
+    </div>
+    <div class="tabs" role="tablist" aria-label="도구 선택">
+      <button class="tab" id="tab-saju" role="tab" aria-selected="true" aria-controls="pane-saju" data-tab="saju" tabindex="0"><span class="emoji" aria-hidden="true">🔮</span>도파민 사주</button>
+      <button class="tab" id="tab-lotto" role="tab" aria-selected="false" aria-controls="pane-lotto" data-tab="lotto" tabindex="-1"><span class="emoji" aria-hidden="true">🍀</span>행운 로또</button>
+    </div>
+  </div>
+</header>
+
+<main class="stage">
+  <section class="pane" id="pane-saju" role="tabpanel" aria-labelledby="tab-saju">
+    <iframe id="frame-saju" title="우럭여사의 도파민 사주" src="../saju/" allow="clipboard-write"></iframe>
+  </section>
+  <section class="pane" id="pane-lotto" role="tabpanel" aria-labelledby="tab-lotto" hidden>
+    <div class="loading" id="loading-lotto"><div><div class="spin" aria-hidden="true"></div>행운 로또를 불러오고 있어요</div></div>
+    <iframe id="frame-lotto" title="우럭여사의 행운 로또" data-src="../lotto/" allow="clipboard-write"></iframe>
+  </section>
+</main>
+
+<footer class="lucky-foot">
+  <div class="foot-in">
+    <a class="fbtn kakao" href="https://open.kakao.com/o/sDP01VYi" target="_blank" rel="noopener">💬 카톡 1:1 상담</a>
+    <a class="fbtn mag" href="https://jhj87900-cmd.github.io/wurok-magazine/">📖 우럭여사 매거진</a>
+    <a class="fbtn open" id="openStandalone" href="../saju/" target="_blank" rel="noopener" aria-label="도파민 사주를 새 창에서 크게 보기">↗ 크게</a>
+  </div>
+</footer>
+
+<noscript>
+  <p style="padding:16px">자바스크립트가 꺼져 있어 탭 전환이 되지 않습니다. <a href="../saju/">도파민 사주</a> · <a href="../lotto/">행운 로또</a>로 바로 가실 수 있어요.</p>
+</noscript>
+
+<script>
+(function () {
+  "use strict";
+  var TABS = {
+    saju: { btn: "tab-saju", pane: "pane-saju", href: "../saju/", name: "도파민 사주" },
+    lotto: { btn: "tab-lotto", pane: "pane-lotto", href: "../lotto/", name: "행운 로또" }
+  };
+  var current = "saju";
+  var frameLotto = document.getElementById("frame-lotto");
+  var loading = document.getElementById("loading-lotto");
+
+  function syncUrl(name) {
+    try {
+      var u = new URL(location.href);
+      u.searchParams.set("tab", name);
+      history.replaceState(null, "", u.pathname + u.search + u.hash);
+    } catch (e) {}
+  }
+
+  function setTab(name) {
+    if (!TABS[name]) name = "saju";
+    current = name;
+    Object.keys(TABS).forEach(function (k) {
+      var t = TABS[k];
+      var btn = document.getElementById(t.btn);
+      var pane = document.getElementById(t.pane);
+      var on = k === name;
+      btn.setAttribute("aria-selected", on ? "true" : "false");
+      btn.tabIndex = on ? 0 : -1;
+      pane.hidden = !on;
+    });
+    // 로또 화면은 처음 열 때 불러온다(사주를 먼저 가볍게 띄우기 위해).
+    if (name === "lotto" && !frameLotto.getAttribute("src")) {
+      frameLotto.addEventListener("load", function () { loading.hidden = true; }, { once: true });
+      frameLotto.setAttribute("src", frameLotto.getAttribute("data-src"));
+    }
+    var open = document.getElementById("openStandalone");
+    open.href = TABS[name].href;
+    open.setAttribute("aria-label", TABS[name].name + "를 새 창에서 크게 보기");
+    syncUrl(name);
+    // 탭을 바꾸면 그 도구 화면은 맨 위부터 보여 준다.
+    var f = document.querySelector("#" + TABS[name].pane + " iframe");
+    if (f && f.contentWindow) {
+      try { f.contentWindow.scrollTo(0, 0); } catch (e) {}
+    }
+  }
+
+  document.querySelector(".tabs").addEventListener("click", function (ev) {
+    var btn = ev.target.closest("[data-tab]");
+    if (btn) setTab(btn.getAttribute("data-tab"));
+  });
+
+  document.querySelector(".tabs").addEventListener("keydown", function (ev) {
+    if (ev.key !== "ArrowLeft" && ev.key !== "ArrowRight") return;
+    ev.preventDefault();
+    var next = current === "saju" ? "lotto" : "saju";
+    setTab(next);
+    document.getElementById(TABS[next].btn).focus();
+  });
+
+  var start = "saju";
+  try {
+    var p = new URL(location.href).searchParams.get("tab");
+    if (p && TABS[p]) start = p;
+  } catch (e) {}
+  setTab(start);
+})();
+</script>
+</body>
+</html>

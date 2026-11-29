@@ -156,6 +156,35 @@ nav.tabs{padding-bottom:14px}
 .card-consult .chip{color:var(--sage-deep)}
 .card-consult h3{color:var(--sage-deep)}
 
+/* ---------- tools (무료 도구) ---------- */
+.tools{padding-top:64px}
+.tool-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.tool-card{
+  position:relative;display:flex;flex-direction:column;overflow:hidden;
+  background:linear-gradient(160deg,#FFFDF9 0%,#FBF6EE 100%);
+  border:1px solid var(--line);border-radius:6px;padding:26px 26px 24px;
+  text-decoration:none;transition:transform .24s,box-shadow .24s,border-color .24s;
+}
+.tool-card::after{content:"";position:absolute;right:-56px;top:-56px;width:170px;height:170px;border-radius:50%;border:1px solid rgba(192,138,134,.2);pointer-events:none}
+.tool-card.lotto::after{border-color:rgba(124,139,114,.24)}
+.tool-card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:#DCD0BE;background:#fff}
+.tool-top{display:flex;align-items:center;gap:14px;margin-bottom:14px;position:relative}
+.tool-ic{flex:0 0 auto;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-size:26px;background:var(--rose-soft);border:1px solid rgba(192,138,134,.28)}
+.tool-card.lotto .tool-ic{background:var(--sage-soft);border-color:rgba(124,139,114,.3)}
+.tool-kicker{display:block;font-size:11.5px;letter-spacing:.18em;font-weight:600;color:var(--terra);margin-bottom:3px}
+.tool-card.lotto .tool-kicker{color:var(--sage-deep)}
+.tool-card h3{font-family:var(--serif);font-size:22px;font-weight:600;letter-spacing:-.025em;margin:0;color:#26221E;line-height:1.35;word-break:keep-all}
+.tool-card p{font-size:15.5px;line-height:1.8;color:var(--ink-soft);margin:0 0 20px;word-break:keep-all}
+.tool-go{
+  margin-top:auto;display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  min-height:58px;padding:0 22px;border-radius:999px;background:var(--rose);color:#FFF9F4;
+  font-size:17px;font-weight:600;letter-spacing:-.01em;transition:background .22s;white-space:nowrap;
+}
+.tool-card:hover .tool-go{background:#AE746E}
+.tool-card.lotto .tool-go{background:var(--sage-deep);color:#FBF8F1}
+.tool-card.lotto:hover .tool-go{background:#3E4B3B}
+.tool-note{margin:18px 0 0;font-size:14px;color:var(--muted);text-align:center;line-height:1.7;word-break:keep-all}
+
 /* ---------- editor ---------- */
 .editor{margin-top:86px;padding:78px 0 72px;background:linear-gradient(180deg,#F4F1E9 0%,#F7F4ED 100%);border-top:1px solid var(--line);border-bottom:1px solid var(--line);position:relative;overflow:hidden}
 .editor::before{content:"";position:absolute;right:-120px;top:-120px;width:420px;height:420px;border:1px solid rgba(192,138,134,.22);border-radius:50%}
@@ -323,6 +352,11 @@ footer{background:#EFEBE2;border-top:1px solid var(--line);padding:44px 0 40px;c
   .card-img,.card-consult .card-art{aspect-ratio:4/3.4}
   .sec-head{flex-direction:column;align-items:flex-start;gap:8px}
   .sec-desc{text-align:left}
+  .tools{padding-top:44px}
+  .tool-grid{grid-template-columns:1fr;gap:14px}
+  .tool-card{padding:22px 22px 20px}
+  .tool-go{width:100%}
+  .tool-card h3{font-size:21px}
   .editor{padding:56px 0 52px;margin-top:60px}
   .editor-grid{grid-template-columns:1fr;gap:30px}
   .editor-photo{max-width:220px;margin:0 auto}
@@ -372,7 +406,7 @@ footer{background:#EFEBE2;border-top:1px solid var(--line);padding:44px 0 40px;c
     <div class="wrap topbar-in">
       <span>2026년 11월 27일 금요일 <span class="dot"></span> VOL. 01</span>
       <span class="topbar-line"><b>오늘의 한 줄</b> · 서두르지 않아도 괜찮은 하루였으면 합니다</span>
-      <a href="#newsletter">안부 소식 받기 →</a>
+      <span class="topbar-links"><a href="#tools">무료 도구</a><span class="dot"></span><a href="#newsletter">안부 소식 받기 →</a></span>
     </div>
   </div>
   <div class="wrap head-main">
@@ -440,6 +474,41 @@ footer{background:#EFEBE2;border-top:1px solid var(--line);padding:44px 0 40px;c
       <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 19V9m5 10V5m5 14v-7m5 7V8" stroke-linecap="round"/></svg><b>건강·이너뷰티</b> 숫자보다 나를 먼저</div>
       <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v8m-3-5h6" stroke-linecap="round"/></svg><b>AI·일상</b> 늦게 배워도 괜찮아요</div>
     </div>
+  </section>
+
+  <section class="tools wrap" id="tools">
+    <div class="sec-head reveal">
+      <div>
+        <p class="eyebrow">Free Tools</p>
+        <h2>우럭여사의 무료 도구</h2>
+      </div>
+      <p class="sec-desc">로그인도, 결제도 없이 바로 써 보세요</p>
+    </div>
+    <div class="tool-grid">
+      <a class="tool-card saju reveal" href="saju/">
+        <div class="tool-top">
+          <span class="tool-ic" aria-hidden="true">🔮</span>
+          <div>
+            <span class="tool-kicker">사주 · 궁합</span>
+            <h3>우럭여사의 도파민 사주</h3>
+          </div>
+        </div>
+        <p>생년월일만 넣으면 사주팔자·오행·연애·재물·직업, 연인·인간관계 궁합, 신년운세와 대운까지. 50·60대도 편하게 보는 큰 글씨 사주.</p>
+        <span class="tool-go">사주 보러 가기 <span aria-hidden="true">→</span></span>
+      </a>
+      <a class="tool-card lotto reveal" href="lotto/">
+        <div class="tool-top">
+          <span class="tool-ic" aria-hidden="true">🍀</span>
+          <div>
+            <span class="tool-kicker">로또 6/45 · 번호 생성</span>
+            <h3>우럭여사의 행운 로또</h3>
+          </div>
+        </div>
+        <p>동행복권 제1252회까지 실제 당첨번호와 최근 100회 통계로 1~5게임. 고정수·제외수, 원터치 복사, 역대 1~5등 대조까지.</p>
+        <span class="tool-go">번호 만들러 가기 <span aria-hidden="true">→</span></span>
+      </a>
+    </div>
+    <p class="tool-note">두 도구 모두 무료이고, 입력한 내용은 브라우저 안에서만 쓰이며 어디에도 저장되지 않습니다.</p>
   </section>
 
   <section class="stories wrap" id="stories">
@@ -677,6 +746,9 @@ footer{background:#EFEBE2;border-top:1px solid var(--line);padding:44px 0 40px;c
       <nav class="foot-links" aria-label="바닥글 메뉴">
         <a href="#cover">표지 이야기</a>
         <a href="#stories">이번 호</a>
+        <a href="#tools">무료 도구</a>
+        <a href="saju/">도파민 사주</a>
+        <a href="lotto/">행운 로또</a>
         <a href="#editor">에디터 노트</a>
         <a href="#consult">1:1 상담</a>
         <a href="#newsletter">안부 소식</a>
