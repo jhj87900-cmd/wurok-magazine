@@ -78,7 +78,7 @@ body{
   background:linear-gradient(180deg,rgba(6,28,21,.34),rgba(6,28,21,.10) 62%,rgba(6,28,21,0));
 }
 .music-btn{
-  pointer-events:none;opacity:0;transform:translateY(-10px);
+  pointer-events:none;opacity:0;visibility:hidden;transform:translateY(-10px);
   display:inline-flex;align-items:center;gap:8px;
   min-height:48px;padding:0 16px;border-radius:999px;
   border:1px solid rgba(235,213,165,.6);
@@ -88,7 +88,7 @@ body{
   box-shadow:0 10px 26px -10px rgba(0,0,0,.85),0 0 0 4px rgba(9,34,25,.18);
   cursor:pointer;transition:opacity .45s ease,transform .45s ease,background .2s,color .2s;
 }
-.music-btn.show{opacity:1;transform:none;pointer-events:auto}
+.music-btn.show{opacity:1;visibility:visible;transform:none;pointer-events:auto}
 .music-btn:active{transform:scale(.96)}
 .music-btn .ico{font-size:19px;line-height:1;min-width:20px;text-align:center}
 .music-btn[aria-pressed="false"]{color:rgba(251,244,228,.7);border-color:rgba(235,213,165,.3)}
@@ -253,7 +253,7 @@ body{
 .sign{margin:16px 0 0;text-align:center;font-family:var(--serif);color:#26443A}
 .sign .date{display:block;font-size:12.5px;letter-spacing:.26em;color:var(--muted);margin-bottom:2px}
 .sign .name{display:block;font-size:21px;font-weight:600;letter-spacing:-.01em;line-height:1.5}
-.sign .name .suffix{font-size:16px;font-weight:500;color:var(--ink-soft);margin-left:7px}
+.sign .name .suffix{font-size:16px;font-weight:500;color:var(--ink-soft)}
 .sign .swash{display:block;width:102px;height:8px;margin:0 auto;opacity:.8}
 
 .card-actions{margin-top:16px;padding-top:15px;border-top:1px dashed rgba(168,129,63,.45)}
@@ -392,7 +392,7 @@ body{
 
       <div class="sign">
         <span class="date">2026 WINTER</span>
-        <span class="name"><span id="signName">우럭여사 · 조현주</span><span class="suffix">드림</span></span>
+        <span class="name"><span id="signName">우럭여사 · 조현주</span> <span class="suffix">드림</span></span>
         <svg class="swash" viewBox="0 0 104 8" aria-hidden="true"><path d="M2 6 C 22 1, 44 1, 60 4 S 90 7, 102 3" fill="none" stroke="#A8813F" stroke-width="1.4" stroke-linecap="round" opacity=".7"/></svg>
       </div>
 
