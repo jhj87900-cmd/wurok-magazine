@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>우럭여사의 행운 로또 🍀 — 실제 당첨번호로 만드는 무료 로또 6/45 번호 생성기</title>
+<meta name="description" content="동행복권 제1252회까지 실제 당첨번호와 최근 100회 통계로 로또 6/45 번호를 1~5게임 만들어 드려요. 고정수·제외수, 원터치 복사, 역대 1~5등 대조까지. 회원가입 없이 무료.">
+<meta name="theme-color" content="#FBF6EE">
+<meta property="og:title" content="우럭여사의 행운 로또 🍀">
+<meta property="og:description" content="실제 당첨번호 통계로 1~5게임 번호 만들기. 고정수·제외수, 원터치 복사, 역대 1~5등 대조까지 무료로.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23FBE7D2'/%3E%3Cstop offset='1' stop-color='%23E4EFE3'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='32' y='45' font-size='34' text-anchor='middle'%3E%F0%9F%8D%80%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+/* ---------- 기본 ---------- */
+:root{
+  --cream:#FBF6EE;
+  --paper:#FFFDFB;
+  --ink:#362C27;
+  --ink-soft:#5B4E46;
+  --muted:#877668;
+  --gold:#B98A4E;
+  --gold-deep:#8A5F2E;
+  --gold-soft:#F3E2CB;
+  --rose:#CB8A7F;
+  --rose-deep:#A55A50;
+  --sage:#6E9279;
+  --sage-soft:#E4EFE4;
+  --line:#EADCCB;
+  --line-soft:#F4EBDF;
+  --shadow:0 22px 54px -34px rgba(90,64,44,.5);
+  --serif:"Noto Serif KR","Nanum Myeongjo",serif;
+  --sans:"Pretendard Variable",Pretendard,"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  /* 공식 로또 공 색 */
+  --b-y:#FBC400; --b-b:#69C8F2; --b-r:#FF7272; --b-g:#AAAAAA; --b-n:#B0D840;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{
+  margin:0;color:var(--ink);font-family:var(--sans);
+  font-size:19px;line-height:1.72;letter-spacing:-.01em;
+  word-break:keep-all;overflow-wrap:break-word;
+  background:
+    radial-gradient(120% 70% at 8% 0%,#FBE8D9 0%,rgba(251,232,217,0) 55%),
+    radial-gradient(110% 70% at 96% 6%,#E9EFE2 0%,rgba(233,239,226,0) 55%),
+    radial-gradient(120% 60% at 50% 100%,#F6E7DC 0%,rgba(246,231,220,0) 60%),
+    linear-gradient(180deg,#FFF9F1 0%,#FDF5EE 45%,#F8F2EA 100%);
+  min-height:100vh;-webkit-font-smoothing:antialiased;
+}
+img{max-width:100%}
+button{font-family:inherit;color:inherit}
+a{color:inherit}
+.wrap{max-width:720px;margin:0 auto;padding:0 18px 56px}
+@media(min-width:900px){.wrap{max-width:780px;padding:0 26px 72px}}
+:focus-visible{outline:3px solid rgba(185,138,78,.65);outline-offset:3px;border-radius:14px}
+
+/* ---------- 상단 ---------- */
+.top{padding:24px 0 2px;text-align:center}
+.brand{
+  display:inline-flex;align-items:center;gap:8px;
+  font-family:var(--serif);font-weight:600;font-size:16.5px;letter-spacing:.03em;
+  color:var(--gold-deep);background:rgba(255,255,255,.7);
+  border:1px solid rgba(185,138,78,.24);padding:7px 17px;border-radius:999px;
+  backdrop-filter:blur(8px);
+}
+.byline{margin:10px 0 0;font-size:14.5px;color:var(--muted);letter-spacing:.02em}
+
+/* ---------- 히어로 ---------- */
+.hero{text-align:center;padding:20px 4px 2px}
+.hero h1{
+  font-family:var(--serif);font-weight:600;
+  font-size:clamp(29px,7.6vw,40px);line-height:1.32;letter-spacing:-.025em;margin:0 0 12px;color:#3A2D28;
+}
+.hero h1 em{font-style:normal;color:var(--rose-deep)}
+.hero p{margin:0 auto;max-width:27em;color:var(--ink-soft);font-size:17px}
+.hero .stars{font-size:17px;letter-spacing:.5em;color:#D9B98A;margin:14px 0 0}
+
+/* ---------- 카드 공통 ---------- */
+.card{
+  background:linear-gradient(150deg,rgba(255,255,255,.95),rgba(255,252,247,.82));
+  border:1px solid rgba(214,190,164,.44);border-radius:26px;
+  padding:22px 20px;box-shadow:var(--shadow);backdrop-filter:blur(8px);
+  margin-top:18px;
+}
+@media(min-width:600px){.card{padding:26px 26px}}
+.card h2{margin:0;font-family:var(--serif);font-weight:600;font-size:23px;letter-spacing:-.02em;line-height:1.4}
+.card .sub{margin:6px 0 0;font-size:15.5px;color:var(--muted);line-height:1.6}
+
+/* ---------- 최신 회차 ---------- */
+.latest{background:linear-gradient(145deg,#FFF6EC 0%,#FDF0EC 55%,#F3F0E6 100%);border-color:rgba(203,138,127,.34)}
+.latest-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.round-pill{
+  font-family:var(--serif);font-weight:700;font-size:18px;color:#fff;
+  background:linear-gradient(135deg,#C99456,#A76F35);padding:6px 16px;border-radius:999px;
+  box-shadow:0 10px 22px -14px rgba(140,90,30,.9);letter-spacing:.01em;
+}
+.latest-top .when{font-size:16px;color:var(--ink-soft);font-weight:600}
+.latest-top .dday{margin-left:auto;font-size:14px;color:var(--gold-deep);background:rgba(255,255,255,.7);border:1px solid rgba(185,138,78,.28);padding:3px 11px;border-radius:999px}
+.balls{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin:16px 0 6px}
+.latest .balls .ball{--sz:46px;font-size:19px}
+.latest .balls.bonusline{margin-top:9px;gap:8px}
+.bonus-label{font-size:15px;color:var(--muted);letter-spacing:.02em}
+.latest-next .nowrap{white-space:nowrap}
+.ball{
+  --sz:46px;width:var(--sz);height:var(--sz);border-radius:50%;
+  display:inline-flex;align-items:center;justify-content:center;
+  font-weight:700;font-size:19px;letter-spacing:-.02em;
+  box-shadow:inset 0 -3px 7px rgba(0,0,0,.14),0 5px 12px -7px rgba(80,50,20,.5);
+  flex:0 0 auto;position:relative;
+}
+.ball.y{background:radial-gradient(circle at 34% 28%,#FFE375,var(--b-y) 70%);color:#4A3400}
+.ball.b{background:radial-gradient(circle at 34% 28%,#A8E2FA,var(--b-b) 70%);color:#123C50}
+.ball.r{background:radial-gradient(circle at 34% 28%,#FFA2A2,var(--b-r) 70%);color:#5C1414}
+.ball.g{background:radial-gradient(circle at 34% 28%,#C9C9C9,var(--b-g) 70%);color:#2A2A2A}
+.ball.n{background:radial-gradient(circle at 34% 28%,#CFEA7E,var(--b-n) 70%);color:#2C3A00}
+.ball.plus{background:none;box-shadow:none;color:var(--muted);font-weight:600;font-size:20px;width:20px}
+.latest-meta{margin:6px 0 0;font-size:16px;color:var(--ink-soft)}
+.latest-meta b{color:var(--rose-deep)}
+.latest-next{margin:10px 0 0;padding:10px 14px;border-radius:14px;background:rgba(255,255,255,.66);
+  border:1px dashed rgba(185,138,78,.36);font-size:15.5px;color:var(--ink-soft);text-align:center}
+.latest-next b{color:var(--gold-deep)}
+.latest-src{margin:10px 0 0;font-size:13.5px;color:var(--muted);text-align:right}
+.latest-src a{color:inherit}
+
+/* ---------- STEP ---------- */
+.step{display:flex;align-items:center;gap:10px;font-size:20.5px !important;margin-top:26px !important}
+.step:first-of-type{margin-top:0 !important}
+.step .num{
+  flex:0 0 auto;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;
+  background:var(--gold-soft);color:var(--gold-deep);font-size:15.5px;font-weight:700;font-family:var(--sans);
+  border:1px solid rgba(185,138,78,.3);
+}
+.step small{font-size:14.5px;color:var(--muted);font-weight:400;font-family:var(--sans)}
+
+/* 게임 수 */
+.seg{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:14px}
+.seg button{
+  min-height:62px;border-radius:18px;border:1.5px solid rgba(214,190,164,.55);
+  background:rgba(255,255,255,.75);cursor:pointer;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+  font-size:23px;font-weight:700;color:var(--ink-soft);
+  transition:transform .15s ease,border-color .15s ease,background .15s ease;
+}
+.seg button span{font-size:12.5px;font-weight:500;color:var(--muted)}
+.seg button[aria-pressed="true"]{
+  background:linear-gradient(150deg,#FFF0DD,#FBE6D9);border-color:var(--gold);color:var(--gold-deep);
+  box-shadow:0 12px 24px -18px rgba(150,100,40,.9);transform:translateY(-1px);
+}
+.seg button[aria-pressed="true"] span{color:#A87B44}
+
+/* 생성 방식 */
+.modes{display:grid;gap:10px;margin-top:14px}
+.mode{
+  display:flex;align-items:flex-start;gap:12px;width:100%;text-align:left;cursor:pointer;
+  padding:15px 16px;border-radius:18px;border:1.5px solid rgba(214,190,164,.5);
+  background:rgba(255,255,255,.72);transition:border-color .15s ease,background .15s ease,transform .15s ease;
+}
+.mode:active{transform:scale(.995)}
+.mode .dot{
+  flex:0 0 auto;width:24px;height:24px;border-radius:50%;margin-top:2px;
+  border:2px solid rgba(185,138,78,.5);background:#fff;position:relative;
+}
+.mode[aria-pressed="true"]{background:linear-gradient(140deg,#FFF5E9,#FDF0EA);border-color:var(--gold)}
+.mode[aria-pressed="true"] .dot{border-color:var(--gold);background:var(--gold)}
+.mode[aria-pressed="true"] .dot::after{
+  content:"";position:absolute;inset:5px;border-radius:50%;background:#fff;
+}
+.mode .t{flex:1 1 auto;min-width:0}
+.mode .t b{display:block;font-size:17.5px;font-weight:700;letter-spacing:-.01em}
+.mode .t span{display:block;font-size:14.5px;color:var(--muted);line-height:1.5;margin-top:2px}
+.mode .tag{flex:0 0 auto;font-size:12px;color:var(--sage);background:var(--sage-soft);border-radius:999px;padding:3px 9px;margin-top:3px}
+
+/* ---------- 번호판 ---------- */
+.hint{
+  margin:12px 0 0;font-size:15px;color:var(--ink-soft);background:rgba(255,255,255,.62);
+  border-radius:14px;padding:11px 14px;line-height:1.6;
+}
+.hint b{font-weight:700}
+.hint .fx{color:var(--gold-deep)}
+.hint .ex{color:var(--rose-deep)}
+.pad{display:grid;grid-template-columns:repeat(6,1fr);gap:13px 8px;margin-top:18px}
+@media(min-width:520px){.pad{grid-template-columns:repeat(9,1fr);gap:16px 8px}}
+.pad button{
+  position:relative;aspect-ratio:1/1;min-height:44px;min-width:0;padding:0;border-radius:50%;
+  border:1.5px solid rgba(214,190,164,.6);background:rgba(255,255,255,.86);
+  font-size:18px;font-weight:700;color:var(--ink-soft);cursor:pointer;
+  display:grid;place-items:center;transition:transform .12s ease,background .12s ease,border-color .12s ease;
+}
+.pad button:active{transform:scale(.94)}
+.pad button:disabled{cursor:default;opacity:.35}
+.pad button[data-state="fix"]{
+  background:linear-gradient(150deg,#E3B673,#B98445);border-color:#A5713A;color:#fff;
+  box-shadow:0 10px 18px -12px rgba(140,90,30,.95);
+}
+.pad button[data-state="fix"]::after{
+  content:"고정";position:absolute;bottom:-6px;left:50%;transform:translateX(-50%);
+  font-size:10px;font-weight:700;color:#fff;background:#B98445;padding:1px 6px;border-radius:999px;
+  letter-spacing:.02em;
+}
+.pad button[data-state="exc"]{
+  background:repeating-linear-gradient(135deg,#F3EFEA,#F3EFEA 5px,#E9E3DC 5px,#E9E3DC 10px);
+  border-color:#D8CEC2;color:#9C9089;text-decoration:line-through;text-decoration-thickness:2px;
+}
+.pad button[data-state="exc"]::after{
+  content:"제외";position:absolute;bottom:-6px;left:50%;transform:translateX(-50%);
+  font-size:10px;font-weight:700;color:#7E7267;background:#EDE6DE;padding:1px 6px;border-radius:999px;
+}
+.pad-foot{display:flex;align-items:center;gap:10px;margin-top:18px;flex-wrap:wrap}
+.chip{font-size:14.5px;padding:7px 13px;border-radius:999px;background:rgba(255,255,255,.8);border:1px solid var(--line)}
+.chip b{font-size:16px}
+.chip.fix{border-color:rgba(185,138,78,.45);color:var(--gold-deep)}
+.chip.exc{border-color:rgba(203,138,127,.45);color:var(--rose-deep)}
+.reset{
+  margin-left:auto;min-height:44px;padding:8px 16px;border-radius:999px;cursor:pointer;
+  border:1px solid rgba(214,190,164,.7);background:rgba(255,255,255,.85);font-size:15px;color:var(--ink-soft);
+}
+.notice{margin-top:12px;font-size:14.5px;color:var(--rose-deep);background:#FDF0ED;border:1px dashed rgba(203,138,127,.5);
+  border-radius:12px;padding:9px 13px}
+
+/* ---------- 생성 버튼 ---------- */
+.go{
+  display:flex;align-items:center;justify-content:center;gap:9px;width:100%;min-height:68px;
+  margin-top:20px;border:none;border-radius:22px;cursor:pointer;
+  font-family:var(--serif);font-size:22px;font-weight:700;letter-spacing:-.01em;color:#4A3000;
+  background:linear-gradient(135deg,#F7DDB0 0%,#E9BE7E 52%,#DCAE69 100%);
+  box-shadow:0 18px 34px -20px rgba(150,100,30,.95),inset 0 1px 0 rgba(255,255,255,.7);
+  transition:transform .15s ease,box-shadow .15s ease;
+}
+.go:active{transform:translateY(1px) scale(.995);box-shadow:0 10px 22px -18px rgba(150,100,30,.9)}
+.go:disabled{opacity:.6;cursor:default}
+
+/* ---------- 결과 ---------- */
+.result{background:linear-gradient(150deg,#FFF9F0,#FDF4F0 60%,#F5F1E8);border-width:1.5px}
+.result-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.result-head h2{font-size:23px}
+.result-head .mode-tag{font-size:14px;color:var(--gold-deep);background:var(--gold-soft);padding:3px 10px;border-radius:999px}
+.result-head .time{margin-left:auto;font-size:13.5px;color:var(--muted)}
+.rows{margin-top:14px;display:grid;gap:12px}
+.row{
+  background:rgba(255,255,255,.9);border:1px solid var(--line);border-radius:20px;padding:14px 14px 13px;
+}
+.row.got{border-color:rgba(203,138,127,.6);box-shadow:0 14px 26px -22px rgba(170,100,80,.9)}
+.row-top{display:flex;align-items:center;gap:8px;margin-bottom:9px}
+.row-top .no{font-size:15px;font-weight:700;color:var(--gold-deep)}
+.row-top .badge{font-size:12.5px;font-weight:700;color:#fff;background:var(--rose);padding:2px 9px;border-radius:999px}
+.row-top .copy{
+  margin-left:auto;min-height:40px;min-width:74px;padding:6px 14px;border-radius:999px;cursor:pointer;white-space:nowrap;
+  border:1px solid rgba(185,138,78,.5);background:#FFF8EE;color:var(--gold-deep);font-size:14.5px;font-weight:600;
+  display:inline-flex;align-items:center;justify-content:center;gap:5px;
+}
+.row-top .copy:active{background:#F7EADA}
+.row .balls{margin:0 0 9px;gap:5px}
+.row .balls .ball{--sz:40px;font-size:17.5px}
+@media(max-width:359px){.row .balls .ball{--sz:36px;font-size:16px}}
+.row-top .copy.done{background:#EAF3EA;border-color:rgba(110,146,121,.55);color:var(--sage)}
+.tally{margin:0;font-size:14.5px;color:var(--ink-soft);line-height:1.55}
+.tally b{color:var(--rose-deep)}
+.tally .best{display:block;margin-top:2px;color:var(--rose-deep);font-weight:700;font-size:15px}
+.result-hint{margin:12px 0 0;font-size:14px;color:var(--muted);line-height:1.6}
+.result-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.result-actions button{
+  min-height:56px;border-radius:18px;cursor:pointer;font-size:16.5px;font-weight:700;
+  border:1.5px solid rgba(214,190,164,.7);background:rgba(255,255,255,.9);color:var(--ink-soft);
+}
+.result-actions .primary{border:none;color:#4A3000;background:linear-gradient(135deg,#F2D7AC,#E2B77B)}
+
+/* ---------- 통계 ---------- */
+.stats h3{font-family:var(--serif);font-size:18px;font-weight:600;margin:20px 0 0;display:flex;align-items:center;gap:8px}
+.stats h3 .dotmark{width:9px;height:9px;border-radius:50%;background:var(--rose);display:inline-block}
+.stats h3.cold .dotmark{background:var(--sage)}
+.statrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.stat{
+  display:inline-flex;align-items:center;gap:7px;padding:6px 12px 6px 6px;border-radius:999px;
+  background:rgba(255,255,255,.86);border:1px solid var(--line);font-size:14.5px;color:var(--ink-soft);
+}
+.stat .ball{--sz:32px;font-size:14px;box-shadow:inset 0 -2px 5px rgba(0,0,0,.12)}
+.stat b{font-size:15.5px;color:var(--ink)}
+.stat .u{font-size:12.5px;color:var(--muted)}
+.stats-foot{margin:16px 0 0;font-size:13.5px;color:var(--muted);line-height:1.6}
+
+/* ---------- 안내 ---------- */
+.tips{background:rgba(255,255,255,.7);border-style:dashed;border-color:rgba(185,138,78,.4)}
+.tips h2{font-size:19px}
+.tips ul{margin:10px 0 0;padding-left:20px;font-size:15px;color:var(--ink-soft);line-height:1.75}
+.tips li{margin:5px 0}
+.tips b{color:var(--gold-deep)}
+
+/* ---------- 링크 ---------- */
+.links{display:grid;gap:11px;margin-top:20px}
+@media(min-width:600px){.links{grid-template-columns:1fr 1fr}}
+.linkbtn{
+  display:flex;align-items:center;justify-content:center;gap:9px;min-height:60px;padding:12px 18px;
+  border-radius:999px;text-decoration:none;font-weight:700;font-size:17px;border:1px solid transparent;
+  transition:transform .16s ease;
+}
+.linkbtn:active{transform:scale(.985)}
+.linkbtn.kakao{background:#FEE500;color:#3C1E1E;box-shadow:0 14px 30px -20px rgba(180,150,0,.85);grid-column:1/-1}
+.linkbtn.mag{background:rgba(255,255,255,.9);border-color:rgba(214,190,164,.7);color:var(--gold-deep)}
+.linkbtn.saju{background:rgba(255,255,255,.9);border-color:rgba(203,138,127,.5);color:var(--rose-deep)}
+.foot-note{margin:22px 0 0;text-align:center;font-size:13.5px;color:var(--muted);line-height:1.7}
+.foot-note a{color:var(--gold-deep);text-decoration:none;border-bottom:1px solid rgba(185,138,78,.35)}
+
+/* ---------- 토스트 ---------- */
+.toast{
+  position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);
+  background:rgba(54,44,39,.95);color:#fff;font-size:16px;font-weight:600;
+  padding:13px 22px;border-radius:999px;box-shadow:0 18px 40px -20px rgba(0,0,0,.7);
+  opacity:0;pointer-events:none;transition:opacity .22s ease,transform .22s ease;z-index:50;
+  max-width:calc(100vw - 36px);text-align:center;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(prefers-reduced-motion:reduce){*{transition:none !important;animation:none !important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <span class="brand">🍀 우럭여사</span>
+    <p class="byline">동행복권 로또 6/45 · 실제 당첨번호로 만드는 무료 번호 생성기</p>
+  </header>
+
+  <section class="hero">
+    <h1>우럭여사의 <em>행운 로또</em></h1>
+    <p>제1252회까지 진짜 당첨번호로 통계를 내고,<br>버튼 한 번에 1~5게임을 만들어 드려요.</p>
+    <p class="stars" aria-hidden="true">✦ ✦ ✦</p>
+  </section>
+
+  <!-- 최신 회차 -->
+  <section class="card latest" aria-labelledby="latestTitle">
+    <div class="latest-top">
+      <span class="round-pill" id="latestRound">제1252회</span>
+      <span class="when" id="latestWhen">2026년 11월 28일 추첨</span>
+    </div>
+    <h2 id="latestTitle" class="sr-only" style="position:absolute;left:-9999px">최신 회차 당첨번호</h2>
+    <div class="balls" id="latestBalls" aria-live="polite"></div>
+    <p class="latest-meta" id="latestMeta"></p>
+    <p class="latest-next" id="latestNext"></p>
+    <p class="latest-src">출처: <a href="https://www.dhlottery.co.kr/lt645/result" target="_blank" rel="noopener">동행복권 공식 회차 조회</a></p>
+  </section>
+
+  <!-- 번호 만들기 -->
+  <section class="card gen" aria-labelledby="genTitle">
+    <h2 id="genTitle" style="position:absolute;left:-9999px">행운 번호 만들기</h2>
+
+    <h3 class="step" id="step1"><span class="num">1</span>게임 수를 골라 주세요</h3>
+    <div class="seg" id="gameSeg" role="group" aria-labelledby="step1">
+      <button type="button" data-games="1" aria-pressed="true">1<span>게임</span></button>
+      <button type="button" data-games="2" aria-pressed="false">2<span>게임</span></button>
+      <button type="button" data-games="3" aria-pressed="false">3<span>게임</span></button>
+      <button type="button" data-games="4" aria-pressed="false">4<span>게임</span></button>
+      <button type="button" data-games="5" aria-pressed="false">5<span>게임</span></button>
+    </div>
+
+    <h3 class="step" id="step2"><span class="num">2</span>번호를 어떻게 만들까요?</h3>
+    <div class="modes" id="modeList" role="group" aria-labelledby="step2">
+      <button type="button" class="mode" data-mode="random" aria-pressed="true">
+        <span class="dot" aria-hidden="true"></span>
+        <span class="t"><b>완전 무작위</b><span>1~45번을 똑같은 확률로 뽑아요</span></span>
+        <span class="tag">기본</span>
+      </button>
+      <button type="button" class="mode" data-mode="hot" aria-pressed="false">
+        <span class="dot" aria-hidden="true"></span>
+        <span class="t"><b>최근 출현 빈도 가중</b><span>최근 100회에 자주 나온 번호가 조금 더 잘 뽑혀요</span></span>
+      </button>
+      <button type="button" class="mode" data-mode="cold" aria-pressed="false">
+        <span class="dot" aria-hidden="true"></span>
+        <span class="t"><b>미출현 번호 가중</b><span>오래 나오지 않은 번호가 조금 더 잘 뽑혀요</span></span>
+      </button>
+      <button type="button" class="mode" data-mode="custom" aria-pressed="false">
+        <span class="dot" aria-hidden="true"></span>
+        <span class="t"><b>내 조건 반영</b><span>홀짝·합계가 고르게, 고정수와 제외수는 꼭 지켜요</span></span>
+      </button>
+    </div>
+
+    <h3 class="step" id="step3"><span class="num">3</span>내 번호 조건 <small>(안 해도 돼요)</small></h3>
+    <p class="hint" id="padHint">번호를 <b class="fx">한 번</b> 누르면 <b class="fx">고정</b>, <b class="ex">두 번</b> 누르면 <b class="ex">제외</b>, <b>세 번</b> 누르면 풀려요.</p>
+    <div class="pad" id="pad" role="group" aria-labelledby="step3" aria-describedby="padHint"></div>
+    <div class="pad-foot">
+      <span class="chip fix">고정 <b id="fixCount">0</b>/5</span>
+      <span class="chip exc">제외 <b id="exCount">0</b>/39</span>
+      <button type="button" class="reset" id="resetBtn">조건 초기화</button>
+    </div>
+    <div class="notice" id="condNotice" hidden></div>
+
+    <button type="button" class="go" id="genBtn">🍀 행운 번호 만들기</button>
+  </section>
+
+  <!-- 결과 -->
+  <section class="card result" id="resultCard" hidden aria-labelledby="resultTitle">
+    <div class="result-head">
+      <h2 id="resultTitle">행운 번호</h2>
+      <span class="mode-tag" id="resultMode">완전 무작위</span>
+      <span class="time" id="resultTime"></span>
+    </div>
+    <p class="result-hint">3개만 맞아도 5등이에요. 아래 대조는 제1회부터 역대 전 회차와 비교한 결과예요.</p>
+    <div class="rows" id="rows" aria-live="polite"></div>
+    <div class="result-actions">
+      <button type="button" class="primary" id="copyAllBtn">전체 복사</button>
+      <button type="button" id="regenBtn">다시 만들기</button>
+    </div>
+  </section>
+
+  <!-- 통계 -->
+  <section class="card stats" aria-labelledby="statsTitle">
+    <h2 id="statsTitle">실제 회차 통계</h2>
+    <p class="sub" id="statsSub">최근 100회 기준 · 전체 1,252회 집계</p>
+
+    <h3><span class="dotmark" aria-hidden="true"></span>요즘 자주 나온 번호</h3>
+    <div class="statrow" id="hotRow"></div>
+
+    <h3 class="cold"><span class="dotmark" aria-hidden="true"></span>오래 나오지 않은 번호</h3>
+    <div class="statrow" id="coldRow"></div>
+
+    <p class="stats-foot" id="statsFoot"></p>
+  </section>
+
+  <!-- 안내 -->
+  <section class="card tips" aria-labelledby="tipsTitle">
+    <h2 id="tipsTitle">알아 두세요</h2>
+    <ul>
+      <li>번호는 <b>이 브라우저 안에서만</b> 만들어져요. 어디에도 저장하거나 보내지 않아요.</li>
+      <li>어떤 방식으로 뽑아도 <b>1등 확률은 똑같이 1/8,145,060</b>이에요. 통계는 재미와 참고용이에요.</li>
+      <li>당첨을 보장하지 않는 <b>재미용 도구</b>예요. 구입은 만 19세 이상, 형편에 맞게 즐겨 주세요.</li>
+      <li>당첨번호는 동행복권 공식 회차 조회에서 받아 <b>제1회부터 제1252회까지</b> 빠짐없이 담았어요.</li>
+    </ul>
+  </section>
+
+  <nav class="links" aria-label="우럭여사 바로가기">
+    <a class="linkbtn kakao" href="https://open.kakao.com/o/sDP01VYi" target="_blank" rel="noopener">💬 우럭여사 카톡 1:1 상담하기</a>
+    <a class="linkbtn mag" href="https://jhj87900-cmd.github.io/wurok-magazine/" target="_blank" rel="noopener">📖 우럭여사 매거진 보기</a>
+    <a class="linkbtn saju" href="https://jhj87900-cmd.github.io/wurok-magazine/saju/" target="_blank" rel="noopener">🔮 우럭여사의 도파민 사주</a>
+  </nav>
+
+  <p class="foot-note">
+    만든 사람 우럭여사 · 인스타그램 <a href="https://www.instagram.com/johyunju4143/" target="_blank" rel="noopener">@johyunju4143</a><br>
+    우럭여사의 행운 로또는 동행복권과 관계없는 무료 팬 도구예요.
+  </p>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="draws.js"></script>
+<script src="lotto.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
