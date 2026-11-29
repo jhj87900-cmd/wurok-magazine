@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>우럭여사의 도파민 사주 🔮 — 오늘, 내 사주 한번 볼까요?</title>
+<meta name="description" content="생년월일만 넣으면 사주팔자·오행·연애·재물·직업·궁합·신년운세·대운까지. 50·60대도 편하게 보는 큰 글씨 사주. 입력한 정보는 브라우저 안에서만 계산돼요.">
+<meta name="theme-color" content="#FBF3EA">
+<meta property="og:title" content="우럭여사의 도파민 사주 🔮">
+<meta property="og:description" content="내 성격, 돈복, 매력, 연애는 어떻게 나올까? 생년월일 하나로 사주·궁합·신년운세까지 무료로.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23F3D9CF'/%3E%3Cstop offset='1' stop-color='%23D9C8E8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle'%3E%F0%9F%94%AE%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+/* ---------- 기본 ---------- */
+:root{
+  --cream:#FBF6EE;
+  --paper:#FFFDFB;
+  --ink:#382E2A;
+  --ink-soft:#5E524B;
+  --muted:#8A7A70;
+  --gold:#B98A4E;
+  --gold-deep:#8E6534;
+  --rose:#CC8B84;
+  --rose-deep:#A9605A;
+  --lilac:#A98FC0;
+  --sage:#7E9C86;
+  --line:#EADFD2;
+  --line-soft:#F2E9DE;
+  --shadow:0 22px 60px -34px rgba(90,64,44,.55);
+  --serif:"Noto Serif KR","Nanum Myeongjo",serif;
+  --sans:"Pretendard Variable",Pretendard,"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{
+  margin:0;color:var(--ink);font-family:var(--sans);
+  font-size:19px;line-height:1.8;letter-spacing:-.01em;
+  word-break:keep-all;overflow-wrap:break-word;
+  background:
+    radial-gradient(120% 80% at 10% 0%, #FBE7DC 0%, rgba(251,231,220,0) 55%),
+    radial-gradient(110% 80% at 95% 8%, #E9E0F3 0%, rgba(233,224,243,0) 55%),
+    radial-gradient(120% 70% at 50% 100%, #E4EFE8 0%, rgba(228,239,232,0) 60%),
+    linear-gradient(180deg,#FFF9F2 0%,#FCF4F0 40%,#F6F1F7 100%);
+  background-attachment:fixed;
+  min-height:100vh;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%}
+button{font-family:inherit}
+a{color:inherit}
+.wrap{max-width:720px;margin:0 auto;padding:0 20px 64px}
+@media(min-width:900px){ .wrap{max-width:800px;padding:0 28px 80px} }
+
+/* ---------- 헤더 ---------- */
+.top{padding:26px 0 6px;text-align:center}
+.brand{
+  display:inline-flex;align-items:center;gap:9px;
+  font-family:var(--serif);font-weight:600;font-size:17px;letter-spacing:.02em;
+  color:var(--gold-deep);
+  background:rgba(255,255,255,.66);border:1px solid rgba(185,138,78,.22);
+  padding:8px 18px;border-radius:999px;backdrop-filter:blur(8px);
+}
+.byline{margin:10px 0 0;font-size:14px;color:var(--muted);letter-spacing:.04em}
+
+/* ---------- 히어로 ---------- */
+.hero{text-align:center;padding:26px 4px 6px}
+.hero h1{
+  font-family:var(--serif);font-weight:600;
+  font-size:clamp(30px,7.4vw,40px);line-height:1.34;letter-spacing:-.02em;margin:0 0 14px;
+  color:#3B2E29;
+}
+.hero h1 em{font-style:normal;color:var(--rose-deep)}
+.hero p{margin:0 auto;max-width:30em;color:var(--ink-soft);font-size:17px}
+.hero .stars{font-size:20px;letter-spacing:.4em;color:#D9B98A;margin:16px 0 4px}
+
+/* ---------- 카드(메뉴) ---------- */
+.menu{display:grid;gap:14px;margin-top:26px}
+@media(min-width:760px){ .menu{grid-template-columns:1fr 1fr;gap:16px} .menu .card:first-child{grid-column:1/-1} }
+.card{
+  position:relative;display:flex;align-items:center;gap:16px;width:100%;text-align:left;
+  background:linear-gradient(135deg,rgba(255,255,255,.92),rgba(255,252,248,.74));
+  border:1px solid rgba(214,190,164,.42);border-radius:24px;
+  padding:20px 20px;box-shadow:var(--shadow);cursor:pointer;
+  transition:transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+  backdrop-filter:blur(10px);
+}
+.card:hover{transform:translateY(-3px);border-color:rgba(204,139,132,.55);box-shadow:0 26px 60px -30px rgba(120,80,60,.5)}
+.card:active{transform:scale(.985)}
+.card .emoji{
+  flex:0 0 auto;width:60px;height:60px;border-radius:18px;display:grid;place-items:center;font-size:28px;
+  background:linear-gradient(150deg,#FBEFE4,#F3E6F2);border:1px solid rgba(214,190,164,.35);
+}
+.card .txt{flex:1 1 auto;min-width:0}
+.card h2{font-family:var(--serif);font-size:21px;font-weight:600;margin:0 0 3px;letter-spacing:-.01em}
+.card p{margin:0;font-size:15.5px;color:var(--muted);line-height:1.6}
+.card .go{flex:0 0 auto;font-size:22px;color:#C9A679}
+.card.main{background:linear-gradient(135deg,#FFF4EA 0%,#FBEDF1 52%,#F0E9F6 100%);border-color:rgba(204,139,132,.38)}
+.card.main .emoji{background:linear-gradient(150deg,#FCE3D6,#EEDDF0)}
+
+/* ---------- 안내 ---------- */
+.privacy{
+  margin:24px 0 0;padding:16px 18px;border-radius:18px;
+  background:rgba(255,255,255,.6);border:1px dashed rgba(185,138,78,.34);
+  font-size:15px;color:var(--ink-soft);line-height:1.7;text-align:center;
+}
+.privacy b{color:var(--gold-deep);font-weight:600}
+
+/* ---------- 화면 전환 ---------- */
+.screen{display:none;animation:fade .32s ease}
+.screen.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* ---------- 폼 ---------- */
+.back{
+  display:inline-flex;align-items:center;gap:6px;margin:18px 0 4px;padding:10px 16px 10px 12px;
+  border:none;background:rgba(255,255,255,.72);border-radius:999px;color:var(--ink-soft);
+  font-size:16px;font-weight:600;cursor:pointer;border:1px solid rgba(214,190,164,.4);
+}
+.panel{
+  background:linear-gradient(160deg,rgba(255,255,255,.95),rgba(255,251,247,.86));
+  border:1px solid rgba(214,190,164,.44);border-radius:26px;padding:24px 20px 22px;
+  box-shadow:var(--shadow);margin-top:16px;backdrop-filter:blur(10px);
+}
+@media(min-width:600px){ .panel{padding:30px 30px 28px} }
+.panel h2{font-family:var(--serif);font-size:26px;font-weight:600;margin:0 0 6px;letter-spacing:-.02em}
+.panel .sub{margin:0 0 20px;color:var(--muted);font-size:15.5px;line-height:1.65}
+.field{margin:0 0 20px}
+.field > label,.label{display:block;font-weight:600;font-size:17px;margin-bottom:9px;color:#463932}
+.label .hint{font-weight:400;color:var(--muted);font-size:14.5px;margin-left:6px}
+.row{display:flex;gap:10px}
+input[type=number],input[type=text],select{
+  width:100%;appearance:none;-webkit-appearance:none;
+  font-family:inherit;font-size:19px;font-weight:600;color:var(--ink);
+  background:#FFFDFA;border:1.5px solid var(--line);border-radius:16px;
+  padding:15px 16px;min-height:58px;transition:border-color .18s ease, box-shadow .18s ease;
+}
+input[type=number]:focus,input[type=text]:focus,select:focus{
+  outline:none;border-color:var(--rose);box-shadow:0 0 0 4px rgba(204,139,132,.16)
+}
+input::placeholder{color:#B9AA9F;font-weight:400;font-size:17px}
+input[type=number]{-moz-appearance:textfield}
+input[type=number]::-webkit-outer-spin-button,input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='10' viewBox='0 0 16 10'%3E%3Cpath d='M1 1l7 7 7-7' stroke='%238A7A70' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 18px center;padding-right:46px}
+.pills{display:flex;gap:10px;flex-wrap:wrap}
+.pills label{position:relative;flex:1 1 0;min-width:96px}
+.pills input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.pills span{
+  display:flex;align-items:center;justify-content:center;min-height:56px;padding:8px 10px;
+  border-radius:16px;border:1.5px solid var(--line);background:#FFFDFA;
+  font-weight:600;font-size:17.5px;color:var(--ink-soft);transition:all .18s ease;
+}
+.pills input:checked + span{
+  border-color:var(--rose);background:linear-gradient(150deg,#FDEFE8,#F7E7F1);color:var(--rose-deep);
+  box-shadow:0 10px 24px -16px rgba(169,96,90,.8)
+}
+.pills input:focus-visible + span{box-shadow:0 0 0 4px rgba(204,139,132,.2)}
+.check{
+  display:flex;align-items:center;gap:12px;min-height:56px;padding:12px 16px;border-radius:16px;
+  background:#FFFDFA;border:1.5px solid var(--line);cursor:pointer;font-weight:600;font-size:17px;color:var(--ink-soft);
+}
+.check input{width:24px;height:24px;accent-color:var(--rose);flex:0 0 auto;margin:0}
+.helper{font-size:14.5px;color:var(--muted);margin:8px 0 0;line-height:1.6}
+.timebox{display:flex;gap:10px;align-items:center}
+.timebox .unit{font-weight:600;color:var(--muted);font-size:16px}
+.cta{
+  display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:64px;margin-top:8px;
+  border:none;border-radius:20px;cursor:pointer;
+  font-size:20px;font-weight:700;letter-spacing:.01em;color:#fff;
+  background:linear-gradient(135deg,#D99A8E 0%,#C98A87 42%,#B98A4E 100%);
+  box-shadow:0 20px 40px -22px rgba(169,96,90,.95);
+  transition:transform .16s ease, box-shadow .16s ease;
+}
+.cta:active{transform:scale(.985)}
+.cta.ghost{background:#fff;color:var(--rose-deep);border:1.5px solid rgba(204,139,132,.5);box-shadow:0 12px 28px -22px rgba(120,80,60,.6)}
+.cta[disabled]{opacity:.55;cursor:default;box-shadow:none}
+.err{
+  display:none;margin:0 0 16px;padding:13px 16px;border-radius:14px;
+  background:#FDECE8;border:1px solid #EFC7BC;color:#A2453A;font-size:15.5px;font-weight:600;
+}
+.err.on{display:block}
+
+/* ---------- 결과 ---------- */
+.result-head{text-align:center;padding:22px 0 6px}
+.result-head .who{font-size:15.5px;color:var(--muted)}
+.result-head .big{font-family:var(--serif);font-size:27px;font-weight:600;margin:8px 0 4px;line-height:1.4}
+.result-head .badge{
+  display:inline-block;margin-top:6px;padding:6px 14px;border-radius:999px;font-size:14.5px;font-weight:600;
+  background:rgba(255,255,255,.8);border:1px solid rgba(185,138,78,.3);color:var(--gold-deep)
+}
+.pillars{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:18px 0 6px;
+}
+.pill{
+  text-align:center;padding:14px 4px 12px;border-radius:18px;
+  background:linear-gradient(170deg,rgba(255,255,255,.95),rgba(252,247,242,.85));
+  border:1px solid var(--line);
+}
+.pill .lab{font-size:13.5px;color:var(--muted);letter-spacing:.02em}
+.pill .han{font-family:var(--serif);font-size:36px;line-height:1.28;font-weight:700;margin:2px 0}
+.pill .ko{font-size:12.5px;color:var(--muted);margin-top:-2px}
+.pill .ss{display:inline-block;margin-top:7px;font-size:12px;padding:2px 8px;border-radius:999px;background:#F6EFE7;color:#8A6A47;font-weight:600}
+.pill.day{background:linear-gradient(170deg,#FFF3E9,#F7E9F2);border-color:rgba(204,139,132,.45)}
+
+.elements{margin-top:16px;padding:18px;border-radius:20px;background:rgba(255,255,255,.7);border:1px solid var(--line)}
+.elements h3{font-family:var(--serif);font-size:18px;margin:0 0 12px;font-weight:600}
+.el{display:flex;align-items:center;gap:12px;margin:9px 0}
+.el .nm{flex:0 0 34px;font-weight:700;font-size:16.5px}
+.el .bar{flex:1 1 auto;height:16px;border-radius:999px;background:#F4EDE5;overflow:hidden}
+.el .bar i{display:block;height:100%;border-radius:999px;transition:width .9s cubic-bezier(.2,.8,.2,1)}
+.el .num{flex:0 0 88px;text-align:right;font-size:14.5px;color:var(--muted);font-weight:600;white-space:nowrap}
+
+.tabs{
+  display:flex;gap:8px;overflow-x:auto;padding:14px 2px 10px;margin-top:12px;
+  position:sticky;top:0;z-index:5;background:linear-gradient(180deg,rgba(252,246,240,.97),rgba(252,246,240,.86));
+  backdrop-filter:blur(8px);scrollbar-width:none;
+}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{
+  flex:0 0 auto;min-height:46px;padding:8px 18px;border-radius:999px;cursor:pointer;
+  border:1.5px solid var(--line);background:#FFFDFA;color:var(--ink-soft);
+  font-size:16px;font-weight:600;white-space:nowrap;transition:all .18s ease;
+}
+.tabs button.on{background:linear-gradient(135deg,#D99A8E,#B98A4E);color:#fff;border-color:transparent;box-shadow:0 12px 24px -18px rgba(169,96,90,.9)}
+.tabpane{display:none}
+.tabpane.on{display:block;animation:fade .28s ease}
+.soft{
+  border-radius:22px;padding:20px 18px;margin:14px 0;
+  background:rgba(255,255,255,.82);border:1px solid var(--line);box-shadow:0 16px 40px -34px rgba(90,64,44,.5)
+}
+.soft h3{font-family:var(--serif);font-size:19px;margin:0 0 10px;font-weight:600;color:#463932}
+.soft p{margin:0 0 10px;font-size:17px;color:var(--ink-soft);line-height:1.8}
+.soft p:last-child{margin-bottom:0}
+.quote{
+  border-radius:22px;padding:22px 20px;margin:14px 0;
+  background:linear-gradient(135deg,#FFF1E6,#F8EBF3 60%,#EFEAF6);
+  border:1px solid rgba(204,139,132,.3);
+}
+.quote .k{font-size:13.5px;font-weight:700;letter-spacing:.08em;color:var(--rose-deep);margin:0 0 8px}
+.quote .v{font-family:var(--serif);font-size:20px;line-height:1.65;margin:0;color:#3B2E29;font-weight:500}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chip{font-size:15px;padding:7px 14px;border-radius:999px;background:#F7F0E8;border:1px solid var(--line);color:#7A6350;font-weight:600}
+.chip.warm{background:#FCEBE6;border-color:#F0D2C9;color:#A9605A}
+.chip.cool{background:#EDF1F6;border-color:#DCE4EE;color:#4F6D92}
+.list{list-style:none;padding:0;margin:6px 0 0}
+.list li{position:relative;padding:0 0 0 24px;margin:10px 0;font-size:17px;color:var(--ink-soft);line-height:1.75}
+.list li:before{content:"";position:absolute;left:4px;top:11px;width:7px;height:7px;border-radius:50%;background:#D3B48C}
+.list.good li:before{background:#9DB79F}
+.list.warn li:before{background:#DDA79E}
+.score-card{text-align:center;padding:26px 18px;border-radius:26px;background:linear-gradient(150deg,#FFF3EA,#F8E9F3 60%,#EFEAF7);border:1px solid rgba(204,139,132,.3);margin-top:12px}
+.score-card .ring{
+  width:158px;height:158px;margin:0 auto 12px;border-radius:50%;display:grid;place-items:center;
+  background:conic-gradient(#D79A8E var(--p),#F1E5DA 0);
+  box-shadow:inset 0 0 0 10px rgba(255,255,255,.75), 0 20px 40px -28px rgba(169,96,90,.9);
+}
+.score-card .ring .in{width:118px;height:118px;border-radius:50%;background:#FFFDFB;display:grid;place-items:center;line-height:1.1}
+.score-card .ring b{font-family:var(--serif);font-size:40px;display:block;color:#A9605A}
+.score-card .ring small{font-size:13px;color:var(--muted)}
+.score-card .grade{font-family:var(--serif);font-size:23px;margin:0 0 4px}
+.two{display:grid;gap:12px}
+@media(min-width:640px){ .two{grid-template-columns:1fr 1fr} }
+.mini{display:flex;gap:12px;align-items:center;padding:14px;border-radius:18px;background:rgba(255,255,255,.8);border:1px solid var(--line)}
+.mini .m-emoji{font-size:26px;flex:0 0 auto}
+.mini .m-t{font-size:14.5px;color:var(--muted)}
+.mini .m-n{font-family:var(--serif);font-size:18px;font-weight:600}
+.dw-row{display:flex;gap:14px;align-items:flex-start;padding:14px 16px;border-radius:18px;background:rgba(255,255,255,.78);border:1px solid var(--line);margin:10px 0}
+.dw-row.now{background:linear-gradient(135deg,#FFF1E6,#F7E9F2);border-color:rgba(204,139,132,.45);box-shadow:0 16px 34px -28px rgba(169,96,90,.9)}
+.dw-gz{font-family:var(--serif);font-size:24px;font-weight:600;flex:0 0 auto;width:56px;text-align:center;color:#7A5B3C}
+.dw-body{flex:1 1 auto;min-width:0}
+.dw-body .yr{font-size:14px;color:var(--muted);font-weight:600}
+.dw-body .nm{font-size:17.5px;font-weight:700;margin:1px 0 3px}
+.dw-body p{margin:0;font-size:15px;color:var(--ink-soft);line-height:1.65}
+.sharebox{padding:18px;border-radius:20px;background:#FFFDFA;border:1px dashed rgba(185,138,78,.4);font-size:15.5px;color:var(--ink-soft);white-space:pre-wrap;line-height:1.75;margin:12px 0}
+.foot{margin-top:34px;padding-top:22px;border-top:1px solid rgba(214,190,164,.5);text-align:center;font-size:14px;color:var(--muted);line-height:1.8}
+.foot a{color:var(--gold-deep);text-decoration:none;font-weight:600}
+.toast{
+  position:fixed;left:50%;bottom:30px;transform:translate(-50%,20px);opacity:0;pointer-events:none;
+  background:#3B2E29;color:#fff;font-size:15.5px;font-weight:600;padding:13px 22px;border-radius:999px;
+  transition:all .3s ease;z-index:99;box-shadow:0 18px 40px -22px rgba(0,0,0,.6);max-width:88vw;text-align:center;
+}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.loading{text-align:center;padding:40px 0;color:var(--muted);font-size:16px}
+.spin{display:inline-block;width:22px;height:22px;border:2.5px solid #EADFD2;border-top-color:var(--rose);border-radius:50%;animation:sp 1s linear infinite;vertical-align:-4px;margin-right:8px}
+@keyframes sp{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ===== 공통 헤더 ===== -->
+  <header class="top">
+    <div class="brand">🔮 우럭여사의 도파민 사주</div>
+    <p class="byline">Made by 우럭여사 · @johyunju4143</p>
+  </header>
+
+  <!-- ===== 홈 ===== -->
+  <section id="home" class="screen on">
+    <div class="hero">
+      <div class="stars">✦ ✧ ✦</div>
+      <h1>오늘, 내 사주<br><em>한번 볼까요?</em></h1>
+      <p>내 성격, 돈복, 매력, 연애는 어떻게 나올까?<br>생년월일 하나면 충분해요.</p>
+    </div>
+
+    <div class="menu">
+      <button class="card main" data-go="saju">
+        <span class="emoji">🔮</span>
+        <span class="txt">
+          <h2>내 사주 보기</h2>
+          <p>사주팔자·오행·성격·연애·재물·직업·MBTI까지 한 번에</p>
+        </span>
+        <span class="go">→</span>
+      </button>
+      <button class="card" data-go="love">
+        <span class="emoji">💞</span>
+        <span class="txt"><h2>연인 궁합</h2><p>두 사람의 생년월일로 보는 궁합</p></span>
+        <span class="go">→</span>
+      </button>
+      <button class="card" data-go="rel">
+        <span class="emoji">🤝</span>
+        <span class="txt"><h2>인간관계 궁합</h2><p>동업·직장·친구·가족·고객과의 호흡</p></span>
+        <span class="go">→</span>
+      </button>
+      <button class="card" data-go="year">
+        <span class="emoji">🎊</span>
+        <span class="txt"><h2>신년운세</h2><p>2026년부터 해마다의 운세</p></span>
+        <span class="go">→</span>
+      </button>
+      <button class="card" data-go="daewoon">
+        <span class="emoji">📅</span>
+        <span class="txt"><h2>대운</h2><p>10년마다 바뀌는 인생의 큰 흐름</p></span>
+        <span class="go">→</span>
+      </button>
+    </div>
+
+    <div class="privacy">
+      <b>재미로 보는 풀이예요.</b><br>
+      입력한 생년월일은 서버로 전송되지 않고<br>이 브라우저 안에서만 계산돼요.
+    </div>
+
+    <p class="foot">
+      우럭여사의 도파민 사주 · 재미로 보는 무료 도구
+    </p>
+  </section>
+
+  <!-- ===== 폼: 내 사주 ===== -->
+  <section id="screen-saju" class="screen">
+    <button class="back" data-back>← 처음으로</button>
+    <div class="panel">
+      <h2>🔮 내 사주 보기</h2>
+      <p class="sub">태어난 날만 알려 주세요. 시간을 몰라도 괜찮아요.</p>
+      <div class="err" id="err-saju"></div>
+      <form id="form-saju" novalidate>
+        <div class="field">
+          <span class="label">양력인가요, 음력인가요?</span>
+          <div class="pills" id="cal-saju">
+            <label><input type="radio" name="calendar" value="solar" checked><span>양력</span></label>
+            <label><input type="radio" name="calendar" value="lunar"><span>음력</span></label>
+          </div>
+        </div>
+        <div class="field">
+          <span class="label">태어난 날 <span class="hint">예: 1968 / 3 / 18</span></span>
+          <div class="row">
+            <input type="number" name="year" inputmode="numeric" placeholder="년" min="1900" max="2100" aria-label="태어난 해" style="flex:1.5">
+            <input type="number" name="month" inputmode="numeric" placeholder="월" min="1" max="12" aria-label="태어난 달" style="flex:1">
+            <input type="number" name="day" inputmode="numeric" placeholder="일" min="1" max="31" aria-label="태어난 날" style="flex:1">
+          </div>
+          <label class="check" id="leap-wrap" style="display:none;margin-top:10px">
+            <input type="checkbox" name="leap"> 윤달이에요
+          </label>
+        </div>
+        <div class="field">
+          <span class="label">태어난 시간 <span class="hint">모르면 아래를 체크</span></span>
+          <label class="check" style="margin-bottom:10px">
+            <input type="checkbox" name="timeUnknown" checked> 시간은 몰라요
+          </label>
+          <div class="timebox" id="time-wrap" style="display:none">
+            <input type="number" name="hour" inputmode="numeric" placeholder="시" min="0" max="23" aria-label="태어난 시" style="flex:1">
+            <span class="unit">시</span>
+            <input type="number" name="minute" inputmode="numeric" placeholder="분" min="0" max="59" aria-label="태어난 분" style="flex:1">
+            <span class="unit">분</span>
+          </div>
+          <p class="helper" id="time-helper" style="display:none">24시간제예요 · 오후 3시 30분 → <b>15시 30분</b></p>
+        </div>
+        <div class="field">
+          <span class="label">성별</span>
+          <div class="pills">
+            <label><input type="radio" name="gender" value="female" checked><span>여성</span></label>
+            <label><input type="radio" name="gender" value="male"><span>남성</span></label>
+          </div>
+        </div>
+        <div class="field">
+          <span class="label">결혼 여부</span>
+          <div class="pills">
+            <label><input type="radio" name="married" value="single"><span>미혼</span></label>
+            <label><input type="radio" name="married" value="married" checked><span>기혼</span></label>
+          </div>
+        </div>
+        <div class="field">
+          <span class="label">지금 하시는 일</span>
+          <select name="job">
+            <option>주부</option>
+            <option>직장인</option>
+            <option>자영업·사업</option>
+            <option>프리랜서</option>
+            <option>은퇴·쉬는 중</option>
+            <option>학생</option>
+            <option>기타</option>
+          </select>
+        </div>
+        <button class="cta" type="submit">사주 보기 🔮</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ===== 폼: 연인 궁합 ===== -->
+  <section id="screen-love" class="screen">
+    <button class="back" data-back>← 처음으로</button>
+    <div class="panel">
+      <h2>💞 연인 궁합</h2>
+      <p class="sub">두 사람의 생년월일로 연애 궁합을 풀어 드려요.</p>
+      <div class="err" id="err-love"></div>
+      <form id="form-love" novalidate>
+        <div class="field">
+          <span class="label">나</span>
+          <div class="row">
+            <input type="number" name="y1" inputmode="numeric" placeholder="년" aria-label="내 출생년도" style="flex:1.5">
+            <input type="number" name="m1" inputmode="numeric" placeholder="월" aria-label="내 출생월" style="flex:1">
+            <input type="number" name="d1" inputmode="numeric" placeholder="일" aria-label="내 출생일" style="flex:1">
+          </div>
+        </div>
+        <div class="field">
+          <span class="label">상대</span>
+          <div class="row">
+            <input type="number" name="y2" inputmode="numeric" placeholder="년" aria-label="상대 출생년도" style="flex:1.5">
+            <input type="number" name="m2" inputmode="numeric" placeholder="월" aria-label="상대 출생월" style="flex:1">
+            <input type="number" name="d2" inputmode="numeric" placeholder="일" aria-label="상대 출생일" style="flex:1">
+          </div>
+        </div>
+        <p class="helper">시간을 몰라도 궁합은 볼 수 있어요. 생년월일만 넣어 주세요.</p>
+        <button class="cta" type="submit" style="margin-top:18px">궁합 보기 💞</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ===== 폼: 인간관계 궁합 ===== -->
+  <section id="screen-rel" class="screen">
+    <button class="back" data-back>← 처음으로</button>
+    <div class="panel">
+      <h2>🤝 인간관계 궁합</h2>
+      <p class="sub">동업, 직장, 친구, 가족, 고객 — 이 사람과의 궁합을 풀어 드려요.</p>
+      <div class="err" id="err-rel"></div>
+      <form id="form-rel" novalidate>
+        <div class="field">
+          <span class="label">상대는 어떤 관계예요?</span>
+          <select name="rel">
+            <option value="partner">동업 · 사업 파트너</option>
+            <option value="boss">직장 상사 · 멘토</option>
+            <option value="coworker" selected>직장 동료</option>
+            <option value="friend">친구 · 모임</option>
+            <option value="family">가족 · 부모자식</option>
+            <option value="customer">고객 · 거래처</option>
+          </select>
+        </div>
+        <div class="field">
+          <span class="label">나</span>
+          <div class="row">
+            <input type="number" name="y1" inputmode="numeric" placeholder="년" aria-label="내 출생년도" style="flex:1.5">
+            <input type="number" name="m1" inputmode="numeric" placeholder="월" aria-label="내 출생월" style="flex:1">
+            <input type="number" name="d1" inputmode="numeric" placeholder="일" aria-label="내 출생일" style="flex:1">
+          </div>
+        </div>
+        <div class="field">
+          <span class="label">상대</span>
+          <div class="row">
+            <input type="number" name="y2" inputmode="numeric" placeholder="년" aria-label="상대 출생년도" style="flex:1.5">
+            <input type="number" name="m2" inputmode="numeric" placeholder="월" aria-label="상대 출생월" style="flex:1">
+            <input type="number" name="d2" inputmode="numeric" placeholder="일" aria-label="상대 출생일" style="flex:1">
+          </div>
+        </div>
+        <button class="cta" type="submit" style="margin-top:6px">궁합 보기 🤝</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ===== 폼: 신년운세 ===== -->
+  <section id="screen-year" class="screen">
+    <button class="back" data-back>← 처음으로</button>
+    <div class="panel">
+      <h2>🎊 신년운세</h2>
+      <p class="sub">보고 싶은 해의 직업·재물·연애·건강운을 풀어 드려요.</p>
+      <div class="err" id="err-year"></div>
+      <form id="form-year" novalidate>
+        <div class="field">
+          <span class="label">어느 해의 운을 볼까요?</span>
+          <select name="targetYear" id="target-year"></select>
+        </div>
+        <div class="field">
+          <span class="label">태어난 날 <span class="hint">예: 1968 / 3 / 18</span></span>
+          <div class="row">
+            <input type="number" name="year" inputmode="numeric" placeholder="년" aria-label="태어난 해" style="flex:1.5">
+            <input type="number" name="month" inputmode="numeric" placeholder="월" aria-label="태어난 달" style="flex:1">
+            <input type="number" name="day" inputmode="numeric" placeholder="일" aria-label="태어난 날" style="flex:1">
+          </div>
+        </div>
+        <div class="field">
+          <span class="label">성별</span>
+          <div class="pills">
+            <label><input type="radio" name="gender" value="female" checked><span>여성</span></label>
+            <label><input type="radio" name="gender" value="male"><span>남성</span></label>
+          </div>
+        </div>
+        <button class="cta" type="submit" style="margin-top:6px">신년운세 보기 🎊</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ===== 폼: 대운 ===== -->
+  <section id="screen-daewoon" class="screen">
+    <button class="back" data-back>← 처음으로</button>
+    <div class="panel">
+      <h2>📅 대운</h2>
+      <p class="sub">10년마다 바뀌는 인생의 큰 흐름을 과거, 현재, 미래로 풀어 드려요.</p>
+      <div class="err" id="err-daewoon"></div>
+      <form id="form-daewoon" novalidate>
+        <div class="field">
+          <span class="label">태어난 날 <span class="hint">예: 1968 / 3 / 18</span></span>
+          <div class="row">
+            <input type="number" name="year" inputmode="numeric" placeholder="년" aria-label="태어난 해" style="flex:1.5">
+            <input type="number" name="month" inputmode="numeric" placeholder="월" aria-label="태어난 달" style="flex:1">
+            <input type="number" name="day" inputmode="numeric" placeholder="일" aria-label="태어난 날" style="flex:1">
+          </div>
+        </div>
+        <div class="field">
+          <span class="label">성별 <span class="hint">대운의 방향을 정해요</span></span>
+          <div class="pills">
+            <label><input type="radio" name="gender" value="female" checked><span>여성</span></label>
+            <label><input type="radio" name="gender" value="male"><span>남성</span></label>
+          </div>
+        </div>
+        <p class="helper">태어난 시간을 몰라도 대운은 볼 수 있어요.</p>
+        <button class="cta" type="submit" style="margin-top:18px">대운 보기 📅</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ===== 결과 ===== -->
+  <section id="result" class="screen">
+    <button class="back" data-back>← 처음으로</button>
+    <div id="result-body"></div>
+    <p class="foot">재미로 보는 풀이예요. 입력한 생년월일은 서버로 전송되지 않고 이 브라우저 안에서만 계산돼요.</p>
+  </section>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="lunar.js?v=1.0.0"></script>
+<script src="engine.js?v=1.0.3"></script>
+<script src="app.js?v=1.0.5"></script>
+</body>
+</html>
