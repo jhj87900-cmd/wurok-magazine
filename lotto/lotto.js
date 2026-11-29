@@ -188,24 +188,30 @@
       weightOf = function () { return 1; };
     }
 
-    var result = [], seenSets = {}, attempts, picked, nums, key;
+    var result = [], seenSets = {}, MAX_TRY = 500;
     for (var g = 0; g < games; g++) {
-      attempts = 0;
-      do {
-        attempts++;
+      var chosen = null, fallback = null, nums = null, picked, key, a;
+      for (a = 0; a < MAX_TRY; a++) {
         if (mode === "custom") {
           picked = pickUniform(free, need, rng);
-          nums = cond.fixed.concat(picked).sort(function (a, b) { return a - b; });
-          if (!isBalanced(nums) && attempts < 400 && need > 0) continue;
+          nums = cond.fixed.concat(picked).sort(function (x, y) { return x - y; });
+          if (!isBalanced(nums)) { fallback = nums; continue; }
         } else {
           picked = pickWeighted(free, need, weightOf, rng);
-          nums = cond.fixed.concat(picked).sort(function (a, b) { return a - b; });
+          nums = cond.fixed.concat(picked).sort(function (x, y) { return x - y; });
         }
         key = nums.join(",");
-        // 게임끼리 같은 조합이 나오면 다시 뽑는다(최대 40번).
-      } while (seenSets[key] && attempts < 40);
-      seenSets[key] = 1;
-      result.push({ nums: nums });
+        if (seenSets[key]) { fallback = fallback || nums; continue; }
+        seenSets[key] = 1;
+        chosen = nums;
+        break;
+      }
+      if (!chosen) {
+        // 조건을 끝까지 만족하는 조합을 못 찾았을 때(고정수가 많을 때 등) 마지막 조합을 쓴다.
+        chosen = fallback || nums;
+        seenSets[chosen.join(",")] = 1;
+      }
+      result.push({ nums: chosen });
     }
     return result;
   }

@@ -148,6 +148,16 @@ ok("모든 방식이 6개 규칙 지킴", ["random", "hot", "cold", "custom"].ev
   return L.generate({ games: 5, mode: m, statsData: st, rng: seeded(41) }).every(function (g) { return isSortedUniqueNums(g.nums); });
 }));
 
+/* 씨앗을 바꾸며 300번 × 5게임을 확인 — 첫 게임도 반드시 조건을 지켜야 한다 */
+var unbal = 0, dupBatches = 0, total = 0;
+for (var sd = 0; sd < 300; sd++) {
+  var cg = L.generate({ games: 5, mode: "custom", rng: seeded(sd) });
+  cg.forEach(function (g) { total++; if (!L.isBalanced(g.nums)) unbal++; });
+  if (new Set(cg.map(function (g) { return g.nums.join(","); })).size !== 5) dupBatches++;
+}
+ok("내 조건 1,500게임 모두 홀짝·합계 균형", unbal === 0, unbal + "/" + total);
+ok("한 번에 만든 5게임은 서로 다름(300회 반복)", dupBatches === 0, dupBatches + "회 중복");
+
 /* ---------- 7. 역대 대조 ---------- */
 var fakeStore = {
   draws: [
