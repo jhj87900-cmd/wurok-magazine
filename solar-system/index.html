@@ -191,6 +191,9 @@
     .seg .btn{flex:1 1 0;min-width:0}
     .chip{font-size:15.5px;min-height:48px;padding:0 13px;flex:1 1 auto;justify-content:center}
     .stage-tag{font-size:12.5px;padding:6px 10px}
+    .zoom-ctl{position:static;flex-direction:row;gap:8px;margin-top:10px}
+    .zoom-ctl button{flex:1 1 0;width:auto;height:50px;font-size:19px;border-radius:13px;background:rgba(255,255,255,.05)}
+    .zoom-ctl .wide{flex:1.6 1 0;font-size:14px}
     .info{
       position:fixed;left:10px;right:10px;bottom:10px;top:auto;width:auto;max-height:66dvh;z-index:60;
       padding:16px 16px 14px;border-radius:18px 18px 16px 16px;
@@ -226,13 +229,6 @@
         <canvas id="skymap" role="img" aria-label="태양 주위를 공전하는 여덜 행성의 움직임을 그린 시뮬레이션. 행성을 누르면 설명이 나옵니다."></canvas>
         <div class="stage-tag" id="stageTag">🖱️ <b>행성을 눌러 보세요</b> — 설명이 나와요</div>
 
-        <div class="zoom-ctl">
-          <button type="button" id="fsBtn" class="tiny" aria-label="전체 화면으로 보기" title="전체 화면">⛶</button>
-          <button type="button" id="zoomIn" aria-label="확대" title="확대">＋</button>
-          <button type="button" id="zoomOut" aria-label="축소" title="축소">－</button>
-          <button type="button" id="resetBtn" class="tiny wide" aria-label="전체 보기로 돌아가기" title="전체 보기">전체 보기</button>
-        </div>
-
         <aside class="info" id="info" hidden aria-live="polite" aria-label="천체 설명">
           <button type="button" class="info-close" id="infoClose" aria-label="설명 닫기">✕</button>
           <div class="info-head">
@@ -251,6 +247,12 @@
             <button type="button" id="nextBody">다음 ▶</button>
           </div>
         </aside>
+      </div>
+      <div class="zoom-ctl">
+        <button type="button" id="fsBtn" class="tiny" aria-label="전체 화면으로 보기" title="전체 화면">⛶</button>
+        <button type="button" id="zoomIn" aria-label="확대" title="확대">＋</button>
+        <button type="button" id="zoomOut" aria-label="축소" title="축소">－</button>
+        <button type="button" id="resetBtn" class="tiny wide" aria-label="전체 보기로 돌아가기" title="전체 보기">전체 보기</button>
       </div>
     </section>
 
@@ -1188,16 +1190,19 @@
       var align = ux2 > 0.4 ? "left" : (ux2 < -0.4 ? "right" : "center");
       for (var ci = 0; ci < 3; ci++){
         var llr = arcR + 12 + ci * 15;
-        var lx = x + ux2*llr, ly = y + uy2*llr;
-        var tx0 = align === "left" ? lx : (align === "right" ? lx - tw2 : lx - tw2/2);
+        var ly = clamp(y + uy2*llr, fs*0.95, H - fs*0.75);
+        var lxRaw = x + ux2*llr;
+        var tx0 = align === "left" ? lxRaw : (align === "right" ? lxRaw - tw2 : lxRaw - tw2/2);
+        tx0 = clamp(tx0, 3, Math.max(3, W - 3 - tw2));
         var box = [tx0 - 3, ly - fs*0.85, tw2 + 6, fs*1.7];
         if (isSel || boxFree(box)){
+          var dlx = align === "left" ? tx0 : (align === "right" ? tx0 + tw2 : tx0 + tw2/2);
           labelBoxes.push(box);
           ctx.textAlign = align;
           ctx.fillStyle = isSel ? "#FFE7B8" : "rgba(222,232,255,0.92)";
           ctx.shadowColor = "rgba(0,0,0,0.9)";
           ctx.shadowBlur = 5;
-          ctx.fillText(p.ko, lx, ly);
+          ctx.fillText(p.ko, dlx, ly);
           break;
         }
       }
@@ -1276,7 +1281,7 @@
       ctx.font = "800 " + fs.toFixed(1) + "px " + FONT_STACK;
       ctx.textAlign = "center"; ctx.textBaseline = "middle";
       var stw = ctx.measureText("☀ 태양").width;
-      var sly = y - R*1.5 - 13;
+      var sly = clamp(y - R*1.5 - 13, fs*0.95, H - fs*0.75);
       var sbox = [x - stw/2 - 3, sly - fs*0.85, stw + 6, fs*1.7];
       ctx.fillStyle = "#FFE3AE";
       ctx.shadowColor = "rgba(0,0,0,0.9)"; ctx.shadowBlur = 6;
