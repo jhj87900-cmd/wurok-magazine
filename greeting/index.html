@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>따뜻한 안부 인사 카드 — 우럭여사</title>
+<meta name="description" content="받는 분과 인사말을 적고 링크를 복사하면, 카톡으로 따뜻한 안부 카드가 도착합니다. 50·60대도 큰 글씨로 쉽게 쓰는 우럭여사의 무료 안부 인사 카드.">
+<meta name="theme-color" content="#F7F1E5">
+<meta property="og:type" content="website">
+<meta property="og:title" content="💌 따뜻한 안부 인사 카드가 도착했어요">
+<meta property="og:description" content="링크 하나로 마음이 도착합니다. 받는 분과 인사말을 적어 카톡으로 보내 보세요. — 우럭여사 · 조현주">
+<meta property="og:url" content="https://jhj87900-cmd.github.io/wurok-magazine/greeting/">
+<meta property="og:image" content="https://jhj87900-cmd.github.io/wurok-magazine/greeting/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%237C8B72'/%3E%3Cpath d='M20 31c0-9 3-14 9-18-1 8-4 13-9 18Z' fill='%23FBF6EC'/%3E%3Cpath d='M20 31c0-7-3-11-8-14 1 6 3 10 8 14Z' fill='%23E7D3BB'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{
+  --cream:#FBF6EC;
+  --paper:#FFFDF8;
+  --ink:#2F2A24;
+  --ink-soft:#544C43;
+  --muted:#8A8175;
+  --sage:#7C8B72;
+  --sage-deep:#4E5F49;
+  --sage-soft:#E8EDE1;
+  --terra:#C08168;
+  --terra-deep:#9C5F49;
+  --gold:#C2A26A;
+  --line:rgba(124,139,114,.32);
+  --serif:"Noto Serif KR","Noto Serif CJK KR","Nanum Myeongjo",serif;
+  --sans:"Pretendard Variable",Pretendard,"Noto Sans CJK KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;min-height:100vh;min-height:100dvh;
+  color:var(--ink);font-family:var(--sans);font-size:18px;line-height:1.75;
+  background:#F7F1E5;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+/* ---------- 배경 수채화 ---------- */
+.bg{
+  position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(58% 40% at 10% 4%, rgba(163,181,152,.55), rgba(163,181,152,0) 72%),
+    radial-gradient(50% 36% at 94% 16%, rgba(216,170,145,.42), rgba(216,170,145,0) 74%),
+    radial-gradient(72% 46% at 48% 106%, rgba(196,206,180,.55), rgba(196,206,180,0) 74%),
+    radial-gradient(38% 28% at 80% 64%, rgba(232,208,178,.5), rgba(232,208,178,0) 72%),
+    linear-gradient(180deg,#FDF9EF 0%,#F7F0E2 52%,#F2E8D8 100%);
+}
+.bg::after{
+  content:"";position:absolute;inset:0;opacity:.5;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.10'/%3E%3C/svg%3E");
+}
+.petals{position:fixed;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+.petal{
+  position:absolute;top:-8vh;width:11px;height:11px;border-radius:62% 38% 55% 45%;
+  background:rgba(150,170,138,.6);animation:fall linear infinite;will-change:transform;
+}
+.petal:nth-child(2n){background:rgba(206,166,140,.5);width:9px;height:9px}
+.petal:nth-child(3n){background:rgba(194,162,106,.42);width:8px;height:8px;border-radius:50%}
+.petal:nth-child(1){left:6%;animation-duration:22s;animation-delay:0s}
+.petal:nth-child(2){left:16%;animation-duration:27s;animation-delay:-6s}
+.petal:nth-child(3){left:27%;animation-duration:24s;animation-delay:-13s}
+.petal:nth-child(4){left:38%;animation-duration:30s;animation-delay:-3s}
+.petal:nth-child(5){left:47%;animation-duration:25s;animation-delay:-19s}
+.petal:nth-child(6){left:56%;animation-duration:28s;animation-delay:-9s}
+.petal:nth-child(7){left:65%;animation-duration:23s;animation-delay:-15s}
+.petal:nth-child(8){left:74%;animation-duration:31s;animation-delay:-1s}
+.petal:nth-child(9){left:82%;animation-duration:26s;animation-delay:-11s}
+.petal:nth-child(10){left:90%;animation-duration:29s;animation-delay:-21s}
+.petal:nth-child(11){left:33%;animation-duration:34s;animation-delay:-25s}
+.petal:nth-child(12){left:70%;animation-duration:33s;animation-delay:-7s}
+@keyframes fall{
+  0%{transform:translate3d(0,-10vh,0) rotate(0deg);opacity:0}
+  8%{opacity:.9}
+  88%{opacity:.55}
+  100%{transform:translate3d(34px,112vh,0) rotate(240deg);opacity:0}
+}
+@media (prefers-reduced-motion: reduce){
+  .petal{animation:none;opacity:0}
+  .receiver .card{animation:none}
+}
+
+/* ---------- 공통 ---------- */
+.stage{position:relative;z-index:2;max-width:520px;margin:0 auto;padding:26px 18px 64px}
+.eyebrow{margin:0 0 8px;font-size:13px;letter-spacing:.28em;font-weight:700;color:rgba(78,95,73,.72)}
+.brand{margin:0 0 26px;font-size:13px;letter-spacing:.22em;font-weight:700;color:rgba(78,95,73,.7)}
+h1{
+  margin:0 0 14px;font-family:var(--serif);font-weight:600;
+  font-size:clamp(27px,7.4vw,32px);line-height:1.42;letter-spacing:-.02em;color:#2C3A2A;
+  word-break:keep-all;
+}
+.sub{margin:0;font-size:16.5px;line-height:1.8;color:var(--ink-soft);word-break:keep-all}
+
+/* ---------- 입력 ---------- */
+.editor{margin:32px 0 0;display:grid;gap:22px}
+.field label{display:block;margin:0 0 9px;font-size:17px;font-weight:700;color:#3C4A39;letter-spacing:-.01em}
+.field .opt{font-weight:500;font-size:15px;color:var(--muted)}
+.field input,.field textarea{
+  display:block;width:100%;font-family:inherit;font-size:19px;line-height:1.7;color:var(--ink);
+  background:#FFFDF9;border:1.5px solid rgba(124,139,114,.4);border-radius:14px;
+  padding:14px 16px;min-height:58px;box-shadow:0 2px 0 rgba(255,255,255,.7) inset;
+  transition:border-color .2s, box-shadow .2s, background .2s;
+}
+.field textarea{min-height:136px;resize:vertical}
+.field input::placeholder,.field textarea::placeholder{color:#A79E90}
+.field input:focus,.field textarea:focus{
+  outline:none;border-color:var(--sage);background:#fff;
+  box-shadow:0 0 0 4px rgba(124,139,114,.16);
+}
+.chips{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:0 0 12px}
+.chip{
+  display:flex;align-items:center;justify-content:center;gap:6px;
+  min-height:52px;padding:8px 10px;border-radius:12px;cursor:pointer;
+  font-family:inherit;font-size:16px;font-weight:600;line-height:1.35;color:#4E5F49;
+  background:#F2F5EC;border:1.5px solid rgba(124,139,114,.34);
+  transition:background .18s, border-color .18s, transform .12s;
+  word-break:keep-all;
+}
+.chip:nth-child(5){grid-column:1 / -1}
+.chip:hover{background:#E8EDE1;border-color:rgba(124,139,114,.55)}
+.chip:active{transform:scale(.985)}
+.chip.is-on{background:var(--sage-soft);border-color:var(--sage);box-shadow:0 0 0 3px rgba(124,139,114,.14)}
+.counter{margin:8px 2px 0;text-align:right;font-size:14px;color:var(--muted)}
+
+/* ---------- 카드 ---------- */
+.preview{margin:34px 0 0}
+.pv-label{margin:0 0 12px;font-size:14.5px;font-weight:700;letter-spacing:.06em;color:rgba(78,95,73,.8)}
+.card{
+  position:relative;overflow:hidden;
+  background:linear-gradient(178deg,#FFFEFB 0%,#FDFAF2 62%,#FBF6EA 100%);
+  border:1px solid var(--line);border-radius:20px;
+  padding:34px 22px 22px;
+  box-shadow:0 24px 52px -30px rgba(84,72,50,.5),0 1px 0 rgba(255,255,255,.9) inset;
+}
+.card::before{
+  content:"";position:absolute;inset:9px;border:1px solid rgba(160,178,150,.34);border-radius:14px;pointer-events:none;
+}
+.card-art{position:absolute;right:8px;top:6px;width:118px;height:118px;opacity:.55;pointer-events:none}
+.card-inner{position:relative;padding:0 6px}
+.card-eyebrow{
+  margin:0 0 20px;padding-left:26px;position:relative;
+  font-size:12.5px;letter-spacing:.3em;font-weight:700;color:rgba(78,95,73,.72);
+}
+.card-eyebrow::before{
+  content:"";position:absolute;left:0;top:50%;width:18px;height:1px;background:rgba(124,139,114,.7);
+}
+.card-to{
+  margin:0 0 6px;font-family:var(--serif);font-weight:600;font-size:22px;line-height:1.5;
+  color:#33402F;letter-spacing:-.01em;word-break:keep-all;
+}
+.card-div{display:flex;align-items:center;gap:9px;margin:16px 0 18px;color:rgba(194,162,106,.85)}
+.card-div::before,.card-div::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(194,162,106,.05),rgba(194,162,106,.5),rgba(194,162,106,.05))}
+.card-div span{font-size:11px;line-height:1}
+.card-msg{
+  margin:0;font-size:19.5px;line-height:2.02;color:#3C362E;
+  white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere;
+}
+.card-msg.is-empty{color:#A69D8F}
+.card-sign{margin:26px 0 0;text-align:right}
+.card-date{margin:0 0 4px;font-size:13.5px;letter-spacing:.08em;color:var(--muted)}
+.card-from{
+  margin:0;font-family:var(--serif);font-size:19px;font-weight:600;color:#3F4D3A;letter-spacing:-.01em;
+}
+.card-from .suffix{font-weight:500;font-size:16.5px;color:rgba(78,95,73,.8);margin-left:2px}
+.card-brand{
+  margin:24px 0 0;text-align:center;font-size:11px;letter-spacing:.26em;
+  color:rgba(138,129,117,.75);
+}
+
+/* ---------- 버튼 ---------- */
+.actions{margin:26px 0 0}
+.btn{
+  display:flex;align-items:center;justify-content:center;gap:8px;width:100%;
+  min-height:64px;padding:12px 18px;border-radius:16px;border:0;cursor:pointer;
+  font-family:inherit;font-size:19px;font-weight:700;letter-spacing:-.01em;text-align:center;
+  text-decoration:none;word-break:keep-all;
+  transition:transform .12s, box-shadow .2s, background .2s;
+}
+.btn:active{transform:scale(.99)}
+.btn-primary{
+  background:linear-gradient(180deg,#8FA185,#728466);color:#FCFAF3;
+  box-shadow:0 16px 30px -16px rgba(78,95,73,.9),0 1px 0 rgba(255,255,255,.25) inset;
+}
+.btn-terra{
+  background:linear-gradient(180deg,#CB8F76,#B2745C);color:#FFF9F4;
+  box-shadow:0 16px 30px -16px rgba(156,95,73,.85),0 1px 0 rgba(255,255,255,.22) inset;
+}
+.btn-ghost{
+  background:#FFFDF8;color:var(--sage-deep);border:1.5px solid rgba(124,139,114,.45);
+  box-shadow:0 8px 18px -14px rgba(84,72,50,.5);
+}
+.copy-hint{margin:12px 0 0;text-align:center;font-size:15px;line-height:1.7;color:var(--muted)}
+.pv-open{
+  display:block;margin:14px auto 0;width:max-content;font-size:15.5px;font-weight:600;
+  color:var(--sage-deep);text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(124,139,114,.5);
+}
+.fallback{margin:16px 0 0;padding:14px;background:#F4F0E4;border-radius:12px}
+.fallback label{display:block;margin:0 0 8px;font-size:15px;color:var(--ink-soft)}
+.fallback input{width:100%;font-family:inherit;font-size:15px;padding:10px 12px;border:1px solid rgba(124,139,114,.4);border-radius:10px;background:#fff;color:var(--ink)}
+
+/* ---------- 안내 ---------- */
+.how{margin:32px 0 0;background:rgba(255,253,248,.72);border:1px solid rgba(124,139,114,.26);border-radius:16px;padding:4px 18px}
+.how summary{
+  cursor:pointer;padding:14px 0;font-size:16.5px;font-weight:700;color:#3F4D3A;list-style:none;
+}
+.how summary::-webkit-details-marker{display:none}
+.how summary::after{content:"＋";float:right;color:var(--sage);font-weight:600}
+.how[open] summary::after{content:"－"}
+.how ol{margin:0 0 16px;padding-left:22px;font-size:16px;line-height:1.85;color:var(--ink-soft)}
+.how li{margin:0 0 8px}
+.how b{color:#3F4D3A}
+.privacy{margin:26px 0 0;font-size:14.5px;line-height:1.75;color:var(--muted);text-align:center;word-break:keep-all}
+.foot-link{margin:30px 0 0;text-align:center;font-size:15.5px}
+.foot-link a{color:var(--sage-deep);font-weight:600;text-decoration:none;border-bottom:1px solid rgba(124,139,114,.45);padding-bottom:2px}
+
+/* ---------- 받는 분 화면 ---------- */
+.receiver{animation:none}
+.arrive{
+  margin:6px 0 18px;text-align:center;font-size:15px;letter-spacing:.18em;
+  font-weight:700;color:rgba(78,95,73,.75);
+}
+.receiver .card{animation:cardIn .9s cubic-bezier(.22,.7,.2,1) both}
+@keyframes cardIn{
+  from{opacity:0;transform:translateY(22px) scale(.985)}
+  to{opacity:1;transform:none}
+}
+.receiver .card-art{opacity:.7}
+.rcv-actions{margin:28px 0 0;display:grid;gap:12px}
+.rcv-actions .btn{animation:btnIn .7s ease .5s both}
+.rcv-actions .btn+.btn{animation-delay:.62s}
+@keyframes btnIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.rcv-foot{margin:30px 0 0;text-align:center;font-size:11.5px;letter-spacing:.26em;color:rgba(138,129,117,.8)}
+
+/* ---------- 토스트 ---------- */
+.toast{
+  position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);z-index:60;
+  max-width:min(440px,calc(100vw - 36px));padding:14px 20px;border-radius:14px;
+  background:rgba(47,58,44,.95);color:#FBF6EC;font-size:16px;line-height:1.6;text-align:center;
+  opacity:0;pointer-events:none;transition:opacity .3s, transform .3s;
+  box-shadow:0 18px 40px -18px rgba(0,0,0,.6);
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media (max-width:400px){
+  body{font-size:17.5px}
+  .stage{padding:20px 14px 56px}
+  .card{padding:30px 18px 20px}
+  .card-to{font-size:21px}
+  .card-msg{font-size:18.5px;line-height:1.95}
+  .chip{font-size:15.5px;padding:8px}
+}
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true"></div>
+<div class="petals" aria-hidden="true">
+  <span class="petal"></span><span class="petal"></span><span class="petal"></span>
+  <span class="petal"></span><span class="petal"></span><span class="petal"></span>
+  <span class="petal"></span><span class="petal"></span><span class="petal"></span>
+  <span class="petal"></span><span class="petal"></span><span class="petal"></span>
+</div>
+
+<div class="stage">
+
+  <!-- ============ 보내는 사람: 카드 만들기 ============ -->
+  <main id="composer">
+    <header>
+      <p class="brand">우럭여사 · WUROK LADY</p>
+      <p class="eyebrow">GREETING CARD</p>
+      <h1>따뜻한 안부 인사 카드</h1>
+      <p class="sub">받는 분과 인사말을 적고 링크를 복사하면, 카톡으로 마음이 도착합니다. 받는 분 화면에는 카드가 바로 펼쳐져요.</p>
+    </header>
+
+    <section class="editor" aria-label="카드 내용 적기">
+      <div class="field">
+        <label for="toInput">받는 분 이름 <span class="opt">(선택)</span></label>
+        <input id="toInput" type="text" maxlength="16" placeholder="예) 김영희" autocomplete="off" enterkeyhint="next">
+      </div>
+
+      <div class="field">
+        <label for="fromInput">보내는 분 이름</label>
+        <input id="fromInput" type="text" maxlength="20" value="우럭여사 · 조현주" autocomplete="off" enterkeyhint="next">
+      </div>
+
+      <div class="field">
+        <label for="msgInput">안부 인사말</label>
+        <p class="counter" id="chipNote" style="text-align:left;margin:0 0 9px;font-size:14.5px;color:var(--muted)">추천 문구를 누르면 그대로 채워집니다. 고쳐 쓰셔도 좋아요.</p>
+        <div class="chips" id="chips" role="group" aria-label="추천 안부 문구"></div>
+        <textarea id="msgInput" maxlength="240" rows="5" placeholder="따뜻한 안부 인사를 적어 주세요."></textarea>
+        <p class="counter"><span id="count">0</span> / 240자</p>
+      </div>
+    </section>
+
+    <section class="preview" aria-label="받는 분에게 보일 카드 미리보기">
+      <p class="pv-label">이렇게 도착해요</p>
+      <div id="previewCard"></div>
+    </section>
+
+    <div class="actions">
+      <button type="button" class="btn btn-primary" id="copyBtn">💌 안부 카드 링크 복사</button>
+      <p class="copy-hint">복사한 링크를 카톡·문자에 붙여넣으면 이 카드가 열려요</p>
+      <a class="pv-open" id="previewLink" href="javascript:void(0)">받는 분 화면 미리 보기 →</a>
+      <div class="fallback" id="fallback" hidden>
+        <label for="linkInput">자동 복사가 안 되면, 아래 주소를 길게 눌러 복사해 주세요</label>
+        <input id="linkInput" type="text" readonly>
+      </div>
+    </div>
+
+    <details class="how">
+      <summary>처음이세요? 세 단계면 됩니다</summary>
+      <ol>
+        <li><b>받는 분 이름과 인사말을 적습니다.</b> 이름은 비워 두어도 됩니다. 추천 문구를 눌러 시작해도 좋아요.</li>
+        <li><b>‘안부 카드 링크 복사’를 누릅니다.</b> 링크 하나에 인사말이 그대로 담깁니다.</li>
+        <li><b>카톡·문자에 붙여넣어 보냅니다.</b> 받는 분이 누르면 카드가 바로 열립니다.</li>
+      </ol>
+    </details>
+
+    <p class="privacy">입력한 내용은 어디에도 저장되지 않고, 복사한 링크 안에만 담깁니다.</p>
+    <p class="foot-link"><a href="../">← 우럭여사 매거진 보러 가기</a></p>
+  </main>
+
+  <!-- ============ 받는 사람: 도착한 카드 ============ -->
+  <main class="receiver" id="receiver" hidden>
+    <p class="arrive">따뜻한 안부가 도착했어요</p>
+    <div id="receiverCard"></div>
+    <div class="rcv-actions">
+      <a class="btn btn-terra" href="./">나도 답장 안부 인사 카드 만들기</a>
+      <a class="btn btn-ghost" href="../">우럭여사 매거진 보러 가기</a>
+    </div>
+    <p class="rcv-foot">우럭여사 · WUROK LADY</p>
+  </main>
+
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<template id="cardTpl">
+  <article class="card">
+    <svg class="card-art" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+      <path d="M104 6C84 18 66 40 58 70" fill="none" stroke="#9BAE93" stroke-width="1.5" stroke-linecap="round"/>
+      <path d="M88 22c9-4 17-2 21 6-9 4-17 2-21-6Z" fill="#B7C4AC"/>
+      <path d="M78 38c-9-4-17-1-20 8 9 3 17 0 20-8Z" fill="#C6D0BB"/>
+      <path d="M70 54c9-4 17-1 20 7-9 4-17 1-20-7Z" fill="#A9B9A0"/>
+      <path d="M62 70c-9-3-16 0-19 8 9 3 16 0 19-8Z" fill="#C6D0BB"/>
+      <path d="M94 14c8 2 13 8 13 16-9-1-14-7-13-16Z" fill="#D8C3A5"/>
+      <circle cx="96" cy="44" r="3.4" fill="#C08168" opacity=".85"/>
+      <circle cx="82" cy="28" r="2.6" fill="#C08168" opacity=".7"/>
+      <circle cx="66" cy="86" r="2.8" fill="#C08168" opacity=".75"/>
+      <circle cx="104" cy="66" r="2.2" fill="#C2A26A" opacity=".8"/>
+      <path d="M46 9c5-3 10-2 12 3-5 3-10 2-12-3Z" fill="#D8C3A5" opacity=".7"/>
+    </svg>
+    <div class="card-inner">
+      <p class="card-eyebrow">따뜻한 안부 인사</p>
+      <p class="card-to" data-f="to">고마운 분께</p>
+      <div class="card-div" aria-hidden="true"><span>✦</span></div>
+      <p class="card-msg" data-f="msg"></p>
+      <div class="card-sign">
+        <p class="card-date" data-f="date"></p>
+        <p class="card-from"><span data-f="from">우럭여사 · 조현주</span><span class="suffix"> 드림</span></p>
+      </div>
+    </div>
+    <p class="card-brand">우럭여사 · WUROK LADY</p>
+  </article>
+</template>
+
+<script>
+(function(){
+  'use strict';
+
+  var DEFAULT_FROM = '우럭여사 · 조현주';
+  var MAX_LEN = 240;
+  var BASE = location.origin + location.pathname.replace(/index\.html$/, '');
+
+  var RECOMMEND = [
+    { label: '12월 첫날 인사',
+      text: '12월의 첫날이에요. 따뜻한 차 한 잔처럼 포근한 하루 보내세요. 늘 건강하시길 바랍니다.' },
+    { label: '건강 안부',
+      text: '요즘 어떻게 지내세요? 날이 많이 추워졌어요. 감기 조심하시고 따뜻하게 입고 다니세요.' },
+    { label: '한 해 감사 인사',
+      text: '올 한 해 함께해 주셔서 고마웠습니다. 남은 한 달도 마음 편안하게 보내세요.' },
+    { label: '오랜만에 안부',
+      text: '오랜만에 인사드려요. 별일 없으신지 궁금해서 짧게 안부 남깁니다. 좋은 일만 가득하시길요.' },
+    { label: '새 달 응원 인사',
+      text: '새 달이 시작됐어요. 이번 달에는 웃을 일이 더 많기를 바랍니다. 늘 응원하고 있어요.' }
+  ];
+
+  var tpl = document.getElementById('cardTpl');
+  var composer = document.getElementById('composer');
+  var receiver = document.getElementById('receiver');
+  var previewCard = document.getElementById('previewCard');
+  var receiverCard = document.getElementById('receiverCard');
+  var toInput = document.getElementById('toInput');
+  var fromInput = document.getElementById('fromInput');
+  var msgInput = document.getElementById('msgInput');
+  var countEl = document.getElementById('count');
+  var chips = document.getElementById('chips');
+  var copyBtn = document.getElementById('copyBtn');
+  var previewLink = document.getElementById('previewLink');
+  var fallback = document.getElementById('fallback');
+  var linkInput = document.getElementById('linkInput');
+  var toastEl = document.getElementById('toast');
+
+  /* ---------------- 값 정리 ---------------- */
+  function cleanName(raw, max){
+    if(!raw) return '';
+    var s = String(raw).replace(/[\r\n\t]+/g,' ').replace(/\s+/g,' ').trim();
+    if(s.length > (max || 20)) s = s.slice(0, max || 20);
+    return s;
+  }
+  function cleanMsg(raw){
+    if(!raw) return '';
+    var s = String(raw).replace(/\r\n?/g,'\n').replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g,'');
+    s = s.replace(/\n{4,}/g,'\n\n\n');
+    if(s.length > MAX_LEN) s = s.slice(0, MAX_LEN);
+    return s.replace(/[ \t]+$/gm,'').replace(/^\n+|\n+$/g,'');
+  }
+  function todayKor(){
+    var d = new Date();
+    return d.getFullYear() + '년 ' + (d.getMonth()+1) + '월 ' + d.getDate() + '일';
+  }
+
+  /* ---------------- 카드 만들기 ---------------- */
+  function makeCard(d){
+    var node = tpl.content.firstElementChild.cloneNode(true);
+    var toEl = node.querySelector('[data-f="to"]');
+    toEl.textContent = d.to ? (d.to + ' 님께') : '고마운 분께';
+    var msgEl = node.querySelector('[data-f="msg"]');
+    if(d.msg){
+      msgEl.textContent = d.msg;
+    }else{
+      msgEl.textContent = '안부 인사말을 적으면 여기에 그대로 담깁니다.';
+      msgEl.classList.add('is-empty');
+    }
+    node.querySelector('[data-f="from"]').textContent = d.from || DEFAULT_FROM;
+    node.querySelector('[data-f="date"]').textContent = todayKor();
+    return node;
+  }
+
+  /* ---------------- 토스트 ---------------- */
+  var toastTimer = null;
+  function toast(msg, ms){
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, ms || 3400);
+  }
+
+  /* ---------------- 링크 복사 ---------------- */
+  function legacyCopy(text){
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly','');
+    ta.style.position = 'fixed';
+    ta.style.top = '-1000px';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    ta.setSelectionRange(0, text.length);
+    var ok = false;
+    try{ ok = document.execCommand('copy'); }catch(e){ ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+  function showFallback(text){
+    linkInput.value = text;
+    fallback.hidden = false;
+    try{
+      linkInput.focus();
+      linkInput.select();
+      linkInput.setSelectionRange(0, linkInput.value.length);
+    }catch(e){}
+  }
+  function copyLink(text, doneMsg){
+    function after(ok){
+      if(ok){
+        toast(doneMsg || '안부 카드 링크를 복사했어요. 카톡에 붙여넣어 보내 보세요 💌');
+      }else{
+        toast('자동 복사가 안 됐어요. 아래 주소를 길게 눌러 복사해 주세요', 4400);
+        showFallback(text);
+      }
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){ after(true); }, function(){ after(legacyCopy(text)); });
+    }else{
+      after(legacyCopy(text));
+    }
+  }
+
+  /* ---------------- 추천 문구 ---------------- */
+  RECOMMEND.forEach(function(item){
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'chip';
+    b.textContent = item.label;
+    b.setAttribute('aria-label', item.label + ' 문구 채우기: ' + item.text);
+    b.addEventListener('click', function(){
+      msgInput.value = item.text;
+      chipOn(b);
+      sync(true);
+      msgInput.focus();
+      try{ msgInput.setSelectionRange(msgInput.value.length, msgInput.value.length); }catch(e){}
+    });
+    chips.appendChild(b);
+  });
+  function chipOn(el){
+    Array.prototype.forEach.call(chips.children, function(c){ c.classList.remove('is-on'); });
+    if(el) el.classList.add('is-on');
+  }
+
+  /* ---------------- 상태 ---------------- */
+  function state(){
+    return {
+      to: cleanName(toInput.value, 16),
+      from: cleanName(fromInput.value, 20) || DEFAULT_FROM,
+      msg: cleanMsg(msgInput.value)
+    };
+  }
+  function cardUrl(){
+    var s = state();
+    if(!s.msg) return '';
+    var p = new URLSearchParams();
+    if(s.to) p.set('to', s.to);
+    if(s.from) p.set('from', s.from);
+    p.set('msg', s.msg);
+    return BASE + '?' + p.toString();
+  }
+
+  var rafId = null;
+  function sync(immediate){
+    if(rafId){ cancelAnimationFrame(rafId); rafId = null; }
+    var run = function(){
+      var s = state();
+      countEl.textContent = String(msgInput.value.length);
+      previewCard.replaceChildren(makeCard(s));
+      var url = cardUrl();
+      previewLink.setAttribute('href', url || 'javascript:void(0)');
+      if(!msgInput.value.trim()) chipOn(null);
+      if(fallback.hidden === false) linkInput.value = url;
+    };
+    if(immediate) run();
+    else rafId = requestAnimationFrame(run);
+  }
+
+  ['input','change'].forEach(function(ev){
+    toInput.addEventListener(ev, function(){ sync(); });
+    fromInput.addEventListener(ev, function(){ sync(); });
+    msgInput.addEventListener(ev, function(){ sync(); });
+  });
+
+  copyBtn.addEventListener('click', function(){
+    var s = state();
+    if(!s.msg){
+      toast('먼저 안부 인사말을 적어 주세요 ✍️');
+      msgInput.focus();
+      return;
+    }
+    copyLink(cardUrl(), (s.to ? s.to + ' 님께 ' : '') + '보낼 안부 카드 링크를 복사했어요. 카톡에 붙여넣어 보세요 💌');
+  });
+
+  previewLink.addEventListener('click', function(e){
+    var url = cardUrl();
+    if(!url){
+      e.preventDefault();
+      toast('인사말을 적으면 미리 볼 수 있어요');
+      msgInput.focus();
+      return;
+    }
+    e.preventDefault();
+    window.open(url, '_blank', 'noopener');
+  });
+
+  /* ---------------- 받는 사람 화면 ---------------- */
+  var q;
+  try{ q = new URLSearchParams(location.search); }catch(e){ q = null; }
+  var qTo = q ? cleanName(q.get('to'), 16) : '';
+  var qFrom = q ? cleanName(q.get('from'), 20) : '';
+  var qMsg = q ? cleanMsg(q.get('msg')) : '';
+
+  if(qMsg){
+    receiverCard.replaceChildren(makeCard({ to: qTo, from: qFrom, msg: qMsg }));
+    composer.hidden = true;
+    receiver.hidden = false;
+    document.title = (qTo ? qTo + ' 님께 도착한 ' : '') + '따뜻한 안부 인사 — 우럭여사';
+  }else{
+    if(qTo) toInput.value = qTo;
+    if(qFrom) fromInput.value = qFrom;
+    sync(true);
+  }
+})();
+</script>
+</body>
+</html>

@@ -6,13 +6,15 @@
 - 도파민 사주: https://jhj87900-cmd.github.io/wurok-magazine/saju/ (`saju/`, 만세력 사주·궁합·신년운세·대운)
 - 행운 로또: https://jhj87900-cmd.github.io/wurok-magazine/lotto/ (`lotto/`, 동행복권 실제 당첨번호 기반 6/45 번호 생성기)
 - 무료 도구 모음(사주+로또 합본): https://jhj87900-cmd.github.io/wurok-magazine/lucky/ (`lucky/`, 큰 탭으로 두 도구 전환)
-- 크리스마스·연말 카드: https://jhj87900-cmd.github.io/wurok-magazine/christmas/ (`christmas/`, 눈 내리는 효과·오르골 캐롤·링크 복사)
+- 따뜻한 안부 인사 카드: https://jhj87900-cmd.github.io/wurok-magazine/greeting/ (`greeting/`, 인사말 직접 입력·추천 문구 5개·링크 복사·답장 카드)
 - 매거진을 뺀 순수 도구: `saju-only/`, `lotto-only/`, `lucky-only/` (매거진·카톡 홍보 링크 없는 버전)
+- `christmas/`(눈 내리는 연말 카드)는 2026-11-30 매거진 연결만 해제하고 저장소에는 그대로 둡니다. 12월 중순 이후 다시 링크하면 됩니다.
 
 ## 매거진 안의 도구 연결
 
-- 본문 위 `#tools` 섹션에 `도파민 사주` · `행운 로또` · `사주+로또` · `크리스마스 카드` 카드(큰 버튼)가 있습니다.
+- 본문 위 `#tools` 섹션에 `도파민 사주` · `행운 로또` · `사주+로또` · `안부 인사 카드` 카드(큰 버튼)가 있습니다.
 - 상단 바(`무료 도구`)·바닥글 메뉴에도 링크가 있습니다.
+- 안부 소식 섹션은 이메일 폼 대신 `카카오톡 1:1 오픈채팅`·`따뜻한 안부 인사 카드` 두 버튼으로 안내합니다(이메일 소식지는 준비 중).
 - 1:1 카톡 상담: https://open.kakao.com/o/sDP01VYi
 
 ## 배포
