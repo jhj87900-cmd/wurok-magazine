@@ -80,6 +80,7 @@
   .zoom-ctl button:hover{background:rgba(26,34,66,.9);border-color:rgba(243,204,142,.4)}
   .zoom-ctl button:active{transform:scale(.94)}
   .zoom-ctl .tiny{font-size:13px;font-weight:700;letter-spacing:-.02em}
+  .zoom-ctl .wide{width:auto;min-width:46px;padding:0 11px;font-size:12.5px;white-space:nowrap}
 
   /* ---------- 정보 카드 ---------- */
   .info{
@@ -229,7 +230,7 @@
           <button type="button" id="fsBtn" class="tiny" aria-label="전체 화면으로 보기" title="전체 화면">⛶</button>
           <button type="button" id="zoomIn" aria-label="확대" title="확대">＋</button>
           <button type="button" id="zoomOut" aria-label="축소" title="축소">－</button>
-          <button type="button" id="resetBtn" class="tiny" aria-label="전체 보기로 돌아가기" title="전체 보기">전체</button>
+          <button type="button" id="resetBtn" class="tiny wide" aria-label="전체 보기로 돌아가기" title="전체 보기">전체 보기</button>
         </div>
 
         <aside class="info" id="info" hidden aria-live="polite" aria-label="천체 설명">
@@ -334,7 +335,7 @@
 
   var PLANETS = [
     {
-      id:"mercury", ko:"수성", en:"Mercury", order:"첫 번째 행성", r:0.0178,
+      id:"mercury", ko:"수성", en:"Mercury", order:"첫 번째 행성", r:0.0214,
       orbit:0.235, orbitSec:8, spinSec:6.5, retro:false, tilt:0.5, a0:0.6,
       swatch:"#B9B1A4", ring:null,
       stats:[
@@ -347,7 +348,7 @@
       fun:"수성의 하루(해가 뜨고 지는 시간)는 약 176일이에요. 1년(88일)보다 하루가 두 배나 긴 셈이죠."
     },
     {
-      id:"venus", ko:"금성", en:"Venus", order:"두 번째 행성", r:0.0258,
+      id:"venus", ko:"금성", en:"Venus", order:"두 번째 행성", r:0.031,
       orbit:0.315, orbitSec:12, spinSec:11, retro:true, tilt:2.6, a0:2.1,
       swatch:"#E8D49A", ring:null,
       stats:[
@@ -360,7 +361,7 @@
       fun:"금성은 하루(자전 243일)가 1년(공전 225일)보다 길어요. 금성에서는 생일을 하루에 한 번도 못 맞는 셈이에요."
     },
     {
-      id:"earth", ko:"지구", en:"Earth", order:"세 번째 행성", r:0.0275,
+      id:"earth", ko:"지구", en:"Earth", order:"세 번째 행성", r:0.033,
       orbit:0.395, orbitSec:17, spinSec:3.4, retro:false, tilt:23.4, a0:3.9,
       swatch:"#5FA8E8", ring:null, clouds:true,
       stats:[
@@ -373,7 +374,7 @@
       fun:"지구는 시속 1,700km로 자전해요. 우리가 가만히 서 있어도 그 빠른 속도로 함께 돌고 있는 셈이죠."
     },
     {
-      id:"mars", ko:"화성", en:"Mars", order:"네 번째 행성", r:0.0208,
+      id:"mars", ko:"화성", en:"Mars", order:"네 번째 행성", r:0.025,
       orbit:0.472, orbitSec:26, spinSec:3.2, retro:false, tilt:25.2, a0:5.4,
       swatch:"#D2694A", ring:null,
       stats:[
@@ -386,7 +387,7 @@
       fun:"화성의 하루는 24시간 37분으로 지구와 거의 같아요. 그래서 화성에 간 우주비행사는 시차에 적응하기 가장 편하다고 해요."
     },
     {
-      id:"jupiter", ko:"목성", en:"Jupiter", order:"다섯 번째 행성", r:0.048,
+      id:"jupiter", ko:"목성", en:"Jupiter", order:"다섯 번째 행성", r:0.0576,
       orbit:0.625, orbitSec:44, spinSec:2.3, retro:false, tilt:3.1, a0:0.9,
       swatch:"#D8B48B", ring:null,
       stats:[
@@ -399,7 +400,7 @@
       fun:"목성은 하루를 10시간도 안 되어 다 돌아요. 태양계에서 자전이 가장 빠른 행성이라 하루가 아주 짧아요."
     },
     {
-      id:"saturn", ko:"토성", en:"Saturn", order:"여섯 번째 행성", r:0.0395,
+      id:"saturn", ko:"토성", en:"Saturn", order:"여섯 번째 행성", r:0.044,
       orbit:0.712, orbitSec:63, spinSec:2.7, retro:false, tilt:26.7, a0:2.6,
       swatch:"#E5CE9E",
       ring:{ sq:0.30, bands:[
@@ -421,7 +422,7 @@
       fun:"토성 고리의 두께는 대부분 10m 안팎인데 폭은 28만km나 돼요. 아주 얇고 넓은 종이를 펼쳐 놓은 것과 같아요."
     },
     {
-      id:"uranus", ko:"천왕성", en:"Uranus", order:"일곱 번째 행성", r:0.0315,
+      id:"uranus", ko:"천왕성", en:"Uranus", order:"일곱 번째 행성", r:0.0378,
       orbit:0.800, orbitSec:88, spinSec:4.2, retro:true, tilt:97.8, a0:4.4,
       swatch:"#A9E2E6",
       ring:{ sq:0.12, bands:[
@@ -438,7 +439,7 @@
       fun:"옆으로 누워 굴러가듯 자전하기 때문에, 천왕성에서는 계절이 한 번 바뀌는 데 21년이 걸려요."
     },
     {
-      id:"neptune", ko:"해왕성", en:"Neptune", order:"여덜 번째 행성", r:0.0305,
+      id:"neptune", ko:"해왕성", en:"Neptune", order:"여덜 번째 행성", r:0.0366,
       orbit:0.885, orbitSec:115, spinSec:3.6, retro:false, tilt:28.3, a0:1.7,
       swatch:"#3B6ED8", ring:null,
       stats:[
@@ -1056,13 +1057,13 @@
 
     // 대기 빛무리
     if (p.id === "earth" || p.id === "venus" || p.id === "uranus" || p.id === "neptune"){
-      var glow = ctx.createRadialGradient(x, y, R*0.85, x, y, R*1.75);
+      var glow = ctx.createRadialGradient(x, y, R*0.9, x, y, R*1.5);
       var gc = p.id === "earth" ? "120,190,255" : (p.id === "venus" ? "255,238,190" : "150,225,235");
-      glow.addColorStop(0, "rgba("+gc+",0.30)");
-      glow.addColorStop(0.55, "rgba("+gc+",0.10)");
+      glow.addColorStop(0, "rgba("+gc+",0.18)");
+      glow.addColorStop(0.55, "rgba("+gc+",0.06)");
       glow.addColorStop(1, "rgba("+gc+",0)");
       ctx.fillStyle = glow;
-      ctx.beginPath(); ctx.arc(x, y, R*1.75, 0, TAU); ctx.fill();
+      ctx.beginPath(); ctx.arc(x, y, R*1.5, 0, TAU); ctx.fill();
     }
 
     ctx.save();
@@ -1134,15 +1135,15 @@
       var lr = R * (p.ring ? 2.05 : 1) + 10;
       var lx = x + ux2*lr, ly = y + uy2*lr;
       var tw = ctx.measureText(p.ko).width;
-      var total = 13 + tw;
+      var total = 16 + tw;
       var anchor = ux2 > 0.4 ? 0 : (ux2 < -0.4 ? 1 : 0.5);
       var sx0 = lx - total*anchor;
-      drawSpinGlyph(ctx, sx0 + 5, ly, 5.4, !p.retro, isSel ? 0.92 : 0.5);
+      drawSpinGlyph(ctx, sx0 + 6, ly, 6.3, !p.retro, isSel ? 0.95 : 0.62);
       ctx.textAlign = "left";
       ctx.fillStyle = isSel ? "#FFE7B8" : "rgba(222,232,255,0.9)";
       ctx.shadowColor = "rgba(0,0,0,0.9)";
       ctx.shadowBlur = 5;
-      ctx.fillText(p.ko, sx0 + 13, ly);
+      ctx.fillText(p.ko, sx0 + 16, ly);
       ctx.restore();
     }
     return { x:x, y:y, R:R };
@@ -1254,13 +1255,17 @@
 
     // 소행성대 (은은한 먼지 띠 + 입자)
     var sunP0 = project(0, 0, s, camX, camY);
-    ctx.save();
-    ctx.strokeStyle = "rgba(190,180,160,0.09)";
-    ctx.lineWidth = Math.max(3, 0.055 * s);
+    var rb1 = 0.487 * s, rb2 = 0.573 * s;
+    var gband = ctx.createRadialGradient(sunP0[0], sunP0[1], rb1, sunP0[0], sunP0[1], rb2);
+    gband.addColorStop(0, "rgba(206,194,172,0)");
+    gband.addColorStop(0.42, "rgba(206,194,172,0.075)");
+    gband.addColorStop(0.6, "rgba(206,194,172,0.075)");
+    gband.addColorStop(1, "rgba(206,194,172,0)");
+    ctx.fillStyle = gband;
     ctx.beginPath();
-    ctx.arc(sunP0[0], sunP0[1], 0.53 * s, 0, TAU);
-    ctx.stroke();
-    ctx.restore();
+    ctx.arc(sunP0[0], sunP0[1], rb2, 0, TAU);
+    ctx.arc(sunP0[0], sunP0[1], rb1, 0, TAU, true);
+    ctx.fill();
     for (var b=0;b<belt.length;b++){
       var a = belt[b];
       var ang = a.a + simT * 0.05 * a.sp / a.r;
