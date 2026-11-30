@@ -307,6 +307,17 @@
   function clamp(v,a,b){ return v < a ? a : (v > b ? b : v); }
   function lerp(a,b,t){ return a + (b-a)*t; }
   function mod1(v){ return ((v % 1) + 1) % 1; }
+  var labelBoxes = [];
+  function boxOverlap(a,b){
+    return !(a[0]+a[2] < b[0] || b[0]+b[2] < a[0] || a[1]+a[3] < b[1] || b[1]+b[3] < a[1]);
+  }
+  function boxFree(box, skip){
+    for (var i=0;i<labelBoxes.length;i++){
+      if (i === skip) continue;
+      if (boxOverlap(box, labelBoxes[i])) return false;
+    }
+    return true;
+  }
   function mulberry32(a){
     return function(){
       a |= 0; a = a + 0x6D2B79F5 | 0;
@@ -1026,8 +1037,8 @@
     g.fillStyle = "rgba(196,226,255," + alpha + ")";
     g.lineWidth = Math.max(1, r*0.075);
     g.lineCap = "round";
-    var a0 = -Math.PI*0.68;
-    var sweep = Math.PI*1.22 * (ccw ? -1 : 1);
+    var a0 = -Math.PI*0.62;
+    var sweep = Math.PI*1.05 * (ccw ? -1 : 1);
     var a1 = a0 + sweep;
     g.beginPath();
     g.arc(cx, cy, r, a0, a1, sweep < 0);
@@ -1160,9 +1171,9 @@
     ctx.restore();
 
     // 자전 방향 화살표 (행성 둘레에 표시)
-    var arcR = R * (p.ring ? 2.16 : 1.42) + 4;
+    var arcR = R * (p.ring ? 2.12 : 1.36) + 3.5;
     if (showLabels && R > 3.4){
-      drawSpinArc(ctx, x, y, arcR, !p.retro, isSel ? 0.8 : 0.34);
+      drawSpinArc(ctx, x, y, arcR, !p.retro, isSel ? 0.8 : 0.3);
     }
 
     // 이름표 (태양 바깥쪽으로)
@@ -1173,13 +1184,23 @@
       ctx.textBaseline = "middle";
       var dl = Math.sqrt(p.x*p.x + p.y*p.y) || 1;
       var ux2 = p.x/dl, uy2 = p.y/dl;
-      var lr = arcR + 12;
-      var lx = x + ux2*lr, ly = y + uy2*lr;
-      ctx.textAlign = ux2 > 0.4 ? "left" : (ux2 < -0.4 ? "right" : "center");
-      ctx.fillStyle = isSel ? "#FFE7B8" : "rgba(222,232,255,0.9)";
-      ctx.shadowColor = "rgba(0,0,0,0.9)";
-      ctx.shadowBlur = 5;
-      ctx.fillText(p.ko, lx, ly);
+      var tw2 = ctx.measureText(p.ko).width;
+      var align = ux2 > 0.4 ? "left" : (ux2 < -0.4 ? "right" : "center");
+      for (var ci = 0; ci < 3; ci++){
+        var llr = arcR + 12 + ci * 15;
+        var lx = x + ux2*llr, ly = y + uy2*llr;
+        var tx0 = align === "left" ? lx : (align === "right" ? lx - tw2 : lx - tw2/2);
+        var box = [tx0 - 3, ly - fs*0.85, tw2 + 6, fs*1.7];
+        if (isSel || boxFree(box)){
+          labelBoxes.push(box);
+          ctx.textAlign = align;
+          ctx.fillStyle = isSel ? "#FFE7B8" : "rgba(222,232,255,0.92)";
+          ctx.shadowColor = "rgba(0,0,0,0.9)";
+          ctx.shadowBlur = 5;
+          ctx.fillText(p.ko, lx, ly);
+          break;
+        }
+      }
       ctx.restore();
     }
     return { x:x, y:y, R:R };
@@ -1254,9 +1275,12 @@
       var fs = clamp(W/68, 12, 16);
       ctx.font = "800 " + fs.toFixed(1) + "px " + FONT_STACK;
       ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      var stw = ctx.measureText("☀ 태양").width;
+      var sly = y - R*1.5 - 13;
+      var sbox = [x - stw/2 - 3, sly - fs*0.85, stw + 6, fs*1.7];
       ctx.fillStyle = "#FFE3AE";
       ctx.shadowColor = "rgba(0,0,0,0.9)"; ctx.shadowBlur = 6;
-      ctx.fillText("☀ 태양", x, y - R*1.12 - 12);
+      if (boxFree(sbox, 0)){ labelBoxes.push(sbox); ctx.fillText("☀ 태양", x, sly); }
       ctx.restore();
     }
     return { x:x, y:y, R:R };
@@ -1327,6 +1351,18 @@
       pl.x = Math.cos(ang2) * pl.orbit;
       pl.y = -Math.sin(ang2) * pl.orbit;
       pl.spin = pl.spinSec ? (simT / pl.spinSec * TAU) % TAU : 0;
+    }
+
+    // 이름표가 다른 천체 몸통을 덮지 않도록 자리를 미리 잡아 둡니다
+    labelBoxes.length = 0;
+    var sunDisk = project(0, 0, s, camX, camY);
+    var sunR = Math.max(8, SUN.r * s);
+    labelBoxes.push([sunDisk[0]-sunR*1.15, sunDisk[1]-sunR*1.15, sunR*2.3, sunR*2.3]);
+    for (var qq=0;qq<PLANETS.length;qq++){
+      var qp = PLANETS[qq];
+      var qs = project(qp.x, qp.y, s, camX, camY);
+      var qr = Math.max(2.1, qp.r * s);
+      labelBoxes.push([qs[0]-qr*1.2, qs[1]-qr*1.2, qr*2.4, qr*2.4]);
     }
 
     var sunPt = drawSun(s, camX, camY, t);
