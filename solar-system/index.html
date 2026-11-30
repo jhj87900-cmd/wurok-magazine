@@ -229,7 +229,14 @@
         <canvas id="skymap" role="img" aria-label="태양 주위를 공전하는 여덜 행성의 움직임을 그린 시뮬레이션. 행성을 누르면 설명이 나옵니다."></canvas>
         <div class="stage-tag" id="stageTag">🖱️ <b>행성을 눌러 보세요</b> — 설명이 나와요</div>
 
-        <aside class="info" id="info" hidden aria-live="polite" aria-label="천체 설명">
+      </div>
+      <div class="zoom-ctl">
+        <button type="button" id="fsBtn" class="tiny" aria-label="전체 화면으로 보기" title="전체 화면">⛶</button>
+        <button type="button" id="zoomIn" aria-label="확대" title="확대">＋</button>
+        <button type="button" id="zoomOut" aria-label="축소" title="축소">－</button>
+        <button type="button" id="resetBtn" class="tiny wide" aria-label="전체 보기로 돌아가기" title="전체 보기">전체 보기</button>
+      </div>
+      <aside class="info" id="info" hidden aria-live="polite" aria-label="천체 설명">
           <button type="button" class="info-close" id="infoClose" aria-label="설명 닫기">✕</button>
           <div class="info-head">
             <span class="info-swatch" id="infoSwatch"></span>
@@ -247,13 +254,6 @@
             <button type="button" id="nextBody">다음 ▶</button>
           </div>
         </aside>
-      </div>
-      <div class="zoom-ctl">
-        <button type="button" id="fsBtn" class="tiny" aria-label="전체 화면으로 보기" title="전체 화면">⛶</button>
-        <button type="button" id="zoomIn" aria-label="확대" title="확대">＋</button>
-        <button type="button" id="zoomOut" aria-label="축소" title="축소">－</button>
-        <button type="button" id="resetBtn" class="tiny wide" aria-label="전체 보기로 돌아가기" title="전체 보기">전체 보기</button>
-      </div>
     </section>
 
     <section class="controls" aria-label="조작">
@@ -1655,6 +1655,9 @@
      ========================================================= */
   buildTextures();
   resize();
+  setTimeout(function(){
+    if (!cardOpen && stageTag) stageTag.style.opacity = "0";
+  }, 9000);
   updatePlay();
   updateSoundBtn();
   if (!playing) updatePlay();
