@@ -335,7 +335,7 @@
   var PLANETS = [
     {
       id:"mercury", ko:"수성", en:"Mercury", order:"첫 번째 행성", r:0.0178,
-      orbit:0.175, orbitSec:8, spinSec:6.5, retro:false, tilt:0.5, a0:0.6,
+      orbit:0.235, orbitSec:8, spinSec:6.5, retro:false, tilt:0.5, a0:0.6,
       swatch:"#B9B1A4", ring:null,
       stats:[
         ["공전 주기","88일"],
@@ -348,7 +348,7 @@
     },
     {
       id:"venus", ko:"금성", en:"Venus", order:"두 번째 행성", r:0.0258,
-      orbit:0.248, orbitSec:12, spinSec:11, retro:true, tilt:2.6, a0:2.1,
+      orbit:0.315, orbitSec:12, spinSec:11, retro:true, tilt:2.6, a0:2.1,
       swatch:"#E8D49A", ring:null,
       stats:[
         ["공전 주기","224.7일"],
@@ -361,7 +361,7 @@
     },
     {
       id:"earth", ko:"지구", en:"Earth", order:"세 번째 행성", r:0.0275,
-      orbit:0.318, orbitSec:17, spinSec:3.4, retro:false, tilt:23.4, a0:3.9,
+      orbit:0.395, orbitSec:17, spinSec:3.4, retro:false, tilt:23.4, a0:3.9,
       swatch:"#5FA8E8", ring:null, clouds:true,
       stats:[
         ["공전 주기","365.25일"],
@@ -374,7 +374,7 @@
     },
     {
       id:"mars", ko:"화성", en:"Mars", order:"네 번째 행성", r:0.0208,
-      orbit:0.388, orbitSec:26, spinSec:3.2, retro:false, tilt:25.2, a0:5.4,
+      orbit:0.472, orbitSec:26, spinSec:3.2, retro:false, tilt:25.2, a0:5.4,
       swatch:"#D2694A", ring:null,
       stats:[
         ["공전 주기","687일"],
@@ -387,7 +387,7 @@
     },
     {
       id:"jupiter", ko:"목성", en:"Jupiter", order:"다섯 번째 행성", r:0.048,
-      orbit:0.532, orbitSec:44, spinSec:2.3, retro:false, tilt:3.1, a0:0.9,
+      orbit:0.625, orbitSec:44, spinSec:2.3, retro:false, tilt:3.1, a0:0.9,
       swatch:"#D8B48B", ring:null,
       stats:[
         ["공전 주기","11.9년"],
@@ -400,7 +400,7 @@
     },
     {
       id:"saturn", ko:"토성", en:"Saturn", order:"여섯 번째 행성", r:0.0395,
-      orbit:0.672, orbitSec:63, spinSec:2.7, retro:false, tilt:26.7, a0:2.6,
+      orbit:0.712, orbitSec:63, spinSec:2.7, retro:false, tilt:26.7, a0:2.6,
       swatch:"#E5CE9E",
       ring:{ sq:0.30, bands:[
         {r:1.30,w:0.09,c:"#E5D3AC",a:0.42},
@@ -422,7 +422,7 @@
     },
     {
       id:"uranus", ko:"천왕성", en:"Uranus", order:"일곱 번째 행성", r:0.0315,
-      orbit:0.790, orbitSec:88, spinSec:4.2, retro:true, tilt:97.8, a0:4.4,
+      orbit:0.800, orbitSec:88, spinSec:4.2, retro:true, tilt:97.8, a0:4.4,
       swatch:"#A9E2E6",
       ring:{ sq:0.12, bands:[
         {r:1.65,w:0.028,c:"#B7E6EE",a:0.30},
@@ -439,7 +439,7 @@
     },
     {
       id:"neptune", ko:"해왕성", en:"Neptune", order:"여덜 번째 행성", r:0.0305,
-      orbit:0.895, orbitSec:115, spinSec:3.6, retro:false, tilt:28.3, a0:1.7,
+      orbit:0.885, orbitSec:115, spinSec:3.6, retro:false, tilt:28.3, a0:1.7,
       swatch:"#3B6ED8", ring:null,
       stats:[
         ["공전 주기","164.8년"],
@@ -549,7 +549,7 @@
       }
       case "earth-clouds": {
         g.clearRect(0,0,W,H);
-        for (var c2=0;c2<70;c2++){
+        for (var c2=0;c2<48;c2++){
           var cx2=rnd()*W, cy2=H*0.08 + rnd()*H*0.84, rr2=10+rnd()*30;
           for (var s2=-1;s2<=1;s2++){
             g.fillStyle = "rgba(255,255,255,"+(0.35+rnd()*0.45)+")";
@@ -915,30 +915,32 @@
 
   function buildStars(){
     stars = [];
-    var count = Math.round(clamp(W * H / 5200, 90, 320));
+    var count = Math.round(clamp(W * H / 2900, 140, 460));
     for (var i=0;i<count;i++){
+      var big = Math.random() > 0.93;
       stars.push({
         x: Math.random(), y: Math.random(),
-        r: 0.4 + Math.random()*1.5,
-        a: 0.25 + Math.random()*0.7,
+        r: big ? 1.5 + Math.random()*1.3 : 0.45 + Math.random()*1.15,
+        a: big ? 0.65 + Math.random()*0.35 : 0.3 + Math.random()*0.7,
         ph: Math.random()*TAU,
-        sp: 0.6 + Math.random()*1.8,
-        warm: Math.random() > 0.82
+        sp: 0.5 + Math.random()*1.9,
+        warm: Math.random() > 0.8,
+        big: big
       });
     }
   }
 
   function buildBelt(){
     belt = [];
-    var count = Math.round(clamp(W * H / 9000, 70, 260));
+    var count = Math.round(clamp(W * H / 4200, 130, 460));
     for (var i=0;i<count;i++){
       var r = 0.428 + Math.random()*0.055;
       belt.push({
         r: r,
         a: Math.random()*TAU,
         sp: 0.9 + Math.random()*0.5,
-        s: 0.5 + Math.random()*1.1,
-        al: 0.25 + Math.random()*0.5
+        s: 0.6 + Math.random()*1.3,
+        al: 0.3 + Math.random()*0.55
       });
     }
   }
@@ -986,6 +988,32 @@
       g.stroke();
     }
     g.globalAlpha = 1;
+    g.restore();
+  }
+
+  // 자전 방향 화살표 (↺ / ↻ 를 직접 그립니다)
+  function drawSpinGlyph(g, cx, cy, r, ccw, alpha){
+    g.save();
+    g.strokeStyle = "rgba(198,228,255," + alpha + ")";
+    g.fillStyle = "rgba(198,228,255," + alpha + ")";
+    g.lineWidth = Math.max(1.1, r*0.3);
+    g.lineCap = "round";
+    var a0 = -Math.PI*0.62;
+    var sweep = Math.PI*1.45 * (ccw ? -1 : 1);
+    var a1 = a0 + sweep;
+    g.beginPath();
+    g.arc(cx, cy, r, a0, a1, sweep < 0);
+    g.stroke();
+    var tx = cx + Math.cos(a1)*r, ty = cy + Math.sin(a1)*r;
+    var tang = a1 + (sweep > 0 ? Math.PI/2 : -Math.PI/2);
+    g.translate(tx, ty);
+    g.rotate(tang);
+    g.beginPath();
+    g.moveTo(r*0.75, 0);
+    g.lineTo(-r*0.3, -r*0.55);
+    g.lineTo(-r*0.3, r*0.55);
+    g.closePath();
+    g.fill();
     g.restore();
   }
 
@@ -1055,7 +1083,7 @@
     ctx.beginPath(); ctx.arc(0, 0, R, 0, TAU); ctx.clip();
     drawSlices(ctx, TEX[p.id], R, ru);
     if (p.clouds){
-      ctx.globalAlpha = 0.62;
+      ctx.globalAlpha = 0.46;
       drawSlices(ctx, TEX.earthClouds, R, mod1(ru * 1.08 + 0.3));
       ctx.globalAlpha = 1;
     }
@@ -1064,10 +1092,10 @@
     var la = sunA - tilt;
     var ux = Math.cos(la), uy = Math.sin(la);
     var lg = ctx.createLinearGradient(-ux*R, -uy*R, ux*R, uy*R);
-    lg.addColorStop(0, "rgba(3,5,16,0.72)");
-    lg.addColorStop(0.42, "rgba(6,10,26,0.28)");
-    lg.addColorStop(0.74, "rgba(255,246,226,0.0)");
-    lg.addColorStop(1, "rgba(255,240,205,0.14)");
+    lg.addColorStop(0, "rgba(2,4,14,0.8)");
+    lg.addColorStop(0.4, "rgba(4,8,22,0.32)");
+    lg.addColorStop(0.76, "rgba(255,246,226,0.0)");
+    lg.addColorStop(1, "rgba(255,238,200,0.08)");
     ctx.fillStyle = lg;
     ctx.fillRect(-R, -R, R*2, R*2);
 
@@ -1085,7 +1113,7 @@
       var front = Math.cos(lam);
       ctx.globalAlpha = clamp(front, 0, 1) * 0.95;
       ctx.fillStyle = "#FFFFFF";
-      ctx.beginPath(); ctx.arc(mx, 0, Math.max(1.1, R*0.085), 0, TAU); ctx.fill();
+      ctx.beginPath(); ctx.arc(mx, 0, Math.max(1, R*0.07), 0, TAU); ctx.fill();
       ctx.globalAlpha = 1;
     }
     ctx.restore();
@@ -1095,19 +1123,26 @@
 
     ctx.restore();
 
-    // 이름표
+    // 이름표 (태양 바깥쪽으로) + 자전 방향 화살표
     if (showLabels && R > 3){
       ctx.save();
-      var fs = clamp(W/68, 12, 16);
+      var fs = clamp(W/70, 11.5, 15.5);
       ctx.font = "700 " + fs.toFixed(1) + "px " + FONT_STACK;
-      ctx.textAlign = "center";
-      ctx.textBaseline = "top";
-      var ly = y + R + (p.ring ? R*0.42 : 6) + 4;
-      var label = (p.retro ? "↻ " : "↺ ") + p.ko;
-      ctx.fillStyle = isSel ? "#FFE7B8" : "rgba(222,232,255,0.88)";
-      ctx.shadowColor = "rgba(0,0,0,0.85)";
+      ctx.textBaseline = "middle";
+      var dl = Math.sqrt(p.x*p.x + p.y*p.y) || 1;
+      var ux2 = p.x/dl, uy2 = p.y/dl;
+      var lr = R * (p.ring ? 2.05 : 1) + 10;
+      var lx = x + ux2*lr, ly = y + uy2*lr;
+      var tw = ctx.measureText(p.ko).width;
+      var total = 13 + tw;
+      var anchor = ux2 > 0.4 ? 0 : (ux2 < -0.4 ? 1 : 0.5);
+      var sx0 = lx - total*anchor;
+      drawSpinGlyph(ctx, sx0 + 5, ly, 5.4, !p.retro, isSel ? 0.92 : 0.5);
+      ctx.textAlign = "left";
+      ctx.fillStyle = isSel ? "#FFE7B8" : "rgba(222,232,255,0.9)";
+      ctx.shadowColor = "rgba(0,0,0,0.9)";
       ctx.shadowBlur = 5;
-      ctx.fillText(label, x, ly);
+      ctx.fillText(p.ko, sx0 + 13, ly);
       ctx.restore();
     }
     return { x:x, y:y, R:R };
@@ -1120,13 +1155,13 @@
     var pulse = 1 + Math.sin(t * 0.9) * 0.03;
 
     // 바깥 코로나
-    var g1 = ctx.createRadialGradient(x, y, R*0.7, x, y, R*5.2*pulse);
+    var g1 = ctx.createRadialGradient(x, y, R*0.7, x, y, R*4.4*pulse);
     g1.addColorStop(0, "rgba(255,214,138,0.42)");
     g1.addColorStop(0.22, "rgba(255,166,70,0.16)");
     g1.addColorStop(0.55, "rgba(255,120,40,0.05)");
     g1.addColorStop(1, "rgba(255,90,20,0)");
     ctx.fillStyle = g1;
-    ctx.beginPath(); ctx.arc(x, y, R*5.2*pulse, 0, TAU); ctx.fill();
+    ctx.beginPath(); ctx.arc(x, y, R*4.4*pulse, 0, TAU); ctx.fill();
 
     // 빛살
     ctx.save();
@@ -1181,10 +1216,10 @@
       ctx.save();
       var fs = clamp(W/68, 12, 16);
       ctx.font = "800 " + fs.toFixed(1) + "px " + FONT_STACK;
-      ctx.textAlign = "center"; ctx.textBaseline = "top";
+      ctx.textAlign = "center"; ctx.textBaseline = "middle";
       ctx.fillStyle = "#FFE3AE";
       ctx.shadowColor = "rgba(0,0,0,0.9)"; ctx.shadowBlur = 6;
-      ctx.fillText("☀ 태양", x, y + R + 6);
+      ctx.fillText("☀ 태양", x, y - R*1.12 - 12);
       ctx.restore();
     }
     return { x:x, y:y, R:R };
@@ -1209,10 +1244,23 @@
       ctx.fillStyle = st.warm ? "#FFE6B8" : "#DCE8FF";
       var sx = st.x * W, sy = st.y * H;
       ctx.fillRect(sx, sy, st.r, st.r);
+      if (st.big){
+        ctx.globalAlpha = st.a * tw * 0.5;
+        ctx.fillRect(sx - st.r*1.1, sy + st.r*0.35, st.r*3.2, 0.7);
+        ctx.fillRect(sx + st.r*0.4, sy - st.r*1.1, 0.7, st.r*3.2);
+      }
     }
     ctx.globalAlpha = 1;
 
-    // 소행성대
+    // 소행성대 (은은한 먼지 띠 + 입자)
+    var sunP0 = project(0, 0, s, camX, camY);
+    ctx.save();
+    ctx.strokeStyle = "rgba(190,180,160,0.09)";
+    ctx.lineWidth = Math.max(3, 0.055 * s);
+    ctx.beginPath();
+    ctx.arc(sunP0[0], sunP0[1], 0.53 * s, 0, TAU);
+    ctx.stroke();
+    ctx.restore();
     for (var b=0;b<belt.length;b++){
       var a = belt[b];
       var ang = a.a + simT * 0.05 * a.sp / a.r;
@@ -1292,7 +1340,7 @@
     var isSun = (body === SUN);
     infoName.textContent = (isSun ? "☀ " : "") + body.ko;
     infoEn.textContent = body.en;
-    infoBadge.textContent = body.order + (isSun ? "" : " · 자전 " + (body.retro ? "역방향 ↻" : "정방향 ↺"));
+    infoBadge.textContent = body.order + (isSun ? "" : (body.retro ? " · 자전은 역방향" : " · 자전은 정방향"));
     infoSwatch.style.background = body.swatch;
     infoSwatch.style.color = body.swatch;
     infoStats.innerHTML = "";
