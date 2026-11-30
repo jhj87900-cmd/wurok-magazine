@@ -1018,6 +1018,33 @@
     g.restore();
   }
 
+  // 행성 둘레에 그리는 자전 방향 화살표
+  function drawSpinArc(g, cx, cy, r, ccw, alpha){
+    g.save();
+    g.strokeStyle = "rgba(196,226,255," + alpha + ")";
+    g.fillStyle = "rgba(196,226,255," + alpha + ")";
+    g.lineWidth = Math.max(1.1, r*0.09);
+    g.lineCap = "round";
+    var a0 = -Math.PI*0.68;
+    var sweep = Math.PI*1.22 * (ccw ? -1 : 1);
+    var a1 = a0 + sweep;
+    g.beginPath();
+    g.arc(cx, cy, r, a0, a1, sweep < 0);
+    g.stroke();
+    var tx = cx + Math.cos(a1)*r, ty = cy + Math.sin(a1)*r;
+    var tang = a1 + (sweep > 0 ? Math.PI/2 : -Math.PI/2);
+    var hs = Math.max(3, r*0.26);
+    g.translate(tx, ty);
+    g.rotate(tang);
+    g.beginPath();
+    g.moveTo(hs, 0);
+    g.lineTo(-hs*0.75, -hs*0.68);
+    g.lineTo(-hs*0.75, hs*0.68);
+    g.closePath();
+    g.fill();
+    g.restore();
+  }
+
   function drawAxialLine(g, R, alpha){
     g.save();
     g.strokeStyle = "rgba(160,220,255," + (alpha||0.5) + ")";
@@ -1114,11 +1141,11 @@
       var front = clamp(Math.cos(lam), 0, 1);
       var mr = Math.max(1.3, R*0.11);
       ctx.globalAlpha = front * 0.55;
-      var mg2 = ctx.createRadialGradient(mx, 0, 0, mx, 0, mr*3.2);
+      var mg2 = ctx.createRadialGradient(mx, 0, 0, mx, 0, mr*2.2);
       mg2.addColorStop(0, "rgba(255,255,255,0.9)");
       mg2.addColorStop(1, "rgba(255,255,255,0)");
       ctx.fillStyle = mg2;
-      ctx.beginPath(); ctx.arc(mx, 0, mr*3.2, 0, TAU); ctx.fill();
+      ctx.beginPath(); ctx.arc(mx, 0, mr*2.2, 0, TAU); ctx.fill();
       ctx.globalAlpha = front * 0.98;
       ctx.fillStyle = "#FFFFFF";
       ctx.beginPath(); ctx.arc(mx, 0, mr, 0, TAU); ctx.fill();
@@ -1131,7 +1158,13 @@
 
     ctx.restore();
 
-    // 이름표 (태양 바깥쪽으로) + 자전 방향 화살표
+    // 자전 방향 화살표 (행성 둘레에 표시)
+    var arcR = R * (p.ring ? 2.16 : 1.42) + 4;
+    if (showLabels && R > 3.4){
+      drawSpinArc(ctx, x, y, arcR, !p.retro, isSel ? 0.85 : 0.42);
+    }
+
+    // 이름표 (태양 바깥쪽으로)
     if (showLabels && R > 3){
       ctx.save();
       var fs = clamp(W/70, 11.5, 15.5);
@@ -1139,18 +1172,13 @@
       ctx.textBaseline = "middle";
       var dl = Math.sqrt(p.x*p.x + p.y*p.y) || 1;
       var ux2 = p.x/dl, uy2 = p.y/dl;
-      var lr = R * (p.ring ? 2.05 : 1) + 10;
+      var lr = arcR + 12;
       var lx = x + ux2*lr, ly = y + uy2*lr;
-      var tw = ctx.measureText(p.ko).width;
-      var total = 18 + tw;
-      var anchor = ux2 > 0.4 ? 0 : (ux2 < -0.4 ? 1 : 0.5);
-      var sx0 = lx - total*anchor;
-      drawSpinGlyph(ctx, sx0 + 6.5, ly, 7.2, !p.retro, isSel ? 0.95 : 0.66);
-      ctx.textAlign = "left";
+      ctx.textAlign = ux2 > 0.4 ? "left" : (ux2 < -0.4 ? "right" : "center");
       ctx.fillStyle = isSel ? "#FFE7B8" : "rgba(222,232,255,0.9)";
       ctx.shadowColor = "rgba(0,0,0,0.9)";
       ctx.shadowBlur = 5;
-      ctx.fillText(p.ko, sx0 + 18, ly);
+      ctx.fillText(p.ko, lx, ly);
       ctx.restore();
     }
     return { x:x, y:y, R:R };
@@ -1261,18 +1289,6 @@
     ctx.globalAlpha = 1;
 
     // 소행성대 (은은한 먼지 띠 + 입자)
-    var sunP0 = project(0, 0, s, camX, camY);
-    var rb1 = 0.487 * s, rb2 = 0.573 * s;
-    var gband = ctx.createRadialGradient(sunP0[0], sunP0[1], rb1, sunP0[0], sunP0[1], rb2);
-    gband.addColorStop(0, "rgba(206,194,172,0)");
-    gband.addColorStop(0.42, "rgba(214,202,180,0.032)");
-    gband.addColorStop(0.6, "rgba(214,202,180,0.032)");
-    gband.addColorStop(1, "rgba(206,194,172,0)");
-    ctx.fillStyle = gband;
-    ctx.beginPath();
-    ctx.arc(sunP0[0], sunP0[1], rb2, 0, TAU);
-    ctx.arc(sunP0[0], sunP0[1], rb1, 0, TAU, true);
-    ctx.fill();
     for (var b=0;b<belt.length;b++){
       var a = belt[b];
       var ang = a.a + simT * 0.05 * a.sp / a.r;
