@@ -576,14 +576,27 @@ h1{
       msg: cleanMsg(msgInput.value)
     };
   }
-  /* 카톡 링크 인식이 깨지지 않도록 공백은 %20 으로 (URLSearchParams 의 '+' 대신) */
+  /* 추천 문구를 그대로 썼는지 확인 — 그렇다면 긴 m 대신 짧은 p 번호를 링크에 담는다 */
+  function presetIndex(msg){
+    if(!msg) return -1;
+    for(var i=0;i<RECOMMEND.length;i++){
+      if(cleanMsg(RECOMMEND[i].text) === msg) return i;
+    }
+    return -1;
+  }
+
+  /* 짧은 키(t·f·m·p)로 만들어 URL 길이를 최소화한다.
+     기존 to·from·msg 링크도 받는 화면에서 그대로 열린다. */
   function cardUrl(){
     var s = state();
     if(!s.msg) return '';
     var p = new URLSearchParams();
-    if(s.to) p.set('to', s.to);
-    if(s.from) p.set('from', s.from);
-    p.set('msg', s.msg);
+    if(s.to) p.set('t', s.to);
+    if(s.from) p.set('f', s.from);
+    var idx = presetIndex(s.msg);
+    if(idx > -1) p.set('p', String(idx + 1));
+    else p.set('m', s.msg);
+    /* 카톡 링크 인식이 깨지지 않도록 공백은 %20 으로 (URLSearchParams 의 '+' 대신) */
     return BASE + '?' + p.toString().replace(/\+/g, '%20');
   }
 
@@ -635,9 +648,20 @@ h1{
   /* ---------------- 받는 사람 화면 ---------------- */
   var q;
   try{ q = new URLSearchParams(location.search); }catch(e){ q = null; }
-  var qTo = q ? cleanName(q.get('to'), 16) : '';
-  var qFrom = q ? cleanName(q.get('from'), 20) : '';
-  var qMsg = q ? cleanMsg(q.get('msg')) : '';
+  function qget(shortKey, longKey){
+    if(!q) return '';
+    var v = q.get(shortKey);
+    if(v === null || v === '') v = q.get(longKey);
+    return v || '';
+  }
+  var qTo = cleanName(qget('t','to'), 16);
+  var qFrom = cleanName(qget('f','from'), 20);
+  /* 인사말: 직접 쓴 m/msg 우선, 없으면 추천 문구 번호 p */
+  var qMsg = cleanMsg(qget('m','msg'));
+  if(!qMsg){
+    var pNo = parseInt(qget('p','p'), 10);
+    if(pNo >= 1 && pNo <= RECOMMEND.length) qMsg = cleanMsg(RECOMMEND[pNo-1].text);
+  }
 
   if(qMsg){
     receiverCard.replaceChildren(makeCard({ to: qTo, from: qFrom, msg: qMsg }));
