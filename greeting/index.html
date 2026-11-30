@@ -592,7 +592,8 @@ h1{
     if(!s.msg) return '';
     var p = new URLSearchParams();
     if(s.to) p.set('t', s.to);
-    if(s.from) p.set('f', s.from);
+    /* 기본 보내는 분은 받는 화면에서도 같은 값이라 링크에서 빼 URL을 더 줄인다 */
+    if(s.from && s.from !== DEFAULT_FROM) p.set('f', s.from);
     var idx = presetIndex(s.msg);
     if(idx > -1) p.set('p', String(idx + 1));
     else p.set('m', s.msg);
