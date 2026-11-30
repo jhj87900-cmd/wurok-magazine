@@ -869,6 +869,7 @@
   var simT = 0, speed = 1, playing = !reduceMotion;
   var showOrbits = true, showLabels = true;
   var zoom = 1, camX = 0, camY = 0, camTX = 0, camTY = 0;
+  var viewShiftX = 0, viewShiftTX = 0;
   var selected = null;      // body object
   var hovered = null;
   var cardOpen = false;
@@ -952,7 +953,7 @@
   function scaleNow(){ return Math.min(W * 0.5, H * 0.5); }
 
   function project(wx, wy, s, ox, oy){
-    return [ W*0.5 + (wx - ox) * s, H*0.5 + (wy - oy) * s ];
+    return [ W*0.5 + viewShiftX + (wx - ox) * s, H*0.5 + (wy - oy) * s ];
   }
 
   // 구(球) 표면을 텍스처 조각으로 감싸 그리기 — 자전이 눈에 보이게
@@ -967,9 +968,9 @@
       var hm = (Math.cos(l0) + Math.cos(l1)) * 0.5;
       var u = 0.25 + ru + t0*0.5;
       var sx = u * W0;
-      var sw = 0.5 * W0 / N;
+      var sw = 0.5 * W0 / N + 1.2;
       var dh = 2 * hm * R;
-      g.drawImage(tex, sx, 0, sw, tex.height, x0, -dh/2, (x1-x0) + 0.4, dh);
+      g.drawImage(tex, sx, 0, sw, tex.height, x0, -dh/2, (x1-x0) + 1.6, dh);
     }
   }
 
@@ -1023,7 +1024,7 @@
     g.save();
     g.strokeStyle = "rgba(196,226,255," + alpha + ")";
     g.fillStyle = "rgba(196,226,255," + alpha + ")";
-    g.lineWidth = Math.max(1.1, r*0.09);
+    g.lineWidth = Math.max(1, r*0.075);
     g.lineCap = "round";
     var a0 = -Math.PI*0.68;
     var sweep = Math.PI*1.22 * (ccw ? -1 : 1);
@@ -1111,7 +1112,7 @@
     ctx.beginPath(); ctx.arc(0, 0, R, 0, TAU); ctx.clip();
     drawSlices(ctx, TEX[p.id], R, ru);
     if (p.clouds){
-      ctx.globalAlpha = 0.46;
+      ctx.globalAlpha = 0.34;
       drawSlices(ctx, TEX.earthClouds, R, mod1(ru * 1.08 + 0.3));
       ctx.globalAlpha = 1;
     }
@@ -1161,7 +1162,7 @@
     // 자전 방향 화살표 (행성 둘레에 표시)
     var arcR = R * (p.ring ? 2.16 : 1.42) + 4;
     if (showLabels && R > 3.4){
-      drawSpinArc(ctx, x, y, arcR, !p.retro, isSel ? 0.85 : 0.42);
+      drawSpinArc(ctx, x, y, arcR, !p.retro, isSel ? 0.8 : 0.34);
     }
 
     // 이름표 (태양 바깥쪽으로)
@@ -1263,6 +1264,10 @@
 
   function render(t){
     var s = scaleNow() * zoom;
+    // 설명 카드가 열리면 무대에서 카드 폭만큼 비켜서 가운데 정렬
+    var cardW = Math.min(360, W * 0.46);
+    viewShiftTX = (cardOpen && W >= 860) ? -(cardW * 0.5 + 10) : 0;
+    viewShiftX = lerp(viewShiftX, viewShiftTX, 0.08);
     // 카메라 부드럽게
     camX = lerp(camX, camTX, 0.08);
     camY = lerp(camY, camTY, 0.08);
