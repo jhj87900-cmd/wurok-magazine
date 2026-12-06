@@ -18,6 +18,11 @@
 - 1:1 카톡 상담: https://open.kakao.com/o/sDP01VYi
 - 무료 도구 페이지 하단의 `1:1 무료 피부·건강 체크` 배너(2026-12-06): 매거진 `#consult`·사주·로또·합본(`lucky/` 푸터)에 같은 문구(`✨ 내 피부·건강 나이에 딱 맞는 1:1 무료 체크 받아보실래요?` / `우럭여사가 부담 없이 봐드려요`)와 큰 카톡 버튼, 보조 링크 `우럭여사 추천템 보기`(https://link.inpock.co.kr/johyunju4143)를 넣었습니다. `*-only/`, `greeting/`, `christmas/`에는 넣지 않습니다(매거진·상담 링크 없는 순수 버전·인사 카드).
 
+## 채널 표기 (2026-12-06)
+
+- 인스타그램 핸들은 `@wurok_lady`(https://www.instagram.com/wurok_lady/)입니다. 옛 `@johyunju4143` / `instagram.com/johyunju4143` 표기는 매거진·사주·로또·합본·태양계 문서에서 모두 바꿨습니다. 새로 만드는 페이지에도 `@wurok_lady`를 씁니다.
+- 단, 인포크링크 추천템 주소 `https://link.inpock.co.kr/johyunju4143`은 계정 슬러그가 아직 그대로여서 **바꾸지 않습니다**. 이 주소 안의 `johyunju4143`은 인스타 핸들이 아닙니다.
+
 ## 배포
 
 `main`과 `gh-pages` 두 브랜치에 같은 내용을 push하면 GitHub Pages(gh-pages)에 반영됩니다.
