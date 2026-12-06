@@ -119,6 +119,23 @@ a{color:inherit}
 .linkbtn:active{transform:scale(.98)}
 .linkbtn.kakao{background:#FEE500;color:#3C1E1E;box-shadow:0 14px 30px -18px rgba(180,150,0,.7)}
 .linkbtn.magazine{background:rgba(255,255,255,.9);color:var(--gold-deep);border-color:rgba(185,138,78,.38);box-shadow:0 14px 30px -22px rgba(120,90,60,.5)}
+.linkbtn.magazine{grid-column:1/-1}
+/* ---------- 1:1 무료 피부·건강 체크 배너 ---------- */
+.mkcheck{
+  margin:26px 0 0;padding:26px 20px 22px;border-radius:24px;text-align:center;
+  background:linear-gradient(150deg,#FBEEE0 0%,#FFF9F1 46%,#EFF5EC 100%);
+  border:1px solid rgba(185,138,78,.3);box-shadow:0 22px 46px -36px rgba(120,88,60,.7);
+}
+.mk-k{margin:0 0 9px;font-size:12.5px;font-weight:700;letter-spacing:.16em;color:var(--gold-deep)}
+.mk-t{margin:0 0 10px;font-family:var(--serif);font-size:21px;font-weight:600;line-height:1.55;letter-spacing:-.02em;color:var(--ink);word-break:keep-all}
+.mk-s{margin:0 0 16px;font-size:15.5px;line-height:1.7;color:var(--ink-soft);word-break:keep-all}
+.mkcheck .linkbtn.kakao{min-height:62px;font-size:17.5px;grid-column:auto}
+.mk-more{display:inline-block;margin-top:13px;font-size:14.5px;font-weight:600;color:var(--gold-deep);text-decoration:none;border-bottom:1px solid rgba(185,138,78,.4);padding-bottom:2px}
+@media(max-width:420px){
+  .mkcheck{padding:22px 16px 20px;border-radius:20px}
+  .mk-t{font-size:19.5px}
+  .mkcheck .linkbtn.kakao{font-size:16.5px}
+}
 
 /* ---------- 화면 전환 ---------- */
 .screen{display:none;animation:fade .32s ease}
@@ -351,8 +368,15 @@ select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/
       입력한 생년월일은 서버로 전송되지 않고<br>이 브라우저 안에서만 계산돼요.
     </div>
 
+    <section class="mkcheck" aria-label="우럭여사 1:1 무료 피부·건강 체크">
+      <p class="mk-k">1 : 1  무료 체크</p>
+      <h3 class="mk-t">✨ 내 피부·건강 나이에 딱 맞는<br>1:1 무료 체크 받아보실래요?</h3>
+      <p class="mk-s">우럭여사가 부담 없이 봐드려요. 궁금한 점은 카톡으로 편하게 물어보세요.</p>
+      <a class="linkbtn kakao" href="https://open.kakao.com/o/sDP01VYi" target="_blank" rel="noopener">💬 카톡 1:1 무료 피부·건강 체크</a>
+      <a class="mk-more" href="https://link.inpock.co.kr/johyunju4143" target="_blank" rel="noopener">우럭여사 추천템 보기 ↗</a>
+    </section>
+
     <div class="links">
-      <a class="linkbtn kakao" href="https://open.kakao.com/o/sDP01VYi" target="_blank" rel="noopener">💬 우럭여사 카톡 1:1 상담하기</a>
       <a class="linkbtn magazine" href="https://jhj87900-cmd.github.io/wurok-magazine/" target="_blank" rel="noopener">📖 우럭여사 매거진 보기</a>
     </div>
 
@@ -430,8 +454,15 @@ select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/
         <button class="cta" type="submit">사주 보기 🔮</button>
       </form>
     </div>
+    <section class="mkcheck" aria-label="우럭여사 1:1 무료 피부·건강 체크">
+      <p class="mk-k">1 : 1  무료 체크</p>
+      <h3 class="mk-t">✨ 내 피부·건강 나이에 딱 맞는<br>1:1 무료 체크 받아보실래요?</h3>
+      <p class="mk-s">우럭여사가 부담 없이 봐드려요. 궁금한 점은 카톡으로 편하게 물어보세요.</p>
+      <a class="linkbtn kakao" href="https://open.kakao.com/o/sDP01VYi" target="_blank" rel="noopener">💬 카톡 1:1 무료 피부·건강 체크</a>
+      <a class="mk-more" href="https://link.inpock.co.kr/johyunju4143" target="_blank" rel="noopener">우럭여사 추천템 보기 ↗</a>
+    </section>
+
     <div class="links">
-      <a class="linkbtn kakao" href="https://open.kakao.com/o/sDP01VYi" target="_blank" rel="noopener">💬 우럭여사 카톡 1:1 상담하기</a>
       <a class="linkbtn magazine" href="https://jhj87900-cmd.github.io/wurok-magazine/" target="_blank" rel="noopener">📖 우럭여사 매거진 보기</a>
     </div>
   </section>
@@ -464,8 +495,15 @@ select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/
         <button class="cta" type="submit" style="margin-top:18px">궁합 보기 💞</button>
       </form>
     </div>
+    <section class="mkcheck" aria-label="우럭여사 1:1 무료 피부·건강 체크">
+      <p class="mk-k">1 : 1  무료 체크</p>
+      <h3 class="mk-t">✨ 내 피부·건강 나이에 딱 맞는<br>1:1 무료 체크 받아보실래요?</h3>
+      <p class="mk-s">우럭여사가 부담 없이 봐드려요. 궁금한 점은 카톡으로 편하게 물어보세요.</p>
+      <a class="linkbtn kakao" href="https://open.kakao.com/o/sDP01VYi" target="_blank" rel="noopener">💬 카톡 1:1 무료 피부·건강 체크</a>
+      <a class="mk-more" href="https://link.inpock.co.kr/johyunju4143" target="_blank" rel="noopener">우럭여사 추천템 보기 ↗</a>
+    </section>
+
     <div class="links">
-      <a class="linkbtn kakao" href="https://open.kakao.com/o/sDP01VYi" target="_blank" rel="noopener">💬 우럭여사 카톡 1:1 상담하기</a>
       <a class="linkbtn magazine" href="https://jhj87900-cmd.github.io/wurok-magazine/" target="_blank" rel="noopener">📖 우럭여사 매거진 보기</a>
     </div>
   </section>
@@ -508,8 +546,15 @@ select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/
         <button class="cta" type="submit" style="margin-top:6px">궁합 보기 🤝</button>
       </form>
     </div>
+    <section class="mkcheck" aria-label="우럭여사 1:1 무료 피부·건강 체크">
+      <p class="mk-k">1 : 1  무료 체크</p>
+      <h3 class="mk-t">✨ 내 피부·건강 나이에 딱 맞는<br>1:1 무료 체크 받아보실래요?</h3>
+      <p class="mk-s">우럭여사가 부담 없이 봐드려요. 궁금한 점은 카톡으로 편하게 물어보세요.</p>
+      <a class="linkbtn kakao" href="https://open.kakao.com/o/sDP01VYi" target="_blank" rel="noopener">💬 카톡 1:1 무료 피부·건강 체크</a>
+      <a class="mk-more" href="https://link.inpock.co.kr/johyunju4143" target="_blank" rel="noopener">우럭여사 추천템 보기 ↗</a>
+    </section>
+
     <div class="links">
-      <a class="linkbtn kakao" href="https://open.kakao.com/o/sDP01VYi" target="_blank" rel="noopener">💬 우럭여사 카톡 1:1 상담하기</a>
       <a class="linkbtn magazine" href="https://jhj87900-cmd.github.io/wurok-magazine/" target="_blank" rel="noopener">📖 우럭여사 매거진 보기</a>
     </div>
   </section>
@@ -544,8 +589,15 @@ select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/
         <button class="cta" type="submit" style="margin-top:6px">신년운세 보기 🎊</button>
       </form>
     </div>
+    <section class="mkcheck" aria-label="우럭여사 1:1 무료 피부·건강 체크">
+      <p class="mk-k">1 : 1  무료 체크</p>
+      <h3 class="mk-t">✨ 내 피부·건강 나이에 딱 맞는<br>1:1 무료 체크 받아보실래요?</h3>
+      <p class="mk-s">우럭여사가 부담 없이 봐드려요. 궁금한 점은 카톡으로 편하게 물어보세요.</p>
+      <a class="linkbtn kakao" href="https://open.kakao.com/o/sDP01VYi" target="_blank" rel="noopener">💬 카톡 1:1 무료 피부·건강 체크</a>
+      <a class="mk-more" href="https://link.inpock.co.kr/johyunju4143" target="_blank" rel="noopener">우럭여사 추천템 보기 ↗</a>
+    </section>
+
     <div class="links">
-      <a class="linkbtn kakao" href="https://open.kakao.com/o/sDP01VYi" target="_blank" rel="noopener">💬 우럭여사 카톡 1:1 상담하기</a>
       <a class="linkbtn magazine" href="https://jhj87900-cmd.github.io/wurok-magazine/" target="_blank" rel="noopener">📖 우럭여사 매거진 보기</a>
     </div>
   </section>
@@ -577,8 +629,15 @@ select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/
         <button class="cta" type="submit" style="margin-top:18px">대운 보기 📅</button>
       </form>
     </div>
+    <section class="mkcheck" aria-label="우럭여사 1:1 무료 피부·건강 체크">
+      <p class="mk-k">1 : 1  무료 체크</p>
+      <h3 class="mk-t">✨ 내 피부·건강 나이에 딱 맞는<br>1:1 무료 체크 받아보실래요?</h3>
+      <p class="mk-s">우럭여사가 부담 없이 봐드려요. 궁금한 점은 카톡으로 편하게 물어보세요.</p>
+      <a class="linkbtn kakao" href="https://open.kakao.com/o/sDP01VYi" target="_blank" rel="noopener">💬 카톡 1:1 무료 피부·건강 체크</a>
+      <a class="mk-more" href="https://link.inpock.co.kr/johyunju4143" target="_blank" rel="noopener">우럭여사 추천템 보기 ↗</a>
+    </section>
+
     <div class="links">
-      <a class="linkbtn kakao" href="https://open.kakao.com/o/sDP01VYi" target="_blank" rel="noopener">💬 우럭여사 카톡 1:1 상담하기</a>
       <a class="linkbtn magazine" href="https://jhj87900-cmd.github.io/wurok-magazine/" target="_blank" rel="noopener">📖 우럭여사 매거진 보기</a>
     </div>
   </section>
@@ -596,6 +655,6 @@ select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/
 
 <script src="lunar.js?v=1.0.0"></script>
 <script src="engine.js?v=1.0.3"></script>
-<script src="app.js?v=1.0.5"></script>
+<script src="app.js?v=1.0.6"></script>
 </body>
 </html>

@@ -355,10 +355,11 @@
 
   function resultLinks(showAgain) {
     return '<div class="soft" style="text-align:center">' +
-      '<h3>더 궁금한 게 있다면</h3>' +
-      '<p>우럭여사가 직접 봐 드려요. 편하게 말 걸어 주세요 😊</p>' +
-      '<a class="linkbtn kakao" href="https://open.kakao.com/o/sDP01VYi" target="_blank" rel="noopener" style="margin-top:6px">💬 우럭여사 카톡 1:1 상담하기</a>' +
+      '<h3>✨ 내 피부·건강 나이에 딱 맞는 1:1 무료 체크</h3>' +
+      '<p>우럭여사가 부담 없이 봐드려요. 궁금한 점은 카톡으로 편하게 물어보세요 😊</p>' +
+      '<a class="linkbtn kakao" href="https://open.kakao.com/o/sDP01VYi" target="_blank" rel="noopener" style="margin-top:6px">💬 카톡 1:1 무료 피부·건강 체크</a>' +
       '<a class="linkbtn magazine" href="https://jhj87900-cmd.github.io/wurok-magazine/" target="_blank" rel="noopener" style="margin-top:10px">📖 우럭여사 매거진 보기</a>' +
+      '<a class="mk-more" href="https://link.inpock.co.kr/johyunju4143" target="_blank" rel="noopener" style="margin-top:12px">우럭여사 추천템 보기 ↗</a>' +
       (showAgain ? '<button class="cta ghost" type="button" data-again style="margin-top:10px">다른 사주 보기 🔮</button>' : '') +
       '</div>';
   }

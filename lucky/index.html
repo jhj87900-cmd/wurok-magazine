@@ -77,7 +77,8 @@ button{font-family:inherit;color:inherit}
 /* ---------- 바닥 ---------- */
 .lucky-foot{flex:0 0 auto;border-top:1px solid var(--line);background:rgba(255,253,249,.97);
   padding:8px 12px calc(8px + env(safe-area-inset-bottom))}
-.foot-in{max-width:920px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr auto;gap:8px}
+.foot-in{max-width:920px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.fbtn.kakao{grid-column:1/-1;font-size:15.5px}
 .fbtn{
   display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:46px;padding:0 9px;
   border-radius:999px;text-decoration:none;font-size:14px;font-weight:700;letter-spacing:-.03em;
@@ -85,11 +86,14 @@ button{font-family:inherit;color:inherit}
 }
 .fbtn.kakao{background:#FEE500;color:#3C1E1E}
 .fbtn.mag{background:#fff;border-color:rgba(185,138,78,.42);color:var(--gold-deep)}
-.fbtn.open{background:var(--sage-deep);color:#FBF8F1;padding:0 14px}
+.fbtn.open{background:var(--sage-deep);color:#FBF8F1;padding:0 10px}
+.fbtn.inpok{background:#fff;border-color:var(--line);color:var(--ink-soft)}
 .fbtn:active{transform:scale(.985)}
 
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 @media (min-width:760px){
+  .foot-in{grid-template-columns:1.6fr 1fr 1fr auto}
+  .fbtn.kakao{grid-column:auto;font-size:16px}
   .head-in{padding:13px 20px}
   .tab{min-height:56px;font-size:17.5px}
   .brand-tx b{font-size:18px}
@@ -132,8 +136,9 @@ button{font-family:inherit;color:inherit}
 
 <footer class="lucky-foot">
   <div class="foot-in">
-    <a class="fbtn kakao" href="https://open.kakao.com/o/sDP01VYi" target="_blank" rel="noopener">💬 카톡 1:1 상담</a>
-    <a class="fbtn mag" href="https://jhj87900-cmd.github.io/wurok-magazine/">📖 우럭여사 매거진</a>
+    <a class="fbtn kakao" href="https://open.kakao.com/o/sDP01VYi" target="_blank" rel="noopener">💬 카톡 1:1 무료 피부·건강 체크</a>
+    <a class="fbtn mag" href="https://jhj87900-cmd.github.io/wurok-magazine/">📖 매거진</a>
+    <a class="fbtn inpok" href="https://link.inpock.co.kr/johyunju4143" target="_blank" rel="noopener">🛍 추천템</a>
     <a class="fbtn open" id="openStandalone" href="../saju/" target="_blank" rel="noopener" aria-label="도파민 사주를 새 창에서 크게 보기">↗ 크게 보기</a>
   </div>
 </footer>
