@@ -3,7 +3,7 @@
 50·60대도 편하게 쓰는 큰 글씨 로또 6/45 번호 생성기. GitHub Pages에서 무료로 서비스합니다.
 
 - 주소: https://jhj87900-cmd.github.io/wurok-magazine/lotto/
-- 만든 사람: 우럭여사 (인스타그램 [@johyunju4143](https://www.instagram.com/johyunju4143/))
+- 만든 사람: 우럭여사 (인스타그램 [@wurok_lady](https://www.instagram.com/wurok_lady/))
 
 ## 무엇을 하나요
 

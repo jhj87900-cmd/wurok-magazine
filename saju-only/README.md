@@ -4,7 +4,7 @@
 
 - 주소: https://jhj87900-cmd.github.io/wurok-magazine/saju-only/
 - 매거진·카톡 상담 링크를 뺀 순수 사주 버전입니다. (원본 `saju/` 는 그대로 유지)
-- 만든 사람: 우럭여사 (인스타그램 [@johyunju4143](https://www.instagram.com/johyunju4143/))
+- 만든 사람: 우럭여사 (인스타그램 [@wurok_lady](https://www.instagram.com/wurok_lady/))
 
 ## 메뉴
 

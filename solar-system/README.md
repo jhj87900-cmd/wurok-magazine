@@ -3,7 +3,7 @@
 50·60대도 편하게 보는 큰 글씨 교육용 태양계 시뮬레이션. GitHub Pages에서 무료로 서비스합니다.
 
 - 주소: https://jhj87900-cmd.github.io/wurok-magazine/solar-system/
-- 만든 사람: 우럭여사 (인스타그램 [@johyunju4143](https://www.instagram.com/johyunju4143/))
+- 만든 사람: 우럭여사 (인스타그램 [@wurok_lady](https://www.instagram.com/wurok_lady/))
 
 ## 무엇을 하나요
 
