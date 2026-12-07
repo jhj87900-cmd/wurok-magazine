@@ -32,6 +32,13 @@
 - 인스타그램 핸들은 `@wurok_lady`(https://www.instagram.com/wurok_lady/)입니다. 옛 `@johyunju4143` / `instagram.com/johyunju4143` 표기는 매거진·사주·로또·합본·태양계 문서에서 모두 바꿨습니다. 새로 만드는 페이지에도 `@wurok_lady`를 씁니다.
 - 단, 인포크링크 추천템 주소 `https://link.inpock.co.kr/johyunju4143`은 계정 슬러그가 아직 그대로여서 **바꾸지 않습니다**. 이 주소 안의 `johyunju4143`은 인스타 핸들이 아닙니다.
 
+## 카톡·SNS 링크 미리보기 (2026-12-07)
+
+- 저장소 루트 `og.png`(1200×630)를 매거진 `<head>`의 `og:image`로 씁니다. VOL.03 표지 수채화(겨울 창가·차·곶감·담요 위 고양이) 오른쪽에, 왼쪽 크림 여백으로 제목을 얹은 이미지입니다(원본 `deploy/wurok-magazine/og.png`).
+- 메타: `og:type` website, `og:url` https://jhj87900-cmd.github.io/wurok-magazine/ , `og:title` `우럭여사 매거진 VOL.03 — 겨울 건강·뷰티 & 무료 도구`, `og:image:width` 1200 / `height` 630, `twitter:card` summary_large_image.
+- 새 호로 표지 그림을 바꾸면 `og.png`도 1200×630으로 다시 만들어야 미리보기 그림이 어긋나지 않습니다. 카톡은 한 번 읽은 미리보기를 캐시하니 새로 보낼 때는 주소 뒤에 `?v=20261207` 같은 값을 붙이면 다시 읽습니다.
+- `deploy/push_wurok_magazine.sh`가 `index.html`·`README.md`와 함께 `og.png`도 복사·커밋합니다(다른 폴더는 그대로 보존).
+
 ## 배포
 
 `main`과 `gh-pages` 두 브랜치에 같은 내용을 push하면 GitHub Pages(gh-pages)에 반영됩니다.
