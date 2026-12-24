@@ -1663,11 +1663,14 @@ a{color:inherit}
   /* ============================================================
      복사 · 저장 · 다시 다듬기
   ============================================================ */
+  /* 1) 클릭 순간(사용자 제스처) 안에서 바로 실행되는 선택·복사 방식 먼저 시도 (미니앱·구형 웹뷰 대응)
+     2) 안 되면 최신 Clipboard API로 시도 */
   function copyText(text){
-    if(navigator.clipboard && window.isSecureContext){
-      return navigator.clipboard.writeText(text).then(function(){ return true; }).catch(function(){ return fallbackCopy(text); });
+    if(fallbackCopy(text)) return Promise.resolve(true);
+    if(navigator.clipboard && window.isSecureContext && typeof navigator.clipboard.writeText === 'function'){
+      return navigator.clipboard.writeText(text).then(function(){ return true; }).catch(function(){ return false; });
     }
-    return Promise.resolve(fallbackCopy(text));
+    return Promise.resolve(false);
   }
   function fallbackCopy(text){
     try{
