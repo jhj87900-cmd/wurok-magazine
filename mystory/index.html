@@ -273,11 +273,11 @@ a{color:inherit}
 }
 .edit-hint{font-size:14px;color:var(--muted);font-weight:500}
 #outputArea{
-  width:100%;min-height:400px;font:inherit;font-size:18px;line-height:1.85;
+  width:100%;min-height:360px;font:inherit;font-size:18px;line-height:1.85;
   color:var(--ink);background:var(--field);
   border:1.5px solid var(--line-strong);border-radius:18px;
-  padding:16px 16px;resize:none;word-break:keep-all;overflow-wrap:anywhere;
-  -webkit-appearance:none;appearance:none;
+  padding:16px 16px;resize:vertical;word-break:keep-all;overflow-wrap:anywhere;
+  overflow-y:auto;-webkit-appearance:none;appearance:none;
 }
 @media(min-width:640px){
   #outputArea{font-size:18.5px;line-height:1.9;padding:20px 22px}
@@ -1548,7 +1548,8 @@ a{color:inherit}
   ============================================================ */
   function autoGrow(){
     outputArea.style.height = 'auto';
-    var h = Math.max(400, outputArea.scrollHeight + 6);
+    var maxH = Math.max(380, Math.min(Math.round(window.innerHeight * 0.62), 620));
+    var h = Math.min(maxH, Math.max(360, outputArea.scrollHeight + 6));
     outputArea.style.height = h + 'px';
   }
 
@@ -1825,9 +1826,16 @@ a{color:inherit}
   });
 
   editAnswersBtn.addEventListener('click', function(){
+    state.step = 0;
     showWizard();
   });
   fillTip.addEventListener('click', function(){
+    var target = 0;
+    for(var i = 0; i < STEPS.length; i++){
+      var hasEmpty = STEPS[i].keys.some(function(k){ return clean(state[k]) === ''; });
+      if(hasEmpty){ target = i; break; }
+    }
+    state.step = target;
     showWizard();
   });
 
