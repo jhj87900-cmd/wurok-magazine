@@ -1,0 +1,1877 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>뉴스킨 마이스토리 만들기</title>
+<meta name="description" content="7단계 질문에 답하면 나만의 뉴스킨 마이스토리가 6가지 글로 완성돼요. 감동 스토리·블로그·인스타그램·1분 영상 대본·고객 메시지·파트너 초대까지 한 번에.">
+<meta name="theme-color" content="#FBF5EA">
+<meta property="og:title" content="뉴스킨 마이스토리 만들기">
+<meta property="og:description" content="질문에 답하면 6가지 이야기가 자동으로 완성되는 무료 웹앱 — 누구나 쉽게, 큰 글씨로.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jhj87900-cmd.github.io/wurok-magazine/mystory/">
+<meta property="og:image" content="https://jhj87900-cmd.github.io/wurok-magazine/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23FBF1E2'/%3E%3Ctext x='32' y='45' font-size='34' text-anchor='middle'%3E%F0%9F%8C%BF%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --cream:#FBF5EA;
+  --cream-2:#F7EDDD;
+  --paper:#FFFDF8;
+  --field:#FFFCF6;
+  --forest:#26483A;
+  --forest-deep:#1B352B;
+  --forest-soft:#E8F0E9;
+  --terra:#C4694A;
+  --terra-deep:#A24F33;
+  --terra-soft:#FBEFE6;
+  --gold:#B98A4E;
+  --gold-deep:#8A5F2E;
+  --ink:#2C2824;
+  --ink-soft:#544B41;
+  --muted:#6F6355;
+  --line:#E7D9C4;
+  --line-strong:#D5C1A4;
+  --shadow:0 22px 50px -30px rgba(70,48,28,.45);
+  --serif:"Hahmlet","Nanum Myeongjo","AppleMyungjo","Batang",serif;
+  --sans:"Pretendard","Pretendard Variable","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0;color:var(--ink);font-family:var(--sans);
+  font-size:18px;line-height:1.7;letter-spacing:-.012em;
+  word-break:keep-all;overflow-wrap:anywhere;
+  background:
+    radial-gradient(120% 70% at 6% 0%,#FBE7D4 0%,rgba(251,231,212,0) 55%),
+    radial-gradient(110% 65% at 96% 4%,#F3E3D2 0%,rgba(243,227,210,0) 58%),
+    radial-gradient(120% 60% at 50% 100%,#EFE6D4 0%,rgba(239,230,212,0) 62%),
+    linear-gradient(180deg,#FFFBF3 0%,#FBF4E8 45%,#F6EDDE 100%);
+  min-height:100vh;-webkit-font-smoothing:antialiased;
+}
+button{font-family:inherit;color:inherit}
+a{color:inherit}
+:focus-visible{outline:3px solid rgba(185,138,78,.75);outline-offset:3px;border-radius:14px}
+
+.app{max-width:820px;margin:0 auto;padding:0 18px calc(36px + env(safe-area-inset-bottom))}
+@media(min-width:900px){
+  .app{max-width:880px;padding-left:28px;padding-right:28px}
+}
+
+/* ---------- 상단 ---------- */
+.hero{text-align:center;padding:26px 0 6px}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:14.5px;font-weight:600;color:var(--forest);
+  background:rgba(38,72,58,.07);border:1px solid rgba(38,72,58,.18);
+  padding:6px 15px;border-radius:999px;letter-spacing:.01em;
+}
+.hero h1{
+  font-family:var(--serif);font-weight:700;
+  font-size:clamp(28px,6vw,40px);line-height:1.3;
+  margin:12px 0 6px;color:var(--forest-deep);letter-spacing:-.02em;
+}
+.hero h1 .leaf{color:var(--terra);font-size:.8em;vertical-align:.06em;margin-right:.12em}
+.tagline{margin:0;color:var(--ink-soft);font-size:16.5px}
+
+/* ---------- 진행 ---------- */
+.progress{margin:20px 0 14px}
+.progress-meta{display:flex;justify-content:space-between;align-items:baseline;font-size:15.5px;color:var(--ink-soft);font-weight:700;margin-bottom:8px;gap:10px}
+.progress-meta #stepName{color:var(--terra-deep)}
+.progress-track{height:12px;background:#EADFCB;border-radius:999px;overflow:hidden;box-shadow:inset 0 1px 2px rgba(90,64,44,.12)}
+.progress-fill{height:100%;width:14.29%;border-radius:999px;background:linear-gradient(90deg,var(--terra),var(--gold));transition:width .35s ease}
+.dots{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:6px}
+.dot{
+  position:relative;height:46px;min-width:0;padding:0;border:0;background:transparent;
+  cursor:pointer;display:grid;place-items:center;border-radius:14px;
+}
+.dot span{
+  width:32px;height:32px;border-radius:50%;display:grid;place-items:center;
+  font-size:14.5px;font-weight:700;color:var(--ink-soft);
+  background:var(--paper);border:1.5px solid var(--line-strong);
+  transition:.2s;
+}
+.dot.done span{border-color:var(--terra);color:var(--terra-deep);background:#FDF3E8}
+.dot.current span{background:var(--forest);border-color:var(--forest);color:#FFF9EE;transform:scale(1.08);box-shadow:0 6px 14px -8px rgba(27,53,43,.7)}
+.dot:hover span{border-color:var(--terra)}
+.dot:active span{transform:scale(.96)}
+
+/* ---------- 단계 카드 ---------- */
+.step-card{
+  background:var(--paper);border:1px solid var(--line);border-radius:26px;
+  padding:22px 18px 24px;box-shadow:var(--shadow);
+}
+@media(min-width:640px){
+  .step-card{padding:32px 34px 30px}
+}
+.step-head{display:flex;gap:14px;align-items:flex-start}
+.step-num{
+  font-family:var(--serif);font-weight:700;font-size:40px;line-height:1;
+  color:var(--terra);flex:0 0 auto;padding-top:2px;letter-spacing:-.02em;
+}
+.step-head-text{min-width:0}
+.step-title{
+  font-family:var(--serif);font-weight:700;
+  font-size:clamp(24px,4.6vw,30px);line-height:1.35;
+  margin:0 0 4px;color:var(--forest-deep);letter-spacing:-.02em;
+}
+.step-sub{margin:0;color:var(--ink-soft);font-size:16.5px;line-height:1.6}
+
+.field{margin-top:22px}
+.field label,.field .field-label{
+  display:block;font-weight:700;font-size:17.5px;line-height:1.5;
+  color:var(--ink);margin-bottom:8px;
+}
+.field .hint{display:block;font-weight:500;color:var(--muted);font-size:14.5px;line-height:1.5;margin:-4px 0 8px}
+.field input[type=text],.field textarea{
+  width:100%;font:inherit;font-size:18px;line-height:1.65;color:var(--ink);
+  background:var(--field);border:1.5px solid var(--line-strong);border-radius:16px;
+  padding:13px 16px;min-height:54px;
+  transition:border-color .15s,box-shadow .15s;
+  -webkit-appearance:none;appearance:none;
+}
+.field textarea{min-height:104px;resize:vertical}
+.field input::placeholder,.field textarea::placeholder{color:#93867A;opacity:1}
+.field input:focus,.field textarea:focus{
+  outline:none;border-color:var(--terra);
+  box-shadow:0 0 0 4px rgba(196,105,74,.16);
+  background:#FFFEFA;
+}
+
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center}
+.chips-label{font-size:14.5px;color:var(--muted);font-weight:600;flex:0 0 auto}
+.chip{
+  min-height:44px;padding:9px 14px;border-radius:14px;
+  border:1.5px dashed var(--line-strong);background:#FBF5E9;
+  color:var(--ink-soft);font-size:15.5px;font-weight:600;line-height:1.45;
+  text-align:left;cursor:pointer;transition:.15s;
+}
+.chip:hover,.chip:active{background:#F6E6D0;border-color:var(--terra);color:var(--ink)}
+.chip:active{transform:scale(.98)}
+
+.style-choices{display:grid;gap:10px;margin-top:10px}
+@media(min-width:560px){.style-choices{grid-template-columns:repeat(3,1fr)}}
+.style-opt{
+  position:relative;text-align:left;padding:14px 16px;min-height:70px;
+  border-radius:18px;border:1.5px solid var(--line-strong);background:var(--field);
+  cursor:pointer;display:flex;flex-direction:column;justify-content:center;gap:3px;
+  transition:.15s;
+}
+.style-opt strong{font-size:17.5px;color:var(--ink);display:block;padding-right:22px}
+.style-opt span{font-size:14.5px;color:var(--muted);line-height:1.45}
+.style-opt[aria-pressed="true"]{
+  border-color:var(--forest);background:var(--forest-soft);
+  box-shadow:inset 0 0 0 1.5px var(--forest);
+}
+.style-opt[aria-pressed="true"] strong{color:var(--forest-deep)}
+.style-opt[aria-pressed="true"]::after{
+  content:"✓";position:absolute;top:12px;right:14px;
+  width:24px;height:24px;border-radius:50%;background:var(--forest);color:#FFF9EE;
+  display:grid;place-items:center;font-size:14px;font-weight:700;
+}
+
+.notice{
+  margin-top:20px;padding:14px 16px;background:#FDF3E3;
+  border:1px solid #EBD3A8;border-radius:16px;
+  font-size:15.5px;line-height:1.65;color:#5F4519;
+}
+.notice strong{display:block;margin-bottom:2px;color:#523A12;font-size:16px}
+
+.warn-badge{
+  margin-top:14px;padding:12px 16px;background:#FFF1EC;
+  border:1px solid #E8B6A4;border-radius:16px;
+  color:#8A3B22;font-size:15.5px;font-weight:600;line-height:1.6;
+  display:flex;gap:8px;align-items:flex-start;
+}
+.warn-badge .warn-ico{flex:0 0 auto;font-size:18px;line-height:1.4}
+
+.save-state{
+  margin:16px 0 0;font-size:14px;color:var(--muted);font-weight:600;
+  display:flex;align-items:center;gap:5px;transition:color .3s;
+}
+.save-state.flash{color:var(--forest)}
+
+/* ---------- 버튼 ---------- */
+.btn{
+  min-height:54px;padding:12px 20px;border-radius:16px;
+  font-size:17.5px;font-weight:700;line-height:1.3;
+  cursor:pointer;border:1.5px solid transparent;
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  transition:transform .08s ease,box-shadow .15s,background .15s,border-color .15s;
+  text-align:center;
+}
+.btn:active{transform:translateY(1px) scale(.99)}
+.btn.primary{background:var(--forest);color:#FFF9EE;box-shadow:0 12px 22px -14px rgba(27,53,43,.75);flex:1}
+.btn.primary:hover{background:var(--forest-deep)}
+.btn.ghost{background:var(--paper);border-color:var(--line-strong);color:var(--ink-soft)}
+.btn.ghost:hover{border-color:var(--terra);color:var(--terra-deep)}
+.btn.soft{background:#FBF1E2;color:#6B4A22;border-color:#EAD3AE}
+.btn.soft:hover{background:#F7E7CE}
+.btn.outline{background:var(--paper);border-color:var(--forest);color:var(--forest-deep)}
+.btn.outline:hover{background:var(--forest-soft)}
+.btn:disabled{opacity:.42;cursor:default;box-shadow:none}
+
+.nav-btns{display:flex;gap:10px;margin-top:16px;align-items:stretch}
+.nav-btns .btn.primary{flex:1 1 46%}
+.nav-btns .btn.ghost{flex:0 1 auto;padding-left:16px;padding-right:16px}
+
+.util-row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:14px}
+.util-row .btn{min-height:48px;font-size:16px;padding:10px 16px;flex:1 1 150px;max-width:280px}
+
+.local-note{
+  margin:18px 0 0;text-align:center;font-size:14px;line-height:1.6;color:var(--muted);
+  font-weight:500;
+}
+
+/* ---------- 결과 화면 ---------- */
+.result-head{text-align:center;padding:8px 0 2px}
+.result-head h2{
+  font-family:var(--serif);font-weight:700;
+  font-size:clamp(24px,5vw,32px);line-height:1.35;color:var(--forest-deep);
+  margin:6px 0 6px;letter-spacing:-.02em;
+}
+.result-sub{margin:0 0 12px;color:var(--ink-soft);font-size:16px}
+.back-btn{min-height:48px;font-size:16px;padding:10px 18px;border-radius:999px}
+.fill-tip{
+  display:block;width:100%;min-height:48px;margin:12px 0 0;padding:11px 16px;
+  border-radius:16px;border:1.5px dashed var(--line-strong);
+  background:#FBF5E9;color:var(--ink-soft);font-size:15.5px;font-weight:600;
+  cursor:pointer;text-align:center;line-height:1.5;
+}
+.fill-tip:hover{border-color:var(--terra);color:var(--terra-deep)}
+
+.tabs-wrap{
+  margin:16px -4px 12px;padding:2px 4px 6px;
+  overflow-x:auto;-webkit-overflow-scrolling:touch;
+  scrollbar-width:thin;
+}
+.tabs{display:flex;gap:8px;width:max-content}
+.tab{
+  min-height:48px;padding:10px 18px;border-radius:999px;
+  border:1.5px solid var(--line-strong);background:var(--paper);
+  font-size:16px;font-weight:700;color:var(--ink-soft);
+  white-space:nowrap;cursor:pointer;transition:.15s;
+}
+.tab:hover{border-color:var(--terra);color:var(--terra-deep)}
+.tab[aria-selected="true"]{
+  background:var(--forest);border-color:var(--forest);color:#FFF9EE;
+  box-shadow:0 10px 18px -12px rgba(27,53,43,.7);
+}
+
+.text-card{
+  background:var(--paper);border:1px solid var(--line);border-radius:26px;
+  padding:20px 16px 20px;box-shadow:var(--shadow);
+}
+@media(min-width:640px){
+  .text-card{padding:28px 30px 28px}
+}
+.text-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 12px;margin-bottom:10px}
+.text-head h3{
+  font-family:var(--serif);font-weight:700;font-size:22px;line-height:1.4;
+  color:var(--forest-deep);margin:0;letter-spacing:-.015em;
+}
+.edit-hint{font-size:14px;color:var(--muted);font-weight:500}
+#outputArea{
+  width:100%;min-height:400px;font:inherit;font-size:18px;line-height:1.85;
+  color:var(--ink);background:var(--field);
+  border:1.5px solid var(--line-strong);border-radius:18px;
+  padding:16px 16px;resize:none;word-break:keep-all;overflow-wrap:anywhere;
+  -webkit-appearance:none;appearance:none;
+}
+@media(min-width:640px){
+  #outputArea{font-size:18.5px;line-height:1.9;padding:20px 22px}
+}
+#outputArea:focus{outline:none;border-color:var(--terra);box-shadow:0 0 0 4px rgba(196,105,74,.16);background:#FFFEFA}
+
+.action-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.action-row .btn{flex:1 1 190px;min-height:54px}
+.action-row.stack .btn{flex:1 1 100%}
+
+.safety-note{
+  margin:16px 0 0;padding:13px 16px;border-radius:16px;
+  background:#FDF3E3;border:1px solid #EBD3A8;
+  font-size:14.5px;line-height:1.65;color:#5F4519;text-align:center;
+}
+
+/* ---------- 푸터 / 토스트 / 모달 ---------- */
+.foot{margin-top:26px;text-align:center}
+.foot-badge{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:14px;font-weight:600;color:var(--gold-deep);
+  background:rgba(255,253,248,.7);border:1px solid rgba(185,138,78,.3);
+  padding:7px 16px;border-radius:999px;letter-spacing:.01em;
+}
+
+.toast{
+  position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));
+  transform:translate(-50%,16px);
+  background:var(--forest-deep);color:#FFF9EE;
+  padding:12px 20px;border-radius:999px;font-size:16px;font-weight:600;
+  box-shadow:0 16px 34px -14px rgba(0,0,0,.45);
+  opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;
+  z-index:100;max-width:calc(100vw - 32px);text-align:center;line-height:1.45;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+.modal-backdrop{
+  position:fixed;inset:0;z-index:200;background:rgba(30,25,20,.5);
+  display:flex;align-items:center;justify-content:center;padding:20px;
+}
+.modal{
+  width:100%;max-width:430px;background:var(--paper);border-radius:24px;
+  padding:24px 22px 20px;box-shadow:0 30px 70px -22px rgba(0,0,0,.5);
+}
+.modal h3{font-family:var(--serif);font-size:22px;line-height:1.4;margin:0 0 8px;color:var(--forest-deep)}
+.modal p{margin:0 0 18px;font-size:17px;line-height:1.65;color:var(--ink-soft)}
+.modal-btns{display:flex;gap:10px}
+.modal-btns .btn{flex:1;min-height:52px;font-size:17px}
+
+@media(prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <header class="hero">
+    <div class="hero-badge">🌿 함께 성장하는 마이스토리 도우미</div>
+    <h1><span class="leaf" aria-hidden="true">🌿</span>뉴스킨 마이스토리 만들기</h1>
+    <p class="tagline">7단계 질문에 답하면 6가지 이야기가 완성돼요</p>
+  </header>
+
+  <!-- ================= 마법사 화면 ================= -->
+  <main id="wizardView">
+    <section class="progress" aria-label="진행 상황">
+      <div class="progress-meta">
+        <span id="stepLabel">1단계 / 7단계</span>
+        <span id="stepName">나 소개</span>
+      </div>
+      <div class="progress-track" role="progressbar" aria-valuemin="1" aria-valuemax="7" aria-valuenow="1" id="progressBar">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+      <div class="dots" id="dots" aria-label="단계 바로 가기"></div>
+    </section>
+
+    <article class="step-card" id="stepCard" aria-live="polite"></article>
+
+    <nav class="nav-btns" aria-label="단계 이동">
+      <button type="button" class="btn ghost" id="prevBtn">← 이전</button>
+      <button type="button" class="btn ghost" id="skipBtn">건너뛰기</button>
+      <button type="button" class="btn primary" id="nextBtn">다음 →</button>
+    </nav>
+
+    <div class="util-row">
+      <button type="button" class="btn soft" id="exampleBtn">✨ 예시로 채워보기</button>
+      <button type="button" class="btn soft" id="resetBtn">🧹 초기화</button>
+      <button type="button" class="btn outline" id="viewResultBtn" hidden>📖 완성한 이야기 보기</button>
+    </div>
+
+    <p class="local-note">🔒 입력하신 내용은 이 기기 안에만 저장되며 외부 서버로 전송되지 않습니다.</p>
+  </main>
+
+  <!-- ================= 결과 화면 ================= -->
+  <main id="resultView" hidden>
+    <div class="result-head">
+      <h2 id="resultTitle">나의 마이스토리 6가지</h2>
+      <p class="result-sub">탭을 눌러 골라 보고, 마음에 드는 부분은 자유롭게 고쳐 보세요.</p>
+      <button type="button" class="btn ghost back-btn" id="editAnswersBtn">← 답변 다시 고치기</button>
+      <button type="button" class="fill-tip" id="fillTip" hidden></button>
+    </div>
+
+    <div class="tabs-wrap">
+      <div class="tabs" id="tabs" role="tablist" aria-label="완성된 이야기 6가지"></div>
+    </div>
+
+    <section class="text-card" aria-label="완성된 글">
+      <div class="text-head">
+        <h3 id="textTitle">감동적인 나의 뉴스킨 스토리</h3>
+        <span class="edit-hint">✏️ 본문은 자유롭게 고칠 수 있어요</span>
+      </div>
+      <textarea id="outputArea" spellcheck="false" aria-label="완성된 글 본문"></textarea>
+      <div class="warn-badge" id="resultWarn" hidden></div>
+      <div class="action-row">
+        <button type="button" class="btn primary" id="copyBtn">📋 복사하기</button>
+        <button type="button" class="btn soft" id="redoBtn">✨ 다른 표현으로 다시 다듬기</button>
+      </div>
+      <div class="action-row stack">
+        <button type="button" class="btn outline" id="saveAllBtn">💾 6가지 전체 텍스트 저장(.txt)</button>
+      </div>
+    </section>
+
+    <p class="safety-note">※ 각자의 실제 경험을 바탕으로 작성되며, 특정 질환 치료·수익 보장 표현은 사용하지 않는 것이 안전합니다.</p>
+    <p class="local-note">🔒 입력하신 내용은 이 기기 안에만 저장되며 외부 서버로 전송되지 않습니다.</p>
+  </main>
+
+  <footer class="foot">
+    <span class="foot-badge">🌿 함께 성장하는 마이스토리 도우미</span>
+  </footer>
+</div>
+
+<!-- 인앱 확인 모달 -->
+<div class="modal-backdrop" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-describedby="modalText">
+  <div class="modal">
+    <h3 id="modalTitle"></h3>
+    <p id="modalText"></p>
+    <div class="modal-btns">
+      <button type="button" class="btn ghost" id="modalCancel">취소</button>
+      <button type="button" class="btn primary" id="modalOk">확인</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ============================================================
+     저장소 (이 기기 안에서만)
+  ============================================================ */
+  var PREFIX = 'mystory.v1.';
+  var memStore = {};
+  function lsGet(k){
+    try{ var v = window.localStorage.getItem(PREFIX + k); return v === null ? null : v; }
+    catch(e){ return Object.prototype.hasOwnProperty.call(memStore, k) ? memStore[k] : null; }
+  }
+  function lsSet(k, v){
+    try{ window.localStorage.setItem(PREFIX + k, v); }
+    catch(e){ memStore[k] = v; }
+  }
+  function lsDel(k){
+    try{ window.localStorage.removeItem(PREFIX + k); }
+    catch(e){ delete memStore[k]; }
+  }
+
+  /* ============================================================
+     질문 데이터
+  ============================================================ */
+  var FIELDS = [
+    { key:'name', type:'text', label:'이름 또는 닉네임', hint:'이야기 속에 자연스럽게 불릴 이름이에요.',
+      placeholder:'예) 현주', chips:['현주','미소','보람'] },
+    { key:'region', type:'text', label:'지역', hint:'살고 계신 지역을 적어 주세요.',
+      placeholder:'예) 대구', chips:['대구','서울','부산'] },
+    { key:'work', type:'text', label:'하는 일 또는 경력', hint:'간단한 명사형으로 적어 주세요. 예) 12년 차 뷰티 상담사',
+      placeholder:'예) 12년 차 뷰티 상담사, 두 아이 키우는 엄마', chips:['12년 차 뷰티 상담사','두 아이 키우는 엄마','미용실 운영 15년 차'] },
+
+    { key:'beforeLife', type:'textarea', label:'뉴스킨을 만나기 전, 평소 일상은 어땠나요?', hint:'하루가 어떻게 흘러갔는지 편하게 적어 주세요.',
+      placeholder:'예) 아침마다 피곤해서 커피로 하루를 시작했어요.', chips:['아침마다 피곤해서 커피로 하루를 시작했어요','아이 키우느라 하루가 정신없이 지나갔어요','일과 집, 늘 같은 하루의 반복이었어요'] },
+    { key:'beforeWorry', type:'textarea', label:'그때 마음속 가장 큰 고민은 무엇이었나요?',
+      placeholder:'예) 거울 앞에 설 때마다 자신감이 떨어졌어요.', chips:['거울 앞에 설 때마다 자신감이 떨어졌어요','뭘 해도 제자리인 것 같아 답답했어요','나를 위한 시간은 한 번도 없었어요'] },
+    { key:'beforeWish', type:'textarea', label:'그때 진짜 원했던 것은 무엇이었나요?',
+      placeholder:'예) 내가 좋아하는 일을 찾고 싶었어요.', chips:['내가 좋아하는 일을 찾고 싶었어요','스스로에게 자랑스러운 어른이 되고 싶었어요','건강하고 자신감 있는 날들을 보내고 싶었어요'] },
+
+    { key:'meetHow', type:'textarea', label:'뉴스킨을 처음 접한 계기는 무엇인가요?',
+      placeholder:'예) 지인의 피부가 좋아 보여서 이유를 물어봤어요.', chips:['지인의 피부가 달라진 모습을 보고 이유를 물어봤어요','인터넷에서 우연히 본 후기를 보고 알게 됐어요','제품을 선물 받아 써 보다가 관심을 갖게 됐어요'] },
+    { key:'meetWhy', type:'textarea', label:'여러 가지 중 뉴스킨을 선택한 이유는 무엇인가요?',
+      placeholder:'예) 제품을 직접 써 보고 믿음이 생겼어요.', chips:['제품을 직접 써 보고 믿음이 생겼어요','혼자서도 배우며 시작할 수 있다는 점이 좋았어요','사람과 함께 성장하는 문화가 마음에 들었어요'] },
+
+    { key:'changeBody', type:'textarea', label:'직접 경험한 긍정적인 변화는 무엇인가요? (일상·피부·에너지 등)', hint:'꾸준히 느낀 솔직한 경험만 적어 주세요.',
+      placeholder:'예) 바쁜 아침에도 나를 챙기는 작은 습관이 생겼어요.', chips:['바쁜 아침에도 나를 챙기는 작은 습관이 생겼어요','하루의 흐름이 전보다 가벼워졌어요','스스로에게 조금 더 친절해졌어요'] },
+    { key:'changeMind', type:'textarea', label:'마음이나 태도의 변화가 있었다면 적어 주세요.',
+      placeholder:'예) 작은 변화도 기뻐하게 됐어요.', chips:['작은 변화도 기뻐하게 됐어요','포기하지 않는 힘이 생겼어요','자신감이 조금씩 올라왔어요'] },
+
+    { key:'growPeople', type:'textarea', label:'사람들과 함께한 경험이 있나요?',
+      placeholder:'예) 처음 나서서 모임을 이끌어 봤어요.', chips:['처음 나서서 모임을 이끌어 봤어요','고객님과 판매를 넘어 진심으로 이야기를 나눴어요','함께 공부하는 동료들을 만났어요'] },
+    { key:'growLearn', type:'textarea', label:'그 과정에서 배우고 달라진 점은 무엇인가요?',
+      placeholder:'예) 컴퓨터로 글과 영상을 만들게 됐어요.', chips:['컴퓨터로 글과 짧은 영상을 만들게 됐어요','사람 앞에 서는 것이 두렵지 않아졌어요','제가 좋아하는 것과 잘하는 것을 알게 됐어요'] },
+
+    { key:'valueBelief', type:'textarea', label:'내가 가장 중요하게 생각하는 철학은 무엇인가요?',
+      placeholder:'예) 정직하게, 서두르지 않고 꾸준히 가는 것.', chips:['정직하게, 서두르지 않고 꾸준히 가는 것','작은 습관이 사람을 바꾼다고 믿어요','사람을 먼저 생각하는 마음이 가장 중요해요'] },
+    { key:'valueWork', type:'textarea', label:'일할 때 나만의 기준이 있다면 무엇인가요?',
+      placeholder:'예) 과장하지 않고, 내가 느낀 것만 솔직하게 말해요.', chips:['과장하지 않고 솔직하게 말해요','내가 느낀 것만 이야기해요','약속한 날은 반드시 지켜요'] },
+
+    { key:'futureDream', type:'textarea', label:'앞으로 이루고 싶은 꿈은 무엇인가요?',
+      placeholder:'예) 배운 것을 나눠 주는 사람이 되고 싶어요.', chips:['배운 것을 이웃과 나누는 사람이 되고 싶어요','작은 브랜드를 함께 키워 가고 싶어요','가족과 함께하는 여유로운 하루를 만들고 싶어요'] },
+    { key:'futureHeart', type:'textarea', label:'마지막으로 전하고 싶은 마음이 있나요?',
+      placeholder:'예) 누구에게나 시작은 소소해도 괜찮아요.', chips:['누구에게나 시작은 소소해도 괜찮다고 전하고 싶어요','지금 이 순간이 가장 좋은 시작점이에요','천천히, 하지만 꾸준히 함께 가고 싶어요'] }
+  ];
+
+  var FIELDS_BY_KEY = {};
+  FIELDS.forEach(function(f){ FIELDS_BY_KEY[f.key] = f; });
+
+  var STEPS = [
+    { title:'나 소개', sub:'이야기의 주인공이 되어 줄 내 소개를 적어 주세요. 모든 질문은 선택이에요 — 비운 곳은 자연스럽게 빠지고, 나중에 다시 채울 수 있어요.',
+      keys:['name','region','work'], styleSelector:true },
+    { title:'이전의 나', sub:'뉴스킨을 만나기 전, 나는 어떤 하루를 보내고 있었나요?',
+      keys:['beforeLife','beforeWorry','beforeWish'] },
+    { title:'만남', sub:'뉴스킨과 처음 만난 순간을 떠올려 보세요.',
+      keys:['meetHow','meetWhy'] },
+    { title:'변화', sub:'직접 경험하고 느낀 솔직한 변화를 적어 주세요.',
+      keys:['changeBody','changeMind'],
+      notice:'효과는 사람마다 다르게 느낄 수 있어요. 꾸준히 써 보며 직접 느낀 점만 솔직하게 적어 주세요. 특정 질환의 치료·완치나 수익 보장처럼 들리는 표현은 피해 주세요.' },
+    { title:'성장', sub:'사람들과 함께하며 배우고 달라진 점을 적어 주세요.',
+      keys:['growPeople','growLearn'] },
+    { title:'나의 가치', sub:'내가 중요하게 생각하는 마음가짐과 일하는 기준이에요.',
+      keys:['valueBelief','valueWork'] },
+    { title:'미래', sub:'앞으로의 꿈과 마지막으로 전하고 싶은 마음을 적어 주세요.',
+      keys:['futureDream','futureHeart'] }
+  ];
+
+  var STYLE_OPTS = [
+    { id:'warm', name:'따뜻한 해요체', desc:'다정하고 부드럽게 · "~했어요"' },
+    { id:'plain', name:'담백한 합니다체', desc:'차분하고 정돈되게 · "~했습니다"' },
+    { id:'friendly', name:'친근한 공감체', desc:'가깝고 편안하게 · "~하잖아요"' }
+  ];
+
+  var SAMPLE = {
+    name:'미소', region:'대구', work:'12년 차 뷰티 상담사',
+    beforeLife:'아침마다 피곤해서 커피로 하루를 시작했어요. 일과 집, 늘 같은 하루의 반복이었어요.',
+    beforeWorry:'거울 앞에 설 때마다 자신감이 조금씩 떨어졌어요.',
+    beforeWish:'내가 좋아하는 일을 찾아, 스스로에게 자랑스러운 어른이 되고 싶었어요.',
+    meetHow:'지인의 피부가 달라진 모습을 보고, 이유가 궁금해서 먼저 물어봤어요.',
+    meetWhy:'제품을 직접 써 보고 믿음이 생겼고, 혼자서도 배우며 시작할 수 있다는 점이 좋았어요.',
+    changeBody:'바쁜 아침에도 나를 챙기는 작은 습관이 생겼고, 하루가 전보다 가볍게 느껴져요.',
+    changeMind:'작은 변화도 기뻐하게 되었고, 포기하지 않는 힘이 생겼어요.',
+    growPeople:'처음으로 모임에서 나서서 이야기하고, 함께 공부하는 동료들을 만났어요.',
+    growLearn:'컴퓨터로 글과 짧은 영상을 만들게 됐고, 사람 앞에 서는 일이 두렵지 않아졌어요.',
+    valueBelief:'정직하게, 서두르지 않고 꾸준히 가는 것이 가장 중요하다고 믿어요.',
+    valueWork:'내가 직접 느낀 것만 과장 없이 솔직하게 말하고, 약속한 날은 반드시 지켜요.',
+    futureDream:'배운 것을 이웃과 나누며, 작은 브랜드를 함께 키워 가고 싶어요.',
+    futureHeart:'누구에게나 시작은 소소해도 괜찮다고 전하고 싶어요.'
+  };
+
+  var OUTPUT_TITLES = [
+    '감동적인 나의 뉴스킨 스토리',
+    '블로그용 마이스토리',
+    '인스타그램 게시글',
+    '1분 자기소개 및 영상 대본',
+    '신규 고객에게 전하는 진솔한 이야기',
+    '사업 파트너 초대 스토리'
+  ];
+  var OUTPUT_SHORTS = ['감동 스토리','블로그','인스타그램','1분 영상 대본','고객에게','파트너 초대'];
+
+  /* ============================================================
+     상태
+  ============================================================ */
+  var state = { step:0, style:'warm', outputs:null, curTab:0 };
+
+  /* ============================================================
+     유틸 — 한국어 문장 도우미
+  ============================================================ */
+  function clean(v){ return String(v == null ? '' : v).replace(/\s+/g, ' ').trim(); }
+  function stripEnd(v){ return clean(v).replace(/[\s.!?…~]+$/g, ''); }
+  function enc(v){ var s = stripEnd(v); return s ? s + '.' : ''; }
+  function hasBatchim(word){
+    var s = clean(word);
+    if(!s) return false;
+    var code = s.charCodeAt(s.length - 1);
+    if(code >= 0xAC00 && code <= 0xD7A3) return (code - 0xAC00) % 28 !== 0;
+    return false;
+  }
+  function displayName(a){
+    return clean(a.name).replace(/\s*님$/g, '');
+  }
+  function T(style, w, p, f){
+    return style === 'plain' ? p : (style === 'friendly' ? f : w);
+  }
+  function V(v, list){ return list[((v % list.length) + list.length) % list.length]; }
+
+  /* "대구에 사는 12년 차 뷰티 상담사, 현주예요." */
+  function whoLine(a, style){
+    var name = displayName(a);
+    var region = clean(a.region);
+    var work = stripEnd(a.work);
+    var bits = [];
+    if(region) bits.push(region + '에 사는');
+    if(work) bits.push(work + ',');
+    var tail;
+    if(name){
+      if(style === 'plain') tail = name + '입니다';
+      else if(style === 'friendly') tail = name + (hasBatchim(name) ? '이라고 해요' : '라고 해요');
+      else tail = name + (hasBatchim(name) ? '이에요' : '예요');
+    } else {
+      tail = style === 'plain' ? '평범한 사람입니다' : '평범한 사람이에요';
+    }
+    var s = bits.concat(tail).join(' ').replace(/\s+/g, ' ').trim();
+    if(!/[.!?…~]$/.test(s)) s += '.';
+    return s;
+  }
+
+  /* ============================================================
+     스토리 블록 (에세이·블로그 공용)
+  ============================================================ */
+  function blkBefore(a, style, v){
+    var out = [];
+    if(!(a.beforeLife || a.beforeWorry || a.beforeWish)) return out;
+    out.push(V(v, [
+      T(style,
+        '돌아보면, 뉴스킨을 만나기 전의 저는 참 평범한 하루를 살고 있었어요.',
+        '돌아보면, 뉴스킨을 만나기 전의 저는 평범한 하루를 살고 있었습니다.',
+        '돌아보면, 뉴스킨을 만나기 전의 저는 참 평범한 하루를 살았어요.'),
+      T(style,
+        '지금의 저를 알려면, 먼저 그때의 이야기를 해야 해요.',
+        '지금의 저를 말씀드리려면, 먼저 그때의 이야기를 해야 합니다.',
+        '지금의 저를 알려면요, 먼저 그때 이야기부터 해야 해요.'),
+      T(style,
+        '뉴스킨을 만나기 전의 저는 어땠을까요? 지금 돌아보면 참 많은 날들이었어요.',
+        '뉴스킨을 만나기 전의 저는 이랬습니다.',
+        '뉴스킨을 만나기 전의 저는 어땠을까요? 지금 돌아보면 참 많은 날들이었답니다.')
+    ]));
+    if(a.beforeLife) out.push(T(style,
+      '그때 제 일상은 이랬어요.',
+      '그때 제 일상은 이러했습니다.',
+      '그때 제 일상은 이랬어요.') + '\n' + enc(a.beforeLife));
+    if(a.beforeWorry) out.push(T(style,
+      '그리고 마음 한켠에는 이런 고민도 자리하고 있었어요.',
+      '그리고 마음 한쪽에는 이런 고민이 있었습니다.',
+      '그리고 마음 한켠에는 이런 고민도 있었답니다.') + '\n' + enc(a.beforeWorry));
+    if(a.beforeWish) out.push(T(style,
+      '그때 제가 정말 바랐던 것은 바로 이런 것이었어요.',
+      '그때 제가 바랐던 것은 바로 이것이었습니다.',
+      '그때 제가 정말 바랐던 건 바로 이거였어요.') + '\n' + enc(a.beforeWish));
+    return out;
+  }
+
+  function blkMeet(a, style, v){
+    var out = [];
+    if(!(a.meetHow || a.meetWhy)) return out;
+    out.push(V(v, [
+      T(style,
+        '그러던 어느 날, 뉴스킨을 만났어요.',
+        '그러던 어느 날, 뉴스킨을 만났습니다.',
+        '그러던 어느 날, 뉴스킨을 만났어요.'),
+      T(style,
+        '그리고 그때, 작은 계기 하나로 뉴스킨을 알게 되었어요.',
+        '그리고 그때, 작은 계기 하나로 뉴스킨을 알게 되었습니다.',
+        '그리고 그때, 작은 계기 하나로 뉴스킨을 알게 됐죠.'),
+      T(style,
+        '운명처럼은 아니어도, 분명한 계기로 뉴스킨을 만났어요.',
+        '분명한 계기를 통해 뉴스킨을 만나게 되었습니다.',
+        '한 번의 만남이 제 하루를 바꿔 놓았어요.')
+    ]));
+    if(a.meetHow) out.push(T(style,
+      '처음 뉴스킨을 접한 계기는 이랬어요.',
+      '처음 뉴스킨을 접한 계기는 이러했습니다.',
+      '처음 접한 계기는 이랬어요.') + '\n' + enc(a.meetHow));
+    if(a.meetWhy) out.push(T(style,
+      '제가 뉴스킨을 선택한 이유는 분명했어요.',
+      '제가 뉴스킨을 선택한 이유는 분명했습니다.',
+      '제가 뉴스킨을 선택한 이유는 딱 하나였어요.') + '\n' + enc(a.meetWhy));
+    return out;
+  }
+
+  function blkChange(a, style, v){
+    var out = [];
+    if(!(a.changeBody || a.changeMind)) return out;
+    out.push(V(v, [
+      T(style,
+        '뉴스킨을 함께하며 가장 크게 달라진 건 제 자신이었어요.',
+        '뉴스킨을 함께하며 가장 크게 달라진 것은 제 자신이었습니다.',
+        '뉴스킨을 쓰면서 가장 크게 달라진 건 바로 저였어요.'),
+      T(style,
+        '시간이 지나며, 조금씩 제 안에 변화가 쌓였어요.',
+        '시간이 지나며, 조금씩 제 안에 변화가 쌓였습니다.',
+        '시간이 지나며, 조금씩 제 안에 변화가 쌓이더라고요.'),
+      T(style,
+        '변화는 거창하지 않았지만, 분명히 제 일상 속에 있었어요.',
+        '변화는 거창하지 않았지만, 분명히 제 일상 속에 있었습니다.',
+        '변화는 거창하지 않았어요. 그런데 분명히 제 일상 속에 있었답니다.')
+    ]));
+    if(a.changeBody) out.push(T(style,
+      '사람마다 느끼는 정도는 다를 수 있지만, 제가 직접 경험한 변화는 이랬어요.',
+      '사람마다 느끼는 정도는 다를 수 있지만, 제가 직접 경험한 변화는 이러했습니다.',
+      '사람마다 느낌은 다를 수 있어요. 그래도 제가 직접 느낀 건 이랬어요.') + '\n' + enc(a.changeBody));
+    if(a.changeMind) out.push(T(style,
+      '마음의 변화도 있었어요.',
+      '마음의 변화도 있었습니다.',
+      '마음도 조금씩 달라졌어요.') + '\n' + enc(a.changeMind));
+    return out;
+  }
+
+  function blkGrow(a, style, v){
+    var out = [];
+    if(!(a.growPeople || a.growLearn)) return out;
+    out.push(V(v, [
+      T(style,
+        '혼자였다면 몰랐을 것들을, 함께하면서 배웠어요.',
+        '혼자였다면 몰랐을 것들을, 함께하면서 배웠습니다.',
+        '혼자였다면 절대 몰랐을 것들을 함께하면서 배웠어요.'),
+      T(style,
+        '이 일을 하며 가장 큰 선물은 함께하는 사람들이었어요.',
+        '이 일을 하며 가장 큰 선물은 함께하는 사람들이었습니다.',
+        '이 일을 하며 얻은 가장 큰 선물은 바로 사람들이에요.'),
+      T(style,
+        '사람 사이에서 저는 조금씩 더 단단해졌어요.',
+        '사람 사이에서 저는 조금씩 더 단단해졌습니다.',
+        '사람들 속에서 저는 조금씩 성장하고 있답니다.')
+    ]));
+    if(a.growPeople) out.push(T(style,
+      '사람들과 함께한 경험은 제게 큰 힘이 되었어요.',
+      '사람들과 함께한 경험은 제게 큰 힘이 되었습니다.',
+      '사람들과 함께한 경험은 정말 큰 힘이 되었어요.') + '\n' + enc(a.growPeople));
+    if(a.growLearn) out.push(T(style,
+      '그리고 그 과정에서 배우고 달라진 점도 많았어요.',
+      '그리고 그 과정에서 배우고 달라진 점도 많았습니다.',
+      '그 과정에서 배운 것도, 달라진 점도 참 많아요.') + '\n' + enc(a.growLearn));
+    return out;
+  }
+
+  function blkValue(a, style, v){
+    var out = [];
+    if(!(a.valueBelief || a.valueWork)) return out;
+    out.push(V(v, [
+      T(style,
+        '지금의 저를 지탱하는 것은 결국, 제가 중요하게 생각하는 가치예요.',
+        '지금의 저를 지탱하는 것은 결국, 제가 중요하게 생각하는 가치입니다.',
+        '지금의 저를 만들어 준 건, 제가 소중히 여기는 마음가짐이에요.'),
+      T(style,
+        '조금 천천히 가더라도, 놓치고 싶지 않은 것들이 있어요.',
+        '조금 천천히 가더라도, 놓치고 싶지 않은 것들이 있습니다.',
+        '빠르지 않아도 괜찮아요. 제가 놓치고 싶지 않은 게 있거든요.'),
+      T(style,
+        '일과 삶에서 제가 가장 아끼는 기준이 있어요.',
+        '일과 삶에서 제가 가장 아끼는 기준이 있습니다.',
+        '일할 때든 살아갈 때든, 제가 꼭 지키고 싶은 게 있어요.')
+    ]));
+    if(a.valueBelief) out.push(T(style,
+      '제가 가장 소중하게 여기는 철학은 이래요.',
+      '제가 가장 소중하게 여기는 철학은 이렇습니다.',
+      '제가 제일 소중하게 여기는 건 바로 이거예요.') + '\n' + enc(a.valueBelief));
+    if(a.valueWork) out.push(T(style,
+      '일할 때 지키는 제 나름의 기준은 이래요.',
+      '일할 때 지키는 제 나름의 기준은 이렇습니다.',
+      '일할 때 제가 꼭 지키는 기준은 이래요.') + '\n' + enc(a.valueWork));
+    return out;
+  }
+
+  function blkFuture(a, style, v){
+    var out = [];
+    if(!(a.futureDream || a.futureHeart)) return out;
+    out.push(V(v, [
+      T(style,
+        '마지막으로, 앞으로의 이야기를 해 볼게요.',
+        '마지막으로, 앞으로의 이야기를 해 보겠습니다.',
+        '이제 앞으로의 이야기를 해 볼까요?'),
+      T(style,
+        '이야기의 끝이 아니라, 새로운 시작을 적어 볼게요.',
+        '이야기의 끝이 아니라, 새로운 시작을 적어 보겠습니다.',
+        '이야기는 여기서 끝이 아니에요. 앞으로의 계획을 적어 볼게요.'),
+      T(style,
+        '앞으로의 제 모습은 어떨지, 함께 상상해 봐요.',
+        '앞으로의 제 모습을 조심스럽게 그려 보겠습니다.',
+        '앞으로 제가 그려 보는 그림은 이래요.')
+    ]));
+    if(a.futureDream) out.push(T(style,
+      '제가 이루고 싶은 꿈은 이래요.',
+      '제가 이루고 싶은 꿈은 이렇습니다.',
+      '제가 꼭 이루고 싶은 꿈은 바로 이거예요.') + '\n' + enc(a.futureDream));
+    if(a.futureHeart) out.push(T(style,
+      '그리고 마지막으로 꼭 전하고 싶은 마음이 있어요.',
+      '그리고 마지막으로 꼭 전하고 싶은 마음이 있습니다.',
+      '마지막으로 꼭 전하고 싶은 한마디가 있어요.') + '\n' + enc(a.futureHeart));
+    return out;
+  }
+
+  /* ============================================================
+     1. 감동적인 나의 뉴스킨 스토리 (에세이·스피치용)
+  ============================================================ */
+  function gen1(a, style, v){
+    var name = displayName(a);
+    var who = whoLine(a, style);
+    var parts = [];
+    parts.push((name ? name + ' 님의' : '나의') + ' 뉴스킨 마이스토리');
+
+    parts.push(V(v, [
+      T(style,
+        '안녕하세요. 저는 ' + who + ' 오늘은 제 이야기를 솔직하게 적어 보려 해요.',
+        '안녕하세요. 저는 ' + who + ' 오늘은 제 이야기를 솔직하게 적어 보겠습니다.',
+        '안녕하세요! 저는 ' + who + ' 오늘은 제 이야기를 솔직하게 풀어 볼게요.'),
+      T(style,
+        '안녕하세요. 저는 ' + who + ' 잠시 제 이야기에 귀 기울여 주시면 감사하겠어요.',
+        '안녕하세요. 저는 ' + who + ' 잠시 제 이야기를 들려드리겠습니다.',
+        '안녕하세요, 저는 ' + who + ' 잠깐만 제 이야기 좀 들어 주실래요?'),
+      T(style,
+        '반갑습니다. 저는 ' + who + ' 오늘은 그동안 마음에 담아 두었던 이야기를 꺼내 보려 해요.',
+        '반갑습니다. 저는 ' + who + ' 오늘은 그동안 마음에 담아 두었던 이야기를 꺼내 보겠습니다.',
+        '반가워요! 저는 ' + who + ' 오늘은 그동안 마음에 담아 둔 이야기를 꺼내 볼게요.')
+    ]));
+
+    blkBefore(a, style, v).forEach(function(b){ parts.push(b); });
+    blkMeet(a, style, v).forEach(function(b){ parts.push(b); });
+    blkChange(a, style, v).forEach(function(b){ parts.push(b); });
+    blkGrow(a, style, v).forEach(function(b){ parts.push(b); });
+    blkValue(a, style, v).forEach(function(b){ parts.push(b); });
+    blkFuture(a, style, v).forEach(function(b){ parts.push(b); });
+
+    parts.push(V(v, [
+      T(style,
+        '이 이야기가 누군가에게 작은 용기가 되기를 바라요. 함께 걸어가요.',
+        '이 이야기가 누군가에게 작은 용기가 되기를 바랍니다. 감사합니다.',
+        '이 이야기가 누군가에게 작은 용기가 되면 좋겠어요. 우리 같이 천천히 걸어가요!'),
+      T(style,
+        '제 이야기는 지금도 천천히 이어지고 있어요. 읽어 주셔서 정말 감사해요.',
+        '제 이야기는 지금도 천천히 이어지고 있습니다. 읽어 주셔서 감사합니다.',
+        '제 이야기는 지금도 계속 이어지고 있어요. 끝까지 읽어 주셔서 정말 고마워요.'),
+      T(style,
+        '빠르지 않아도 괜찮다고 생각해요. 오늘도 저는 제 속도로 걸어가 보려 해요. 읽어 주셔서 감사해요.',
+        '빠르지 않아도 괜찮다고 생각합니다. 오늘도 제 속도로 걸어가겠습니다. 감사합니다.',
+        '빠르지 않아도 괜찮잖아요. 오늘도 제 속도로 걸어가 볼게요. 읽어 주셔서 고마워요!')
+    ]));
+
+    return parts.join('\n\n');
+  }
+
+  /* ============================================================
+     2. 블로그용 마이스토리
+  ============================================================ */
+  function gen2(a, style, v){
+    var name = displayName(a);
+    var region = clean(a.region);
+    var who = whoLine(a, style);
+    var parts = [];
+
+    var titles = [
+      (region ? region + '에서 시작한 ' : '새롭게 시작한 ') + (name ? name + ' 님의 ' : '') + '뉴스킨 마이스토리',
+      '뉴스킨을 만나기 전과 후, ' + (name ? name + ' 님의' : '나의') + ' 솔직한 기록',
+      '작은 만남이 만든 변화 — ' + (name ? name + ' 님의' : '나의') + ' 뉴스킨 이야기'
+    ];
+    parts.push('■ 제목 추천 3가지\n1. ' + titles[0] + '\n2. ' + titles[1] + '\n3. ' + titles[2] + '\n\n추천 제목: ' + titles[v % 3]);
+
+    parts.push(V(v, [
+      T(style,
+        '안녕하세요, 저는 ' + who + ' 오늘은 뉴스킨을 만나고 달라진 제 이야기를 블로그에 차분히 남겨 보려 해요.',
+        '안녕하세요, 저는 ' + who + ' 오늘은 뉴스킨을 만나고 달라진 이야기를 블로그에 차분히 남겨 보겠습니다.',
+        '안녕하세요, 저는 ' + who + ' 오늘은 뉴스킨을 만나고 달라진 제 이야기를 블로그에 솔직하게 남겨 볼게요.'),
+      T(style,
+        '블로그를 찾아 주신 분들께, 제가 뉴스킨을 시작하게 된 계기와 그 이후의 변화를 솔직하게 들려드릴게요.',
+        '블로그를 찾아 주신 분들께, 제가 뉴스킨을 시작하게 된 계기와 그 이후의 변화를 솔직하게 말씀드리겠습니다.',
+        '블로그에 놀러 오신 분들께, 제가 뉴스킨을 시작한 계기와 달라진 점을 편하게 이야기해 볼게요.'),
+      T(style,
+        '혹시 저와 비슷한 고민을 하고 계셨다면, 제 경험이 작은 참고가 되기를 바라는 마음이에요.',
+        '혹시 저와 비슷한 고민을 하고 계셨다면, 제 경험이 작은 참고가 되기를 바랍니다.',
+        '혹시 저랑 비슷한 고민을 하고 계셨다면, 제 이야기가 조금이나마 도움이 되면 좋겠어요.')
+    ]));
+
+    var sections = [
+      { heads:['뉴스킨을 만나기 전의 나','뉴스킨을 만나기 전, 나의 하루'], blocks:blkBefore(a, style, v) },
+      { heads:['뉴스킨을 선택한 이유','뉴스킨과의 첫 만남'], blocks:blkMeet(a, style, v) },
+      { heads:['작지만 분명한 변화','직접 느껴 본 변화'], blocks:blkChange(a, style, v) },
+      { heads:['사람과 함께하며 성장한 이야기','함께하며 배운 것'], blocks:blkGrow(a, style, v) },
+      { heads:['일하는 나의 기준','내가 지키는 기준'], blocks:blkValue(a, style, v) },
+      { heads:['앞으로의 계획','앞으로의 다짐'], blocks:blkFuture(a, style, v) }
+    ];
+    sections.forEach(function(sec){
+      if(!sec.blocks.length) return;
+      var body = sec.blocks.slice(1);
+      if(!body.length) body = sec.blocks;
+      parts.push('■ ' + sec.heads[v % 2] + '\n' + body.join('\n\n'));
+    });
+
+    parts.push(V(v, [
+      T(style,
+        '■ 마치며\n지금도 저는 제 속도로 꾸준히 걸어가고 있어요.\n\n혹시 뉴스킨이나 제가 느낀 변화가 궁금하시다면, 부담 없이 댓글이나 메시지로 편하게 물어봐 주세요. 아는 선에서 정직하게 답해 드릴게요. 읽어 주셔서 감사합니다!',
+        '■ 마치며\n지금도 저는 제 속도로 꾸준히 걸어가고 있습니다.\n\n뉴스킨이나 제가 경험한 변화가 궁금하시다면 댓글이나 메시지로 편하게 문의해 주세요. 아는 범위에서 정직하게 답변드리겠습니다. 읽어 주셔서 감사합니다.',
+        '■ 마치며\n지금도 저는 제 속도로 꾸준히 걸어가고 있어요.\n\n혹시 뉴스킨이 궁금하거나 제 이야기가 궁금하시면 댓글이나 메시지로 편하게 남겨 주세요! 아는 만큼 솔직하게 알려 드릴게요. 읽어 주셔서 감사해요!'),
+      T(style,
+        '■ 마치며\n글을 쓰다 보니, 그동안 제가 얼마나 많은 것을 받고 살아왔는지 다시 느끼게 되었어요.\n\n비슷한 고민이 있으신 분께 이 글이 작은 용기가 되기를 바랍니다. 궁금한 점은 언제든 편하게 댓글·메시지 주세요!',
+        '■ 마치며\n글을 쓰다 보니, 그동안 제가 얼마나 많은 것을 받고 살아왔는지 다시 느끼게 되었습니다.\n\n비슷한 고민이 있으신 분께 이 글이 작은 용기가 되기를 바랍니다. 궁금한 점은 언제든 편하게 댓글·메시지로 문의해 주세요.',
+        '■ 마치며\n글을 쓰다 보니, 그동안 제가 얼마나 많은 것을 받고 살아왔는지 다시 느끼게 됐어요.\n\n비슷한 고민이 있으신 분께 이 글이 작은 용기가 되면 좋겠어요. 궁금한 점은 언제든 편하게 댓글·메시지 주세요!'),
+      T(style,
+        '■ 마치며\n빠르지 않아도 괜찮아요. 작은 습관 하나가 하루를 바꾸더라고요.\n\n제 이야기가 도움이 되셨다면, 궁금한 점은 편하게 댓글이나 메시지로 물어봐 주세요. 정직하게 답해 드릴게요!',
+        '■ 마치며\n빠르지 않아도 괜찮습니다. 작은 습관 하나가 하루를 바꾸더군요.\n\n제 이야기가 도움이 되셨다면, 궁금한 점은 편하게 댓글이나 메시지로 문의해 주세요. 정직하게 답변드리겠습니다.',
+        '■ 마치며\n빠르지 않아도 괜찮아요. 작은 습관 하나가 하루를 바꾸더라고요.\n\n제 이야기가 도움이 되셨다면, 궁금한 점은 편하게 댓글이나 메시지로 물어봐 주세요. 정직하게 답해 드릴게요!')
+    ]));
+
+    return parts.join('\n\n');
+  }
+
+  /* ============================================================
+     3. 인스타그램 게시글
+  ============================================================ */
+  function gen3(a, style, v){
+    var region = clean(a.region);
+    var tagRegion = region.split(/\s+/)[0].replace(/[^0-9A-Za-z가-힣]/g, '');
+    var lines = [];
+    var vv = v % 3;
+
+    var hooks = [
+      a.beforeWorry ? '“' + stripEnd(clean(a.beforeWorry)) + '”'
+        : T(style,'평범했던 제 하루가 달라진 이유','평범했던 하루가 달라진 이유를 적어 봅니다','평범했던 하루가 달라진 이유, 궁금하지 않으세요?'),
+      T(style,'나를 바꾼 건, 거창한 게 아니었어요.','저를 바꾼 것은 거창한 것이 아니었습니다.','나를 바꾼 건 정말 소소한 거였어요.'),
+      tagRegion ? tagRegion + '에서 살아가는 제가 뉴스킨을 시작한 이유'
+        : T(style,'제가 뉴스킨을 시작한 이유','뉴스킨을 시작한 이유를 적어 봅니다','제가 뉴스킨을 시작하게 된 이유, 들어 보실래요?')
+    ];
+    lines.push(hooks[vv]);
+    if(vv === 0 && a.beforeWorry){
+      lines.push(T(style,'…그때의 저는 정말 그랬어요.','…그때의 저는 정말 그랬습니다.','…그때의 저는 정말 그랬답니다.'));
+    }
+    lines.push('');
+    lines.push(T(style,
+      '지금은 조금 달라졌어요. 제 이야기를 짧게 남겨 봅니다. 🌿',
+      '지금은 조금 달라졌습니다. 제 이야기를 짧게 남겨 봅니다. 🌿',
+      '지금은 조금 달라졌어요. 제 이야기, 짧게 남겨 볼게요 🌿'));
+    lines.push('');
+
+    if(a.meetHow){ lines.push('✔ 계기'); lines.push(enc(a.meetHow)); lines.push(''); }
+    if(a.meetWhy){ lines.push('✔ 뉴스킨을 선택한 이유'); lines.push(enc(a.meetWhy)); lines.push(''); }
+    if(a.changeBody){
+      lines.push('✔ 직접 느낀 변화'); lines.push(enc(a.changeBody));
+      if(a.changeMind) lines.push(enc(a.changeMind));
+      lines.push('');
+    } else if(a.changeMind){
+      lines.push('✔ 마음의 변화'); lines.push(enc(a.changeMind)); lines.push('');
+    }
+    if(a.valueBelief){
+      lines.push('✔ 제가 지키는 것'); lines.push(enc(a.valueBelief));
+      if(a.valueWork) lines.push(enc(a.valueWork));
+      lines.push('');
+    } else if(a.valueWork){
+      lines.push('✔ 일할 때의 기준'); lines.push(enc(a.valueWork)); lines.push('');
+    }
+    if(a.futureDream){
+      lines.push('✔ 앞으로의 꿈'); lines.push(enc(a.futureDream));
+      if(a.futureHeart) lines.push(enc(a.futureHeart));
+      lines.push('');
+    } else if(a.futureHeart){
+      lines.push(enc(a.futureHeart)); lines.push('');
+    }
+
+    lines.push(V(vv, [
+      T(style,
+        '궁금한 점이 있으면 편하게 댓글이나 DM 주세요. 제가 느낀 그대로 솔직하게 답해 드릴게요 🤍',
+        '궁금한 점이 있으시면 댓글이나 메시지로 편하게 문의해 주세요. 경험한 범위에서 정직하게 답변드리겠습니다.',
+        '궁금한 게 있으면 편하게 댓글·DM 주세요! 아는 만큼 솔직하게 알려 드릴게요 😊'),
+      T(style,
+        '비슷한 고민이 있으셨다면, 작은 용기를 내 보셔도 좋아요. 궁금한 건 언제든 물어봐 주세요!',
+        '비슷한 고민이 있으셨다면 작은 용기를 내 보셔도 좋습니다. 궁금한 점은 언제든 문의해 주세요.',
+        '혹시 비슷한 고민이 있으셨다면, 같이 이야기 나눠 봐요. 편하게 DM 주세요!'),
+      T(style,
+        '천천히, 그러나 꾸준히 가고 있어요. 궁금한 점은 편하게 물어봐 주세요 :)',
+        '천천히, 그러나 꾸준히 나아가고 있습니다. 궁금한 점은 편하게 문의해 주세요.',
+        '빠르지 않아도 괜찮잖아요. 궁금한 게 있으면 편하게 물어봐 주세요 :)')
+    ]));
+    lines.push('');
+
+    var tags = ['#뉴스킨','#뉴스킨마이스토리','#마이스토리','#나의이야기','#일상기록','#자기계발','#피부관리','#건강한습관','#긍정에너지'];
+    if(tagRegion) tags.splice(1, 0, '#' + tagRegion);
+    if(vv === 1) tags.push('#소소한변화');
+    else if(vv === 2) tags.push('#함께성장');
+    else tags.push('#나의기록');
+    lines.push(tags.join(' '));
+
+    return lines.join('\n').replace(/\n{3,}/g, '\n\n').trim();
+  }
+
+  /* ============================================================
+     4. 1분 자기소개 및 영상 대본
+  ============================================================ */
+  function gen4(a, style, v){
+    var who = whoLine(a, style);
+    var vv = v % 3;
+    var speech = [];
+    var out = [];
+
+    out.push('[1분 자기소개 · 영상 대본]');
+
+    var opening = V(vv, [
+      T(style,
+        '안녕하세요! 오늘은 제가 뉴스킨을 시작하게 된 이야기를 짧게 들려드릴게요.',
+        '안녕하세요. 제가 뉴스킨을 시작하게 된 이야기를 말씀드리겠습니다.',
+        '안녕하세요! 혹시 요즘 하루가 조금 지치고 반복되는 기분이 드시나요? 그렇다면 제 이야기가 작은 힌트가 될 거예요.'),
+      T(style,
+        '혹시 나를 위한 시간이 부족하다고 느끼셨던 적 있으세요? 오늘은 그 이야기를 꺼내 보려 해요.',
+        '혹시 나를 위한 시간이 부족하다고 느끼신 적 있으신가요? 오늘은 그 이야기를 꺼내 보겠습니다.',
+        '솔직히 말하면, 저도 한때는 늘 누군가를 챙기느라 정작 저를 챙기지 못했어요.'),
+      T(style,
+        '평범했던 제 하루가 조금씩 달라진 이야기, 잠깐 들어 보실래요?',
+        '평범했던 저의 하루가 달라진 과정을 잠시 말씀드리겠습니다.',
+        '오늘은 제가 뉴스킨을 만나고 조금씩 달라진 이야기를 솔직하게 해 볼게요.')
+    ]);
+
+    out.push('▶ 도입');
+    out.push(opening);
+    out.push('');
+    speech.push(opening);
+
+    var selfIntro = '저는 ' + who;
+    var beforeTxt = clean(a.beforeWorry) || clean(a.beforeLife);
+    if(beforeTxt){
+      selfIntro += ' ' + T(style,
+        '뉴스킨을 만나기 전에는 이랬어요.',
+        '뉴스킨을 만나기 전에는 이러했습니다.',
+        '뉴스킨을 만나기 전에는 이랬답니다.') + ' ' + enc(beforeTxt);
+    }
+    out.push('▶ 나 소개');
+    out.push(selfIntro);
+    out.push('');
+    speech.push(selfIntro);
+
+    /* 1분 분량에 맞추기 위해 만남은 한 문장만 고른다 (계기 우선, 없으면 이유) */
+    var meetTxt = clean(a.meetHow) || clean(a.meetWhy);
+    if(meetTxt){
+      var meetLead = a.meetHow
+        ? T(style, '그러다 뉴스킨을 만났어요.', '그러던 어느 날 뉴스킨을 만났습니다.', '그리고 뉴스킨을 만나게 됐어요.')
+        : T(style, '그러다 뉴스킨을 선택하게 됐어요.', '그러던 어느 날 뉴스킨을 선택하게 되었습니다.', '그리고 뉴스킨을 시작하게 됐어요.');
+      var meetText = meetLead + ' ' + enc(meetTxt);
+      out.push('▶ 만남');
+      out.push(meetText);
+      out.push('');
+      speech.push(meetText);
+    }
+
+    if(a.changeBody){
+      var changeText = T(style,
+        '직접 써 보고 느낀 점은 이랬어요.',
+        '직접 사용하며 느낀 점은 이러했습니다.',
+        '직접 써 보고 느낀 점은 이랬어요.') + ' ' + enc(a.changeBody);
+      out.push('▶ 변화');
+      out.push(changeText);
+      out.push('');
+      speech.push(changeText);
+    }
+
+    var growTxt = clean(a.growLearn) || clean(a.growPeople);
+    if(growTxt){
+      var growText = T(style,
+        '함께하면서 배운 점도 있어요.',
+        '함께하며 배운 점도 있습니다.',
+        '함께하면서 배운 점이 참 많아요.') + ' ' + enc(growTxt);
+      out.push('▶ 성장');
+      out.push(growText);
+      out.push('');
+      speech.push(growText);
+    }
+
+    var valueTxt = clean(a.valueBelief) || clean(a.valueWork);
+    if(valueTxt){
+      var valueText = T(style,
+        '제가 가장 소중하게 여기는 건 이래요.',
+        '제가 가장 소중하게 여기는 것은 이렇습니다.',
+        '제가 제일 소중하게 여기는 건 바로 이거예요.') + ' ' + enc(valueTxt);
+      out.push('▶ 가치');
+      out.push(valueText);
+      out.push('');
+      speech.push(valueText);
+    }
+
+    var futureTxt = clean(a.futureDream) || clean(a.futureHeart);
+    if(futureTxt){
+      var futureText = T(style,
+        '앞으로의 목표는 이래요.',
+        '앞으로의 목표는 이렇습니다.',
+        '앞으로 해 보고 싶은 건 이거예요.') + ' ' + enc(futureTxt);
+      out.push('▶ 미래');
+      out.push(futureText);
+      out.push('');
+      speech.push(futureText);
+    }
+
+    var closing = V(vv, [
+      T(style,
+        '지금도 제 속도로 꾸준히 가고 있어요. 궁금하신 점은 편하게 메시지 주세요. 감사합니다!',
+        '지금도 제 속도로 꾸준히 나아가고 있습니다. 궁금하신 점은 편하게 연락 주세요. 감사합니다.',
+        '빠르지 않아도 괜찮잖아요. 저와 비슷한 고민이 있으셨다면 편하게 이야기 나눠요!'),
+      T(style,
+        '작은 시작이었지만, 지금은 제 하루의 큰 부분이 되었어요. 궁금한 점은 언제든 물어봐 주세요. 감사합니다!',
+        '작은 시작이었지만, 지금은 제 하루의 중요한 부분이 되었습니다. 궁금한 점은 언제든 문의해 주세요. 감사합니다.',
+        '작은 시작 하나가 제 하루를 바꿨어요. 궁금한 게 있으면 편하게 물어봐 주세요!'),
+      T(style,
+        '저처럼 시작이 망설여지셨다면, 오늘 한 걸음만 내디뎌 보셔도 좋아요. 감사합니다!',
+        '시작이 망설여지셨다면, 오늘 작은 한 걸음을 내디뎌 보셔도 좋습니다. 감사합니다.',
+        '혹시 시작이 망설여지신다면, 오늘 딱 한 걸음만 내디뎌 보세요. 제가 응원할게요!')
+    ]);
+    out.push('▶ 마무리');
+    out.push(closing);
+    out.push('');
+    speech.push(closing);
+
+    var syllables = (speech.join(' ').match(/[가-힣]/g) || []).length;
+    var est = Math.max(20, Math.round(syllables / 5.8));
+
+    var header = '[1분 자기소개 · 영상 대본]\n⏱ 예상 읽기 시간: 약 ' + est + '초 (또박또박 읽었을 때 기준)';
+
+    var tips = ['[촬영 팁]'];
+    tips.push('• 밝은 창가나 조명 앞에서, 카메라를 눈높이에 두고 촬영해 보세요.');
+    tips.push('• 첫 3초가 가장 중요해요. 가장 자신 있는 한 문장으로 시작해 보세요.');
+    tips.push('• 문장 사이에 짧게 쉬어 가며, 평소 이야기하듯 편안하게 말해 보세요.');
+    if(est > 60){
+      tips.push('• 지금 원고는 약 ' + est + '초 분량이에요. 60초 안에 맞추려면 각 단계에서 한 문장씩만 골라도 좋아요.');
+    } else {
+      tips.push('• 60초가 남는다면, 기억에 남는 장면 하나를 한 문장 더해 보세요.');
+    }
+    tips.push('• 자막을 넣으면 소리를 끄고 보는 분들도 내용을 알 수 있어요.');
+    tips.push('• 배경은 깔끔하게, 목소리는 또렷하게. 표정은 평소보다 조금 더 밝게!');
+
+    out[0] = header;
+    out.push('');
+    out.push(tips.join('\n'));
+
+    return out.join('\n').replace(/\n{3,}/g, '\n\n').trim();
+  }
+
+  /* ============================================================
+     5. 신규 고객에게 전하는 진솔한 이야기 (카톡·대화용)
+  ============================================================ */
+  function gen5(a, style, v){
+    var who = whoLine(a, style);
+    var vv = v % 3;
+    var lines = [];
+    var greet = V(vv, [
+      T(style,'안녕하세요 :) 갑자기 연락드려서 놀라셨겠어요.','안녕하세요. 갑자기 연락드려 송구스럽게 생각합니다.','안녕하세요! 갑자기 연락드려서 놀라셨죠?'),
+      T(style,'안녕하세요, 잘 지내고 계시죠? 짧게 나눌 이야기가 있어서 글을 남겨요.','안녕하세요, 잘 지내고 계신지요. 짧게 나눌 이야기가 있어 글을 남깁니다.','안녕하세요, 잘 지내고 계시죠? 오늘은 짧게 드릴 이야기가 있어서 왔어요.'),
+      T(style,'안녕하세요 :) 오늘 하루는 잘 보내고 계신가요?','안녕하세요. 오늘 하루는 잘 보내고 계신가요.','안녕하세요! 오늘 하루는 잘 보내고 계시나요?')
+    ]);
+    lines.push(greet);
+    lines.push('저는 ' + who);
+    lines.push('');
+    lines.push(T(style,
+      '제가 뉴스킨을 쓰면서 느낀 점을 솔직하게 나눠 드리고 싶어서, 부담 없는 마음으로 글을 남겨요.',
+      '뉴스킨을 직접 사용하며 느낀 점을 솔직하게 나눠 드리고 싶어 연락드렸습니다. 부담 없이 읽어 주시면 감사하겠습니다.',
+      '제가 뉴스킨을 쓰면서 달라진 점이 있어서, 혹시나 도움이 될까 싶어 짧게 적어 봤어요.'));
+    lines.push('');
+    var body = [];
+    if(a.meetHow) body.push(enc(a.meetHow));
+    if(a.meetWhy) body.push(enc(a.meetWhy));
+    if(a.changeBody) body.push(enc(a.changeBody));
+    if(a.changeMind) body.push(enc(a.changeMind));
+    if(a.valueBelief) body.push(enc(a.valueBelief));
+    if(body.length){ lines.push(body.join('\n')); lines.push(''); }
+    lines.push(V(vv, [
+      T(style,
+        '혹시 궁금하신 점이 있으면 편하게 물어봐 주세요. 제가 아는 선에서 정직하게 답해 드릴게요. 부담 갖지 않으셔도 괜찮아요! 좋은 하루 보내세요 😊',
+        '궁금하신 점이 있으시면 편하게 물어봐 주세요. 아는 범위에서 정직하게 답변드리겠습니다. 부담 없이 연락 주세요. 감사합니다.',
+        '궁금한 게 있으면 언제든 편하게 물어봐 주세요! 아는 만큼 솔직하게 알려 드릴게요. 좋은 하루 보내세요 😊'),
+      T(style,
+        '마음에 걸리는 게 있으면 편하게 답장 주세요. 서두르지 않으셔도 괜찮아요. 좋은 하루 보내세요!',
+        '마음에 걸리는 점이 있으시면 편하게 회신 주세요. 서두르지 않으셔도 됩니다. 좋은 하루 보내시길 바랍니다.',
+        '편하게 답장 주셔도 되고, 관심 없으시면 그냥 넘어가셔도 괜찮아요! 좋은 하루 보내세요 :)'),
+      T(style,
+        '궁금하신 게 있으면 편하게 연락 주세요. 제가 느낀 그대로 솔직하게 말씀드릴게요 😊',
+        '궁금하신 점은 편하게 연락 주세요. 제가 경험한 그대로 솔직하게 말씀드리겠습니다.',
+        '부담 없이 편하게 물어봐 주세요. 제가 느낀 그대로 솔직하게 알려 드릴게요!')
+    ]));
+    return lines.join('\n').replace(/\n{3,}/g, '\n\n').trim();
+  }
+
+  /* ============================================================
+     6. 사업 파트너 초대 스토리
+  ============================================================ */
+  function gen6(a, style, v){
+    var who = whoLine(a, style);
+    var vv = v % 3;
+    var lines = [];
+    lines.push(V(vv, [
+      T(style,'안녕하세요, 함께 이야기를 나눠 보고 싶어 조심스럽게 글을 남겨요.','안녕하세요. 함께 이야기를 나눠 보고 싶어 조심스럽게 글을 남깁니다.','안녕하세요! 오늘은 같이 이야기 나눠 보고 싶은 게 있어서 글을 남겨요.'),
+      T(style,'혹시 요즘, 지금 하시는 일 외에 “내가 직접 키워 볼 수 있는 일”을 생각해 보신 적 있으세요?','혹시 요즘, 지금 하시는 일 외에 “내가 직접 키워 볼 수 있는 일”을 생각해 보신 적 있으신가요?','혹시 지금 하시는 일 말고도, 내가 직접 키워 볼 수 있는 무언가를 찾고 계시진 않으세요?'),
+      T(style,'오늘은 제가 뉴스킨을 함께하게 된 이야기와, 한번 나눠 보고 싶은 마음을 적어 보려 해요.','오늘은 제가 뉴스킨을 함께하게 된 이야기와, 한번 나눠 보고 싶은 마음을 적어 보겠습니다.','오늘은 제가 뉴스킨을 함께하게 된 이유와, 혹시나 함께하게 될 분께 드리는 초대 이야기를 적어 볼게요.')
+    ]));
+    lines.push('저는 ' + who);
+    lines.push('');
+
+    lines.push(T(style,
+      '제가 뉴스킨을 시작한 이야기를 먼저 솔직하게 해 볼게요.',
+      '제가 뉴스킨을 시작하게 된 이야기를 먼저 솔직하게 말씀드리겠습니다.',
+      '제가 왜 뉴스킨을 시작했는지, 솔직하게 먼저 이야기해 볼게요.'));
+    var why = clean(a.meetWhy) || clean(a.meetHow);
+    if(why) lines.push(enc(why));
+    lines.push('');
+
+    var grow = clean(a.growLearn) || clean(a.growPeople);
+    if(grow){
+      lines.push(T(style,
+        '처음에는 저도 망설였지만, 함께하며 배운 점이 참 많았어요.',
+        '처음에는 저도 망설였지만, 함께하며 배운 점이 참 많았습니다.',
+        '처음엔 저도 반신반의했어요. 그런데 함께하면서 정말 많이 배웠어요.'));
+      lines.push(enc(grow));
+      lines.push('');
+    }
+
+    lines.push(T(style,
+      '제가 파트너 이야기를 드리는 건, 크게 벌 수 있다거나 쉽게 될 거라는 말 때문이 아니에요. 결과를 약속드릴 수는 없지만, 제가 경험한 것은 솔직하게 나눠 드릴게요.',
+      '제가 파트너 이야기를 드리는 것은 크게 벌 수 있다거나 쉽게 될 것이라는 말 때문이 아닙니다. 결과를 약속드릴 수는 없지만, 제가 경험한 것은 솔직하게 나눠 드리겠습니다.',
+      '제가 파트너 이야기를 꺼내는 건, 크게 벌 수 있다거나 쉽게 될 거라는 말 때문은 아니에요. 결과를 약속할 순 없지만, 제가 겪은 건 솔직하게 알려 드릴게요.'));
+    lines.push('');
+
+    if(a.valueBelief) lines.push(enc(a.valueBelief));
+    if(a.valueWork) lines.push(enc(a.valueWork));
+    if(a.valueBelief || a.valueWork) lines.push('');
+    if(a.futureDream){ lines.push(enc(a.futureDream)); lines.push(''); }
+
+    lines.push(V(vv, [
+      T(style,'혹시 “이런 얘기를 들어 볼까?” 싶으시면, 편하게 답장 주세요. 부담 없이 차 한 잔 하면서 이야기 나눠요.','혹시 “이런 이야기를 들어 볼까?” 싶으시면 편하게 회신 주세요. 부담 없이 차 한 잔 하며 이야기 나눠요.','혹시 조금이라도 궁금하시면 편하게 답장 주세요! 부담 없이 차 한 잔 하면서 수다 떨어요 😊'),
+      T(style,'궁금한 점이 있으시면 언제든 편하게 물어봐 주세요. 급하게 답을 드리지 않아도 괜찮아요.','궁금한 점이 있으시면 언제든 편하게 문의해 주세요. 급하게 답을 드리지 않으셔도 괜찮습니다.','궁금한 게 있으면 언제든 편하게 물어봐 주세요. 바로 답 안 주셔도 전혀 괜찮아요!'),
+      T(style,'관심이 조금이라도 생기시면, 편하게 연락 주세요. 제가 아는 것부터 차근차근 이야기해 드릴게요.','관심이 조금이라도 생기시면 편하게 연락 주세요. 제가 아는 것부터 차근차근 말씀드리겠습니다.','혹시 관심이 생기시면 편하게 연락 주세요! 아는 것부터 하나씩 차근차근 알려 드릴게요 😊')
+    ]));
+
+    return lines.join('\n').replace(/\n{3,}/g, '\n\n').trim();
+  }
+
+  var GENERATORS = [gen1, gen2, gen3, gen4, gen5, gen6];
+
+  /* ============================================================
+     위험 표현 점검 (부드러운 주의 배지)
+  ============================================================ */
+  var RISKY = [
+    { re:/완치/, word:'완치' },
+    { re:/치료/, word:'치료' },
+    { re:/수익\s*보장/, word:'수익 보장' },
+    { re:/무조건\s*월/, word:'무조건 월' },
+    { re:/만병통치/, word:'만병통치' },
+    { re:/부작용\s*(이|가|은|는|도)?\s*없/, word:'부작용 없' },
+    { re:/100\s*%/, word:'100%' }
+  ];
+  function findRisky(){
+    var found = [];
+    FIELDS.forEach(function(f){
+      var text = state[f.key] || '';
+      RISKY.forEach(function(r){
+        if(r.re.test(text) && found.indexOf(r.word) === -1) found.push(r.word);
+      });
+    });
+    return found;
+  }
+
+  /* ============================================================
+     DOM 참조
+  ============================================================ */
+  var wizardView = document.getElementById('wizardView');
+  var resultView = document.getElementById('resultView');
+  var stepLabel = document.getElementById('stepLabel');
+  var stepName = document.getElementById('stepName');
+  var progressFill = document.getElementById('progressFill');
+  var progressBar = document.getElementById('progressBar');
+  var dotsEl = document.getElementById('dots');
+  var stepCard = document.getElementById('stepCard');
+  var prevBtn = document.getElementById('prevBtn');
+  var skipBtn = document.getElementById('skipBtn');
+  var nextBtn = document.getElementById('nextBtn');
+  var exampleBtn = document.getElementById('exampleBtn');
+  var resetBtn = document.getElementById('resetBtn');
+  var viewResultBtn = document.getElementById('viewResultBtn');
+
+  var resultTitle = document.getElementById('resultTitle');
+  var editAnswersBtn = document.getElementById('editAnswersBtn');
+  var fillTip = document.getElementById('fillTip');
+  var tabsEl = document.getElementById('tabs');
+  var textTitleEl = document.getElementById('textTitle');
+  var outputArea = document.getElementById('outputArea');
+  var resultWarn = document.getElementById('resultWarn');
+  var copyBtn = document.getElementById('copyBtn');
+  var redoBtn = document.getElementById('redoBtn');
+  var saveAllBtn = document.getElementById('saveAllBtn');
+
+  var modalEl = document.getElementById('modal');
+  var modalTitleEl = document.getElementById('modalTitle');
+  var modalTextEl = document.getElementById('modalText');
+  var modalOkEl = document.getElementById('modalOk');
+  var modalCancelEl = document.getElementById('modalCancel');
+  var toastEl = document.getElementById('toast');
+
+  var saveStateEl = null;
+  var stepWarnEl = null;
+
+  /* ============================================================
+     모달 · 토스트
+  ============================================================ */
+  var modalResolve = null;
+  function showModal(opts){
+    return new Promise(function(resolve){
+      modalResolve = resolve;
+      modalTitleEl.textContent = opts.title || '';
+      modalTextEl.textContent = opts.text || '';
+      modalOkEl.textContent = opts.okText || '확인';
+      modalCancelEl.textContent = opts.cancelText || '취소';
+      modalEl.hidden = false;
+      modalCancelEl.focus();
+    });
+  }
+  function closeModal(val){
+    modalEl.hidden = true;
+    if(modalResolve){
+      var r = modalResolve;
+      modalResolve = null;
+      r(val);
+    }
+  }
+  modalOkEl.addEventListener('click', function(){ closeModal(true); });
+  modalCancelEl.addEventListener('click', function(){ closeModal(false); });
+  modalEl.addEventListener('click', function(e){ if(e.target === modalEl) closeModal(false); });
+  document.addEventListener('keydown', function(e){
+    if(modalEl.hidden) return;
+    if(e.key === 'Escape') closeModal(false);
+  });
+
+  var toastTimer = null;
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 2600);
+  }
+
+  /* ============================================================
+     주의 배지 업데이트
+  ============================================================ */
+  function warnMarkup(words){
+    return '<span class="warn-ico" aria-hidden="true">💡</span><span>‘' + words.join('’, ‘') +
+      '’ 같은 표현이 들어 있어요. 효과는 사람마다 다르니, 직접 느낀 솔직한 경험으로 표현해 주세요.</span>';
+  }
+  function updateWarn(){
+    var found = findRisky();
+    if(stepWarnEl){
+      if(found.length){ stepWarnEl.hidden = false; stepWarnEl.innerHTML = warnMarkup(found); }
+      else stepWarnEl.hidden = true;
+    }
+    if(resultWarn){
+      if(found.length){ resultWarn.hidden = false; resultWarn.innerHTML = warnMarkup(found); }
+      else resultWarn.hidden = true;
+    }
+  }
+
+  /* ============================================================
+     마법사 렌더
+  ============================================================ */
+  function anyAnswers(){
+    return FIELDS.some(function(f){ return clean(state[f.key]) !== ''; });
+  }
+  function flashSaved(){
+    if(!saveStateEl) return;
+    saveStateEl.classList.add('flash');
+    clearTimeout(flashSaved._t);
+    flashSaved._t = setTimeout(function(){ if(saveStateEl) saveStateEl.classList.remove('flash'); }, 900);
+  }
+
+  function renderDots(){
+    dotsEl.innerHTML = '';
+    STEPS.forEach(function(s, i){
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'dot' + (i < state.step ? ' done' : '') + (i === state.step ? ' current' : '');
+      b.setAttribute('aria-label', (i + 1) + '단계 ' + s.title);
+      if(i === state.step) b.setAttribute('aria-current', 'step');
+      var sp = document.createElement('span');
+      sp.textContent = i < state.step ? '✓' : String(i + 1);
+      b.appendChild(sp);
+      b.addEventListener('click', function(){
+        state.step = i;
+        renderStep();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+      dotsEl.appendChild(b);
+    });
+  }
+
+  function buildFieldNode(f){
+    var wrap = document.createElement('div');
+    wrap.className = 'field';
+    var id = 'f_' + f.key;
+    var lab = document.createElement('label');
+    lab.htmlFor = id;
+    lab.textContent = f.label;
+    wrap.appendChild(lab);
+    if(f.hint){
+      var h = document.createElement('span');
+      h.className = 'hint';
+      h.textContent = f.hint;
+      wrap.appendChild(h);
+    }
+    var input;
+    if(f.type === 'textarea'){
+      input = document.createElement('textarea');
+      input.rows = 3;
+    } else {
+      input = document.createElement('input');
+      input.type = 'text';
+      input.autocomplete = 'off';
+      input.enterKeyHint = 'next';
+    }
+    input.id = id;
+    input.placeholder = f.placeholder || '';
+    input.value = state[f.key] || '';
+    input.addEventListener('input', function(){
+      state[f.key] = input.value;
+      lsSet(f.key, input.value);
+      flashSaved();
+      updateWarn();
+      if(viewResultBtn) viewResultBtn.hidden = !state.outputs;
+    });
+    if(f.type === 'text'){
+      input.addEventListener('keydown', function(e){
+        if(e.key === 'Enter'){
+          e.preventDefault();
+          nextBtn.click();
+        }
+      });
+    }
+    wrap.appendChild(input);
+
+    var chips = document.createElement('div');
+    chips.className = 'chips';
+    var cl = document.createElement('span');
+    cl.className = 'chips-label';
+    cl.textContent = '예시 답변:';
+    chips.appendChild(cl);
+    f.chips.forEach(function(text){
+      var c = document.createElement('button');
+      c.type = 'button';
+      c.className = 'chip';
+      c.textContent = text;
+      c.addEventListener('click', function(){
+        var cur = clean(state[f.key]);
+        var next = cur ? cur + ' ' + text : text;
+        state[f.key] = next;
+        input.value = next;
+        lsSet(f.key, next);
+        flashSaved();
+        updateWarn();
+        toast('예시 답변을 넣었어요. 자유롭게 고쳐 보세요!');
+      });
+      chips.appendChild(c);
+    });
+    wrap.appendChild(chips);
+    return wrap;
+  }
+
+  function buildStyleSelector(){
+    var wrap = document.createElement('div');
+    wrap.className = 'field';
+    var lab = document.createElement('div');
+    lab.className = 'field-label';
+    lab.id = 'styleLabel';
+    lab.textContent = '이야기 말투를 골라 주세요';
+    wrap.appendChild(lab);
+
+    var box = document.createElement('div');
+    box.className = 'style-choices';
+    box.setAttribute('role', 'group');
+    box.setAttribute('aria-labelledby', 'styleLabel');
+
+    STYLE_OPTS.forEach(function(opt){
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'style-opt';
+      b.setAttribute('aria-pressed', state.style === opt.id ? 'true' : 'false');
+      b.dataset.style = opt.id;
+      var st = document.createElement('strong');
+      st.textContent = opt.name;
+      var sd = document.createElement('span');
+      sd.textContent = opt.desc;
+      b.appendChild(st);
+      b.appendChild(sd);
+      b.addEventListener('click', function(){
+        state.style = opt.id;
+        lsSet('style', opt.id);
+        flashSaved();
+        var all = box.querySelectorAll('.style-opt');
+        for(var i = 0; i < all.length; i++){
+          all[i].setAttribute('aria-pressed', all[i].dataset.style === opt.id ? 'true' : 'false');
+        }
+        toast('말투를 ' + opt.name + '(으)로 골랐어요.');
+      });
+      box.appendChild(b);
+    });
+    wrap.appendChild(box);
+    var stHint = document.createElement('span');
+    stHint.className = 'hint';
+    stHint.style.marginTop = '8px';
+    stHint.textContent = '고른 말투는 앱이 이어 주는 문장에 적용돼요. 직접 적은 답변은 쓰신 그대로 들어가요.';
+    wrap.appendChild(stHint);
+    return wrap;
+  }
+
+  function renderStep(){
+    var step = STEPS[state.step];
+    var idx = state.step + 1;
+
+    stepLabel.textContent = idx + '단계 / 7단계';
+    stepName.textContent = step.title;
+    progressFill.style.width = ((idx / 7) * 100).toFixed(2) + '%';
+    progressBar.setAttribute('aria-valuenow', String(idx));
+    progressBar.setAttribute('aria-valuetext', idx + '단계 / 7단계 ' + step.title);
+
+    renderDots();
+
+    stepCard.innerHTML = '';
+    stepWarnEl = null;
+
+    var head = document.createElement('div');
+    head.className = 'step-head';
+    var num = document.createElement('span');
+    num.className = 'step-num';
+    num.setAttribute('aria-hidden', 'true');
+    num.textContent = idx < 10 ? '0' + idx : String(idx);
+    var htext = document.createElement('div');
+    htext.className = 'step-head-text';
+    var h2 = document.createElement('h2');
+    h2.className = 'step-title';
+    h2.id = 'stepTitle';
+    h2.textContent = step.title;
+    var sub = document.createElement('p');
+    sub.className = 'step-sub';
+    sub.textContent = step.sub;
+    htext.appendChild(h2);
+    htext.appendChild(sub);
+    head.appendChild(num);
+    head.appendChild(htext);
+    stepCard.appendChild(head);
+
+    step.keys.forEach(function(key){
+      stepCard.appendChild(buildFieldNode(FIELDS_BY_KEY[key]));
+    });
+
+    if(step.styleSelector) stepCard.appendChild(buildStyleSelector());
+
+    if(step.notice){
+      var notice = document.createElement('div');
+      notice.className = 'notice';
+      var ns = document.createElement('strong');
+      ns.textContent = '🌿 잊지 말아 주세요';
+      notice.appendChild(ns);
+      notice.appendChild(document.createTextNode(step.notice));
+      stepCard.appendChild(notice);
+    }
+
+    stepWarnEl = document.createElement('div');
+    stepWarnEl.className = 'warn-badge';
+    stepWarnEl.hidden = true;
+    stepCard.appendChild(stepWarnEl);
+
+    saveStateEl = document.createElement('p');
+    saveStateEl.className = 'save-state';
+    saveStateEl.textContent = '✓ 이 기기에 자동 저장돼요';
+    stepCard.appendChild(saveStateEl);
+
+    prevBtn.disabled = state.step === 0;
+    skipBtn.hidden = state.step === STEPS.length - 1;
+    nextBtn.textContent = state.step < STEPS.length - 1 ? '다음 →' : '✨ 6가지 이야기 완성하기';
+
+    if(viewResultBtn) viewResultBtn.hidden = !state.outputs;
+
+    updateWarn();
+  }
+
+  /* ============================================================
+     결과 화면
+  ============================================================ */
+  function autoGrow(){
+    outputArea.style.height = 'auto';
+    var h = Math.max(400, outputArea.scrollHeight + 6);
+    outputArea.style.height = h + 'px';
+  }
+
+  function renderTabs(){
+    tabsEl.innerHTML = '';
+    state.outputs.forEach(function(o, i){
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'tab';
+      b.id = 'tab_' + i;
+      b.setAttribute('role', 'tab');
+      b.setAttribute('aria-selected', i === state.curTab ? 'true' : 'false');
+      b.setAttribute('aria-controls', 'outputArea');
+      b.textContent = OUTPUT_SHORTS[i];
+      b.addEventListener('click', function(){ selectTab(i); });
+      tabsEl.appendChild(b);
+    });
+    var active = document.getElementById('tab_' + state.curTab);
+    if(active && active.scrollIntoView){
+      try{ active.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' }); }catch(e){}
+    }
+  }
+
+  function selectTab(i){
+    if(i === state.curTab) return;
+    state.curTab = i;
+    var o = state.outputs[i];
+    textTitleEl.textContent = OUTPUT_TITLES[i];
+    outputArea.value = o.text;
+    autoGrow();
+    renderTabs();
+  }
+
+  function renderResult(){
+    var nm = displayName(state);
+    resultTitle.textContent = (nm ? nm + ' 님의' : '나의') + ' 마이스토리 6가지';
+
+    var filled = FIELDS.filter(function(f){ return clean(state[f.key]) !== ''; }).length;
+    var empty = FIELDS.length - filled;
+    if(empty > 0){
+      fillTip.hidden = false;
+      fillTip.textContent = '아직 비어 있는 질문이 ' + empty + '개 있어요 · 답변 더 채우러 가기 →';
+    } else {
+      fillTip.hidden = true;
+    }
+
+    renderTabs();
+    textTitleEl.textContent = OUTPUT_TITLES[state.curTab];
+    outputArea.value = state.outputs[state.curTab].text;
+    autoGrow();
+    updateWarn();
+  }
+
+  function showResult(){
+    wizardView.hidden = true;
+    resultView.hidden = false;
+    renderResult();
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }
+  function showWizard(){
+    resultView.hidden = true;
+    wizardView.hidden = false;
+    renderStep();
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }
+
+  function buildOutputs(){
+    var a = {};
+    FIELDS.forEach(function(f){ a[f.key] = state[f.key] || ''; });
+    state.outputs = GENERATORS.map(function(gen, i){
+      return { text: gen(a, state.style, 0), variant: 0, edited: false };
+    });
+    state.curTab = 0;
+  }
+
+  function finish(){
+    var doBuild = function(){
+      buildOutputs();
+      showResult();
+      toast('6가지 이야기가 완성됐어요! 아래 탭에서 골라 보세요 ✨');
+    };
+    var hasEdited = state.outputs && state.outputs.some(function(o){ return o.edited; });
+    var askRebuild = function(){
+      showModal({
+        title:'이야기를 새로 만들까요?',
+        text:'답변을 고치고 다시 만들면, 직접 손본 본문은 새로 만들어진 글로 바뀌어요.',
+        okText:'새로 만들기',
+        cancelText:'취소'
+      }).then(function(ok){
+        if(!ok) return;
+        doBuild();
+        toast('답변을 바탕으로 6가지 이야기를 다시 만들었어요 ✨');
+      });
+    };
+    if(!anyAnswers()){
+      showModal({
+        title:'아직 답변이 비어 있어요',
+        text:'질문에 답하면 훨씬 풍성한 이야기가 만들어져요. 그래도 지금 바로 만들까요?',
+        okText:'바로 만들기',
+        cancelText:'답변하러 가기'
+      }).then(function(ok){
+        if(!ok) return;
+        if(hasEdited) askRebuild(); else doBuild();
+      });
+      return;
+    }
+    if(hasEdited){ askRebuild(); return; }
+    doBuild();
+  }
+
+  /* ============================================================
+     복사 · 저장 · 다시 다듬기
+  ============================================================ */
+  function copyText(text){
+    if(navigator.clipboard && window.isSecureContext){
+      return navigator.clipboard.writeText(text).then(function(){ return true; }).catch(function(){ return fallbackCopy(text); });
+    }
+    return Promise.resolve(fallbackCopy(text));
+  }
+  function fallbackCopy(text){
+    try{
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '0';
+      ta.style.left = '-9999px';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      var ok = false;
+      try{ ok = document.execCommand('copy'); }catch(e){ ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }catch(e){ return false; }
+  }
+
+  function copyCurrent(){
+    var text = outputArea.value;
+    if(!text.trim()){ toast('복사할 내용이 비어 있어요.'); return; }
+    copyText(text).then(function(ok){
+      if(ok) toast('복사했어요! 원하는 곳에 붙여넣어 보세요.');
+      else toast('복사가 잘 안 됐어요. 본문을 길게 눌러 직접 복사해 주세요.');
+    });
+  }
+
+  function redoCurrent(){
+    var o = state.outputs[state.curTab];
+    var proceed = function(){
+      o.variant = (o.variant + 1) % 3;
+      var a = {};
+      FIELDS.forEach(function(f){ a[f.key] = state[f.key] || ''; });
+      o.text = GENERATORS[state.curTab](a, state.style, o.variant);
+      o.edited = false;
+      outputArea.value = o.text;
+      autoGrow();
+      toast('✨ 다른 표현으로 다듬었어요. 마음에 드는 표현을 골라 보세요.');
+    };
+    if(o.edited){
+      showModal({
+        title:'다른 표현으로 다시 다듬을까요?',
+        text:'이 본문에서 직접 고친 내용이 있어요. 다시 다듬으면 고친 내용은 새 표현으로 바뀌어요.',
+        okText:'다시 다듬기',
+        cancelText:'취소'
+      }).then(function(ok){ if(ok) proceed(); });
+    } else {
+      proceed();
+    }
+  }
+
+  function saveAll(){
+    if(!state.outputs) return;
+    var nm = displayName(state);
+    var now = new Date();
+    var date = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0');
+    state.outputs[state.curTab].text = outputArea.value;
+
+    var txt = (nm ? nm + ' 님의 ' : '') + '뉴스킨 마이스토리 6가지\n만든 날짜: ' + date + '\n';
+    state.outputs.forEach(function(o, i){
+      txt += '\n\n========================================\n' + (i + 1) + '. ' + OUTPUT_TITLES[i] + '\n========================================\n\n' + String(o.text || '').trim() + '\n';
+    });
+    txt += '\n\n※ 각자의 실제 경험을 바탕으로 작성되며, 특정 질환 치료·수익 보장 표현은 사용하지 않는 것이 안전합니다.\n';
+
+    try{
+      var blob = new Blob([txt], { type:'text/plain;charset=utf-8' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = '뉴스킨-마이스토리-' + (nm || '나') + '-' + date + '.txt';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(function(){ URL.revokeObjectURL(url); }, 2500);
+      toast('6가지 이야기를 .txt 파일로 저장했어요.');
+    }catch(e){
+      toast('저장이 잘 안 됐어요. 본문을 복사해서 메모장에 붙여넣어 주세요.');
+    }
+  }
+
+  /* ============================================================
+     이벤트 연결
+  ============================================================ */
+  prevBtn.addEventListener('click', function(){
+    if(state.step > 0){
+      state.step--;
+      renderStep();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  });
+  skipBtn.addEventListener('click', function(){
+    if(state.step < STEPS.length - 1){
+      state.step++;
+      renderStep();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  });
+  nextBtn.addEventListener('click', function(){
+    if(state.step < STEPS.length - 1){
+      state.step++;
+      renderStep();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } else {
+      finish();
+    }
+  });
+
+  exampleBtn.addEventListener('click', function(){
+    var hasAny = anyAnswers();
+    var apply = function(){
+      Object.keys(SAMPLE).forEach(function(k){
+        state[k] = SAMPLE[k];
+        lsSet(k, SAMPLE[k]);
+      });
+      renderStep();
+      toast('예시 답변을 채웠어요. 내 이야기로 자유롭게 고쳐 보세요!');
+    };
+    if(hasAny){
+      showModal({
+        title:'예시 답변으로 채울까요?',
+        text:'지금 적어 둔 내용이 예시 답변으로 바뀌어요. 채운 뒤에 내 이야기로 다시 고칠 수 있어요.',
+        okText:'예시로 채우기',
+        cancelText:'취소'
+      }).then(function(ok){ if(ok) apply(); });
+    } else {
+      apply();
+    }
+  });
+
+  resetBtn.addEventListener('click', function(){
+    showModal({
+      title:'입력한 내용을 모두 지울까요?',
+      text:'이 기기에 저장된 답변과 만든 이야기가 모두 사라져요. 처음부터 다시 시작할 수 있어요.',
+      okText:'모두 지우기',
+      cancelText:'취소'
+    }).then(function(ok){
+      if(!ok) return;
+      FIELDS.forEach(function(f){
+        state[f.key] = '';
+        lsDel(f.key);
+      });
+      lsDel('style');
+      state.style = 'warm';
+      state.outputs = null;
+      state.curTab = 0;
+      state.step = 0;
+      showWizard();
+      toast('깨끗하게 비웠어요. 처음부터 다시 시작해 보세요.');
+    });
+  });
+
+  viewResultBtn.addEventListener('click', function(){
+    if(state.outputs) showResult();
+  });
+
+  editAnswersBtn.addEventListener('click', function(){
+    showWizard();
+  });
+  fillTip.addEventListener('click', function(){
+    showWizard();
+  });
+
+  copyBtn.addEventListener('click', copyCurrent);
+  redoBtn.addEventListener('click', redoCurrent);
+  saveAllBtn.addEventListener('click', saveAll);
+
+  outputArea.addEventListener('input', function(){
+    if(!state.outputs) return;
+    var o = state.outputs[state.curTab];
+    o.text = outputArea.value;
+    o.edited = true;
+    autoGrow();
+  });
+
+  window.addEventListener('resize', function(){
+    if(!resultView.hidden) autoGrow();
+  });
+
+  /* 노출: 점검·테스트용 */
+  window.MYSTORY = {
+    generate: function(answers, style, v){
+      var a = {};
+      FIELDS.forEach(function(f){ a[f.key] = answers[f.key] || ''; });
+      return GENERATORS.map(function(g){ return g(a, style || 'warm', v || 0); });
+    },
+    FIELDS: FIELDS
+  };
+
+  /* ============================================================
+     시작
+  ============================================================ */
+  function init(){
+    FIELDS.forEach(function(f){
+      var val = lsGet(f.key);
+      state[f.key] = val === null ? '' : val;
+    });
+    var st = lsGet('style');
+    state.style = (st === 'plain' || st === 'friendly' || st === 'warm') ? st : 'warm';
+    renderStep();
+  }
+
+  init();
+})();
+</script>
+</body>
+</html>
